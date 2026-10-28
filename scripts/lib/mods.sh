@@ -80,10 +80,24 @@ mods_default_specs() { # echoes the default content-mod specs, one per line
         | sed 's|^|local:|'
 }
 
+mods_metadata_file() { # DIR -> path to smods.json/touch-mode.json, or nothing
+    local dir="$1" file
+    for file in smods.json touch-mode.json; do
+        if [ -f "$dir/$file" ]; then
+            printf '%s' "$dir/$file"
+            return 0
+        fi
+    done
+    return 1
+}
+
 mods_manifest_name() { # DIR -> destination folder name (manifest .name or basename)
     local dir="$1" name=""
     if [ -f "$dir/manifest.json" ]; then
         name="$(jq -r '.name // empty' "$dir/manifest.json" 2>/dev/null || true)"
+    elif [ -f "$dir/touch-mode.json" ]; then
+        name="$(jq -r '.name // .display_name // empty' "$dir/touch-mode.json" 2>/dev/null || true)"
+        name="$(mods_sanitize "$name")"
     fi
     if [ -z "$name" ]; then
         name="$(basename "$dir")"
@@ -465,8 +479,8 @@ mods_resolve_spec() {
                 MODS_SPEC_ERROR="local dir not found: $MODS_RESOLVED_SRC"
                 return 1
             fi
-            if [ ! -f "$MODS_RESOLVED_SRC/smods.json" ]; then
-                MODS_SPEC_ERROR="local dir has no smods.json: $MODS_RESOLVED_SRC"
+            if ! mods_metadata_file "$MODS_RESOLVED_SRC" >/dev/null; then
+                MODS_SPEC_ERROR="local dir has no smods.json or touch-mode.json: $MODS_RESOLVED_SRC"
                 return 1
             fi
             MODS_RESOLVED_ROOT="$(dirname "$MODS_RESOLVED_SRC")"
@@ -504,7 +518,7 @@ mods_resolve_spec() {
                 src="$snapshot"
                 [ -n "$MODS_SPEC_GH_SUBDIR" ] && src="$snapshot/$MODS_SPEC_GH_SUBDIR"
                 MODS_RESOLVED_SRC="$src"
-                if [ -f "$src/smods.json" ]; then
+                if mods_metadata_file "$src" >/dev/null; then
                     MODS_RESOLVED_CACHE_HIT=1
                     MODS_RESOLVED_DEST="$(mods_manifest_name "$src")"
                 else
@@ -522,8 +536,8 @@ mods_resolve_spec() {
                 fi
                 src="$snapshot/$MODS_SPEC_GH_SUBDIR"
             fi
-            if [ ! -f "$src/smods.json" ]; then
-                MODS_SPEC_ERROR="no smods.json in github source '$spec'"
+            if ! mods_metadata_file "$src" >/dev/null; then
+                MODS_SPEC_ERROR="no smods.json or touch-mode.json in github source '$spec'"
                 return 1
             fi
             MODS_RESOLVED_SRC="$src"
@@ -546,8 +560,8 @@ mods_resolve_spec() {
             fi
             mods_ghr_fetch || return 1
             MODS_RESOLVED_SRC="$MODS_GHR_FETCH_DIR"
-            if [ ! -f "$MODS_RESOLVED_SRC/smods.json" ]; then
-                MODS_SPEC_ERROR="no smods.json in github-release asset '$spec'"
+            if ! mods_metadata_file "$MODS_RESOLVED_SRC" >/dev/null; then
+                MODS_SPEC_ERROR="no smods.json or touch-mode.json in github-release asset '$spec'"
                 return 1
             fi
             MODS_RESOLVED_ROOT=""
@@ -732,9 +746,9 @@ mods_prune_snapshots() {
     return 0
 }
 
-mods_session_stamp_write() { # MODS_DIR SAVE_DIR BACKUP PB_FLAG SPECS...
-    local mods_dir="$1" save_dir="$2" backup="$3" pb="$4"
-    shift 4
+mods_session_stamp_write() { # MODS_DIR SAVE_DIR BACKUP PB_FLAG SF_FLAG SPECS...
+    local mods_dir="$1" save_dir="$2" backup="$3" pb="$4" sf="$5"
+    shift 5
     local joined="" s
     for s in "$@"; do
         joined="${joined:+$joined,}$s"
@@ -746,6 +760,7 @@ mods_session_stamp_write() { # MODS_DIR SAVE_DIR BACKUP PB_FLAG SPECS...
         echo "save_dir=$save_dir"
         echo "backup=$backup"
         echo "pb=$pb"
+        echo "sf=$sf"
         echo "mods=$joined"
     } > "$mods_dir/integration_runner/session.txt"
 }
@@ -860,7 +875,7 @@ mods_setup() {
         log_info "Installed ${specs[$i]} -> Mods/${dests[$i]}"
     done
 
-    mods_session_stamp_write "$mods_dir" "$save_dir" "$MODS_BACKUP_DIR" "${MODS_PB_FLAG:-0}" "${specs[@]}"
+    mods_session_stamp_write "$mods_dir" "$save_dir" "$MODS_BACKUP_DIR" "${MODS_PB_FLAG:-0}" "${MODS_SF_FLAG:-0}" "${specs[@]}"
     MODS_PHASE=done
     trap - EXIT INT TERM
     return 0

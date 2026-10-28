@@ -1,8 +1,9 @@
 -- Override Ankh: remove the vanilla run stickers (Eternal, Perishable and
--- Rental) from every Joker, then two random Jokers gain Eternal. Modded
--- stickers and Pinned are intentionally left alone: SMODS's remove_sticker
--- only clears the sticker flag, so generic removal would half-undo stickers
--- whose side effects this mod cannot know.
+-- Rental) from the selected Joker, then up to two random eligible Jokers
+-- become Eternal. Perishable targets are cleaned up before receiving Eternal.
+-- Modded stickers and Pinned are intentionally left alone: SMODS's
+-- remove_sticker only clears the sticker flag, so generic removal would
+-- half-undo stickers whose side effects this mod cannot know.
 --
 -- Tooltip colours for the three stickers, matching their badge colours.
 -- loc_colour() first so G.ARGS.LOC_COLOURS is populated with the vanilla
@@ -14,6 +15,44 @@ G.ARGS.LOC_COLOURS.qolb_rental = G.C.RENTAL
 
 local ANKH_STICKERS = { 'eternal', 'perishable', 'rental' }
 
+-- remove_sticker only calls the sticker's apply(card, false), so the vanilla
+-- side effects have to be undone explicitly.
+local function clear_perishable(joker)
+    if not joker.ability.perishable then
+        return
+    end
+
+    local expired = (joker.ability.perish_tally or 0) <= 0
+    joker:remove_sticker('perishable')
+    joker.ability.perishable = nil
+    joker.ability.perish_tally = nil
+
+    -- Card:set_debuff early-returns while perishable/tally are still set, so
+    -- this has to run after the fields are cleared.
+    if expired and joker.debuff then
+        SMODS.recalc_debuff(joker)
+    end
+end
+
+local function remove_run_stickers(joker)
+    local had_rental = joker.ability.rental
+
+    clear_perishable(joker)
+    for _, key in ipairs(ANKH_STICKERS) do
+        joker:remove_sticker(key)
+    end
+
+    -- remove_sticker clears the flags but not the vanilla side effects.
+    joker.ability.eternal = nil
+    joker.ability.perishable = nil
+    joker.ability.perish_tally = nil
+    joker.ability.rental = nil
+
+    if had_rental then
+        joker:set_cost()
+    end
+end
+
 function QOL_BUNDLE.funcs.get_ownership_spectral_ankh()
     if not QOL_BUNDLE.config.ankh_rework_enabled then
         return
@@ -22,9 +61,33 @@ function QOL_BUNDLE.funcs.get_ownership_spectral_ankh()
     QOL_BUNDLE.state.ankh = SMODS.Consumable:take_ownership('c_ankh', {
         use = function(self, card, area, copier)
             local used_tarot = copier or card
-            if #G.jokers.cards == 0 then
+            local selected = G.jokers.highlighted and G.jokers.highlighted[1]
+            if not selected then
                 return
             end
+
+            -- Snapshot the row order and the eligible pool before the selected
+            -- Joker loses its stickers. Perishable Jokers are eligible; they
+            -- are cleaned up below before receiving Eternal.
+            local order = {}
+            local pool = {}
+            for i, joker in ipairs(G.jokers.cards) do
+                order[joker] = i
+                if joker.config.center.eternal_compat and not joker.ability.eternal then
+                    pool[#pool + 1] = joker
+                end
+            end
+            pseudoshuffle(pool, pseudoseed('ankh_eternal'))
+
+            local targets = {}
+            for i = 1, math.min(2, #pool) do
+                targets[#targets + 1] = pool[i]
+            end
+            -- Juice the chosen Jokers left to right, regardless of the order
+            -- the shuffle picked them in.
+            table.sort(targets, function(a, b)
+                return (order[a] or 0) < (order[b] or 0)
+            end)
 
             G.E_MANAGER:add_event(Event({
                 trigger = 'after',
@@ -32,97 +95,20 @@ function QOL_BUNDLE.funcs.get_ownership_spectral_ankh()
                 func = function()
                     play_sound('timpani')
 
-                    -- Snapshot the row in display order (left to right).
-                    local jokers = {}
-                    for _, joker in ipairs(G.jokers.cards) do
-                        jokers[#jokers + 1] = joker
-                    end
+                    remove_run_stickers(selected)
+                    selected:juice_up(0.3, 0.5)
 
-                    -- Detect which Jokers actually have a sticker before removing
-                    -- any, so only affected Jokers get the cleanup juice.
-                    local affected = {}
-                    for _, joker in ipairs(jokers) do
-                        local has_sticker = false
-                        for _, key in ipairs(ANKH_STICKERS) do
-                            if joker.ability[key] then
-                                has_sticker = true
-                                break
-                            end
-                        end
-                        if has_sticker then
-                            affected[#affected + 1] = joker
-                        end
-                    end
-
-                    -- Remove each Joker's stickers and juice it in order.
-                    for _, joker in ipairs(affected) do
-                        G.E_MANAGER:add_event(Event({
-                            trigger = 'after',
-                            delay = 0.1,
-                            func = function()
-                                -- Capture side-effect state before the sticker
-                                -- flags are cleared by remove_sticker.
-                                local perishable_expired = joker.ability.perishable
-                                    and (joker.ability.perish_tally or 0) <= 0
-                                local had_rental = joker.ability.rental
-
-                                for _, key in ipairs(ANKH_STICKERS) do
-                                    joker:remove_sticker(key)
-                                end
-
-                                -- remove_sticker clears the flags but not the
-                                -- vanilla side effects.
-                                joker.ability.eternal = nil
-                                joker.ability.perishable = nil
-                                joker.ability.perish_tally = nil
-                                joker.ability.rental = nil
-
-                                if had_rental then
-                                    joker:set_cost()
-                                end
-                                if perishable_expired and joker.debuff then
-                                    SMODS.recalc_debuff(joker)
-                                end
-
-                                joker:juice_up(0.3, 0.5)
-                                return true
-                            end
-                        }))
-                    end
-
-                    -- Let the cleanup read before revealing the new Eternal Jokers.
+                    -- Let the cleanup read before revealing the new Eternals.
                     G.E_MANAGER:add_event(Event({
                         trigger = 'after',
                         delay = 0.2,
                         func = function()
-                            local pool = {}
-                            for _, joker in ipairs(G.jokers.cards) do
-                                if joker.config.center.eternal_compat and not joker.ability.eternal then
-                                    pool[#pool + 1] = joker
-                                end
-                            end
-                            pseudoshuffle(pool, pseudoseed('ankh_eternal'))
-
-                            local targets = {}
-                            for i = 1, math.min(2, #pool) do
-                                targets[#targets + 1] = pool[i]
-                            end
-
-                            -- Juice the chosen Jokers left to right, regardless of
-                            -- the order the shuffle picked them in.
-                            local order = {}
-                            for i, joker in ipairs(G.jokers.cards) do
-                                order[joker] = i
-                            end
-                            table.sort(targets, function(a, b)
-                                return (order[a] or 0) < (order[b] or 0)
-                            end)
-
                             for i, joker in ipairs(targets) do
                                 G.E_MANAGER:add_event(Event({
                                     trigger = 'after',
                                     delay = i == 1 and 0 or 0.1,
                                     func = function()
+                                        clear_perishable(joker)
                                         joker:set_eternal(true)
                                         joker:juice_up(0.3, 0.5)
                                         return true
@@ -134,6 +120,7 @@ function QOL_BUNDLE.funcs.get_ownership_spectral_ankh()
                                 trigger = 'after',
                                 delay = 0.1,
                                 func = function()
+                                    G.jokers:unhighlight_all()
                                     used_tarot:juice_up(0.3, 0.5)
                                     return true
                                 end

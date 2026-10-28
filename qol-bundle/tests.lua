@@ -207,11 +207,13 @@ function T.recover_case()
 	T.reset_config()
 end
 
--- The PB tests come from this same loader (registered as riosodu/pb/...), so
--- they need the same per-test baseline and failure recovery as the main tests.
+-- The PB and SF tests come from this same loader (registered as riosodu/pb/...
+-- and riosodu/sf/...), so they need the same per-test baseline and failure
+-- recovery as the main tests.
 local function is_qol_test(name)
 	return name:find("riosodu/qol_bundle", 1, true) ~= nil
 		or name:find("riosodu/pb", 1, true) ~= nil
+		or name:find("riosodu/sf", 1, true) ~= nil
 end
 
 BInt.on("test_start", function(name)
@@ -365,6 +367,7 @@ function T.loc_text(set, key)
 end
 
 T.PB = PB_UTIL ~= nil and PB_UTIL.light_suits ~= nil
+T.SF = next(SMODS.find_mod('eramdam.sticky-fingers')) ~= nil
 
 -- ---------------------------------------------------------------------------
 -- Load the per-group test files
@@ -389,6 +392,7 @@ local FILES = {
 	"tests/hit_the_road_repro.lua",
 	"tests/fix_regressions.lua",
 	"tests/pb_compat.lua",
+	"tests/sticky_fingers.lua",
 }
 
 for _, file in ipairs(FILES) do

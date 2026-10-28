@@ -11,7 +11,7 @@
 #   scripts/check-test-evidence.sh [--reports-dir DIR] [--verbose] <mod-dir>...
 #
 # Required evidence per mod:
-#   qol-bundle         main run covering riosodu/qol_bundle + PB run covering riosodu/pb
+#   qol-bundle         main run covering riosodu/qol_bundle + PB run covering riosodu/pb + SF run covering riosodu/sf
 #   black-seal         main run covering riosodu/black_seal
 #   rebalanced-stakes  main run covering riosodu/rebalanced_stakes
 #
@@ -36,6 +36,8 @@ usage() {
 mode_flags() { # MODE -> extra runner flags for that mode
     if [ "$1" = "pb" ]; then
         printf ' --pb'
+    elif [ "$1" = "sf" ]; then
+        printf ' --sf'
     fi
     return 0
 }

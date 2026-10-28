@@ -1,0 +1,25 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 0
+
+# Vanilla clears every non-hand highlight while controller HID is active.
+# Preserve a controller-selected Joker so the Ankh rework can read it from
+# G.jokers.highlighted. Gated on the Ankh config so other behavior is unchanged.
+[[patches]]
+[patches.pattern]
+target = "cardarea.lua"
+pattern = '''
+    --Check and see if controller is being used
+    if G.CONTROLLER.HID.controller and self ~= G.hand then self:unhighlight_all() end
+'''
+position = "at"
+match_indent = false
+times = 1
+payload = '''
+    --Check and see if controller is being used
+    if G.CONTROLLER.HID.controller and self ~= G.hand
+        and not (self == G.jokers and QOL_BUNDLE and QOL_BUNDLE.config.ankh_rework_enabled) then
+        self:unhighlight_all()
+    end
+'''

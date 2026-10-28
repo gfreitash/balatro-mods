@@ -133,85 +133,140 @@ return function(T)
 
 	-- === Ankh ============================================================
 
-	BInt.register_test("riosodu/qol_bundle/beta_ankh_strips_stickers_and_eternals_two", function(test)
+	BInt.register_test("riosodu/qol_bundle/beta_ankh_strips_selected_and_eternalizes_two", function(test)
 		setup(test, "QOL_BETA_ANKH_1", "ankh_rework_enabled", "c_ankh",
 			F.get_ownership_spectral_ankh)
 		test:spawn_joker("j_joker"):assert()
 		test:spawn_joker("j_greedy_joker"):assert()
+		test:spawn_joker("j_ice_cream"):assert()
 		test:spawn_joker("j_misprint"):assert()
 		test:spawn_joker("j_abstract"):assert()
-		test:spawn_joker("j_blue_joker"):assert()
 		test:spawn_consumable("c_ankh"):assert()
 
 		local a, b, c, d, e = G.jokers.cards[1], G.jokers.cards[2], G.jokers.cards[3],
 			G.jokers.cards[4], G.jokers.cards[5]
-		local e_cost, e_sell_cost = e.cost, e.sell_cost
+		local a_cost, a_sell_cost = a.cost, a.sell_cost
 
-		-- Three starters are Eternal: if Ankh failed to strip Eternal first,
-		-- the final Eternal count would stay above two.
+		-- Selected Joker: Eternal + Rental + Pinned. Eternal makes it ineligible
+		-- for the random Eternal pool before the strip.
 		a:set_eternal(true)
-		b:set_eternal(true)
-		c:set_eternal(true)
-		d:set_perishable(true)
-		e:set_rental(true)
+		a:set_rental(true)
 		a:add_sticker("pinned", true)
-		test:assert_eq(count_eternal(), 3, "precondition: three Eternal Jokers")
-		test:assert_true(d.ability.perishable, "precondition: a Perishable sticker is present")
-		test:assert_true(e.ability.rental, "precondition: a Rental sticker is present")
+		b:set_eternal(true)
+
+		-- d is eligible despite being Perishable; it must be cleansed before
+		-- receiving Eternal. Make it expired to exercise the debuff cleanup.
+		d:set_perishable(true)
+		d.ability.perish_tally = 0
+		d:set_debuff(true)
+
+		test:assert_eq(a.cost, 1, "precondition: Rental sets the Joker price to $1")
 		test:assert_true(a.pinned, "precondition: a Pinned sticker is present")
-		test:assert_eq(e.cost, 1, "precondition: Rental sets the Joker price to $1")
+		test:assert_true(d.debuff, "precondition: the expired Perishable Joker is disabled")
+
+		G.jokers:add_to_highlighted(a, true)
+		test:assert_eq(#G.jokers.highlighted, 1, "precondition: exactly one selected Joker")
 
 		test:use_consumable("c_ankh"):assert()
 		BInt._wait.stable_drain()
 
 		test:assert_eq(#G.jokers.cards, 5, "Ankh must not destroy or copy Jokers")
-		test:assert_eq(count_eternal(), 2,
-			"exactly two random Jokers should become Eternal (the three starters must be stripped first)")
-		for i, joker in ipairs({ a, b, c, d, e }) do
-			test:assert_true(not joker.ability.perishable, "Joker #" .. i .. " should lose Perishable")
-			test:assert_true(joker.ability.perish_tally == nil,
-				"Joker #" .. i .. " should lose the Perishable tally")
-			test:assert_true(not joker.ability.rental, "Joker #" .. i .. " should lose Rental")
-		end
+		test:assert_eq(#G.jokers.highlighted, 0, "using Ankh should clear the selection")
+
+		-- Selected Joker loses the three run stickers; Pinned survives.
+		test:assert_true(not a.ability.eternal, "the selected Joker should lose Eternal")
+		test:assert_true(not a.ability.perishable, "the selected Joker should not be Perishable")
+		test:assert_true(a.ability.perish_tally == nil, "the selected Joker should lose the tally")
+		test:assert_true(not a.ability.rental, "the selected Joker should lose Rental")
 		test:assert_true(a.pinned, "Pinned is intentionally out of scope and should survive")
-		test:assert_eq(e.cost, e_cost, "removing Rental should restore the Joker's cost")
-		test:assert_eq(e.sell_cost, e_sell_cost, "removing Rental should restore the Joker's sell cost")
+		test:assert_eq(a.cost, a_cost, "removing Rental should restore the Joker's cost")
+		test:assert_eq(a.sell_cost, a_sell_cost, "removing Rental should restore the sell cost")
+
+		-- Existing Eternal and incompatible Jokers stay untouched.
+		test:assert_true(b.ability.eternal, "an existing Eternal Joker should stay Eternal")
+		test:assert_true(not c.ability.eternal, "an eternal-incompatible Joker must not gain Eternal")
+
+		-- d/e are the only eligible Jokers, so both become Eternal. d is also
+		-- cleansed of Perishable and its expired debuff before becoming Eternal.
+		test:assert_true(d.ability.eternal, "the Perishable eligible Joker should become Eternal")
+		test:assert_true(not d.ability.perishable, "the random target should lose Perishable")
+		test:assert_true(d.ability.perish_tally == nil, "the random target should lose the tally")
+		test:assert_true(not d.debuff, "the expired Perishable target should be re-enabled")
+		test:assert_true(d.added_to_deck, "the re-enabled target should be back in the deck")
+		test:assert_true(e.ability.eternal, "the clean eligible Joker should become Eternal")
+
+		-- a was Eternal before use, so it is not randomly re-Eternalized.
+		test:assert_eq(count_eternal(), 3,
+			"only the existing Eternal and the two eligible Jokers should be Eternal")
+		test:assert_true(not a.ability.eternal, "the selected Eternal Joker must not be re-Eternalized")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_ankh_clears_expired_perishable_debuff", function(test)
+	BInt.register_test("riosodu/qol_bundle/beta_ankh_requires_selection", function(test)
+		setup(test, "QOL_BETA_ANKH_SELECT", "ankh_rework_enabled", "c_ankh",
+			F.get_ownership_spectral_ankh)
+		test:spawn_joker("j_joker"):assert()
+		test:spawn_consumable("c_ankh"):assert()
+
+		local ankh = G.consumeables.cards[#G.consumeables.cards]
+		test:assert_false(ankh:can_use_consumeable(), "Ankh needs a selected Joker")
+
+		G.jokers.cards[1]:click()
+		test:assert_eq(#G.jokers.highlighted, 1, "clicking a Joker should select it")
+		test:assert_true(ankh:can_use_consumeable(), "one selected Joker should enable Ankh")
+		G.jokers:unhighlight_all()
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/beta_ankh_single_expired_perishable_becomes_eternal", function(test)
 		setup(test, "QOL_BETA_ANKH_EXPIRED", "ankh_rework_enabled", "c_ankh",
 			F.get_ownership_spectral_ankh)
 		test:spawn_joker("j_joker"):assert()
-		test:spawn_joker("j_greedy_joker"):assert()
 		test:spawn_consumable("c_ankh"):assert()
 
-		local expired = G.jokers.cards[1]
-		expired:set_perishable(true)
-		expired.ability.perish_tally = 0
-		expired:set_debuff(true)
-		test:assert_true(expired.debuff, "precondition: an expired Perishable Joker is disabled")
-		test:assert_eq(expired.ability.perish_tally, 0, "precondition: the Perishable tally is exhausted")
+		local joker = G.jokers.cards[1]
+		joker:set_perishable(true)
+		joker.ability.perish_tally = 0
+		joker:set_debuff(true)
+		test:assert_true(joker.debuff, "precondition: the expired Perishable Joker is disabled")
 
+		G.jokers:add_to_highlighted(joker, true)
 		test:use_consumable("c_ankh"):assert()
 		BInt._wait.stable_drain()
 
-		test:assert_true(not expired.ability.perishable, "the expired Perishable sticker should be removed")
-		test:assert_true(expired.ability.perish_tally == nil, "the Perishable tally should be cleared")
-		test:assert_true(not expired.debuff, "removing an expired Perishable should re-enable the Joker")
-		test:assert_true(expired.added_to_deck, "the re-enabled Joker should be back in the deck")
+		test:assert_true(not joker.ability.perishable, "the expired Perishable sticker should be removed")
+		test:assert_true(joker.ability.perish_tally == nil, "the Perishable tally should be cleared")
+		test:assert_true(not joker.debuff, "removing an expired Perishable should re-enable the Joker")
+		test:assert_true(joker.added_to_deck, "the re-enabled Joker should be back in the deck")
+		test:assert_true(joker.ability.eternal,
+			"a single eligible Joker should become Eternal after being cleansed")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_ankh_fewer_than_two_jokers", function(test)
-		setup(test, "QOL_BETA_ANKH_2", "ankh_rework_enabled", "c_ankh",
+	BInt.register_test("riosodu/qol_bundle/beta_ankh_controller_selects_joker", function(test)
+		setup(test, "QOL_BETA_ANKH_CONTROLLER", "ankh_rework_enabled", "c_ankh",
 			F.get_ownership_spectral_ankh)
 		test:spawn_joker("j_joker"):assert()
 		test:spawn_consumable("c_ankh"):assert()
 
-		G.jokers.cards[1]:set_eternal(true)
-		test:use_consumable("c_ankh"):assert()
-		BInt._wait.stable_drain()
+		local joker = G.jokers.cards[1]
+		local ankh = G.consumeables.cards[#G.consumeables.cards]
+		local old_controller = G.CONTROLLER.HID.controller
 
-		test:assert_eq(count_eternal(), 1, "with one Joker, Ankh should make it Eternal")
+		local ok, err = pcall(function()
+			G.CONTROLLER.HID.controller = true
+			joker:click()
+			G.jokers:update(0)
+		end)
+		G.CONTROLLER.HID.controller = old_controller
+		if not ok then
+			error(err)
+		end
+
+		test:assert_eq(#G.jokers.highlighted, 1,
+			"a controller click should select exactly one Joker")
+		test:assert_true(G.jokers.highlighted[1] == joker,
+			"the controller-selected Joker should stay highlighted across updates")
+		test:assert_true(ankh:can_use_consumeable(),
+			"the controller-selected Joker should enable Ankh")
+		G.jokers:unhighlight_all()
 	end)
 
 	-- === Hex =============================================================

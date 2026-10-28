@@ -15,6 +15,10 @@
 #                      the reduced PB scope (default pattern "riosodu/pb").
 #                      Keep PB and non-PB runs separate: PB must not affect
 #                      unrelated tests, and both compat branches stay exercised.
+#   --sf               Sticky Fingers mode: adds the pinned test-only Sticky
+#                      Fingers GitHub mod and, unless a pattern is given, runs
+#                      the reduced SF scope (default pattern "riosodu/sf").
+#                      Keep SF and non-SF runs separate, like PB.
 #   --attach           The game is already running (launched once with
 #                      --keep-open): skips setup/launch and re-runs the selected
 #                      tests in the live session via the harness marker. The
@@ -42,6 +46,9 @@
 #   --pb               Adds thunderstore:PaperbackedProjects-Paperback@<pin>
 #                      (PAPERBACK_VERSION, default 0.9.1) and switches the
 #                      default pattern to riosodu/pb. Launch mode only.
+#   --sf               Adds github:eramdam/sticky-fingers@<pin>
+#                      (STICKY_FINGERS_VERSION, default 1.4.0) and switches the
+#                      default pattern to riosodu/sf. Launch mode only.
 #   --refresh-mods     Re-resolve / re-download instead of using the cache.
 #   --offline          Resolve from the cache only (no network).
 #   --dry-run          Print the setup plan (no writes, no launch) and exit.
@@ -62,7 +69,7 @@
 #
 # Notes:
 #   - --attach does not hot-reload mod/test code; file changes need a relaunch.
-#   - Mod-affecting flags (--mods/--pb/--refresh-mods/--offline/--dry-run) are
+#   - Mod-affecting flags (--mods/--pb/--sf/--refresh-mods/--offline/--dry-run) are
 #     rejected with --attach: the mod set is frozen when the session launches.
 #   - Backups live in lib/mod_folder_snapshots/ (gitignored); see
 #     scripts/test-mods.sh (plan|setup|teardown|clean|status|prune).
@@ -101,6 +108,7 @@ DO_SYNC=1
 ATTACH=0
 CLOSE_ON_FINISH=0
 PB_MODE=0
+SF_MODE=0
 DRY_RUN=0
 TEARDOWN=0
 MODS_SET=0
@@ -118,6 +126,7 @@ while [ $# -gt 0 ]; do
         --keep-visible) KEEP_VISIBLE=1; shift ;;
         --no-sync)      DO_SYNC=0; shift ;;
         --pb)           PB_MODE=1; shift ;;
+        --sf)           SF_MODE=1; shift ;;
         --mods)
             IFS=',' read -r -a _mods_split <<< "${2:?--mods requires a value}"
             MODS_SPECS+=("${_mods_split[@]}")
@@ -133,6 +142,11 @@ while [ $# -gt 0 ]; do
     esac
 done
 
+if [ "$PB_MODE" = 1 ] && [ "$SF_MODE" = 1 ]; then
+    log_error "--pb and --sf are separate test modes; run them in separate sessions."
+    exit 2
+fi
+
 if [ "$PB_MODE" = 1 ]; then
     MODS_SPECS+=("thunderstore:PaperbackedProjects-Paperback@${PAPERBACK_VERSION:-0.9.1}")
     if [ "$PATTERN_SET" = 0 ]; then
@@ -140,7 +154,14 @@ if [ "$PB_MODE" = 1 ]; then
     fi
 fi
 
-# '--mods none' (alone or alongside --pb) removes the content-mod entries.
+if [ "$SF_MODE" = 1 ]; then
+    MODS_SPECS+=("github:eramdam/sticky-fingers@${STICKY_FINGERS_VERSION:-1.4.0}")
+    if [ "$PATTERN_SET" = 0 ]; then
+        PATTERN="riosodu/sf"
+    fi
+fi
+
+# '--mods none' (alone or alongside --pb/--sf) removes the content-mod entries.
 if [ "$MODS_SET" = 1 ]; then
     _filtered=()
     for _s in "${MODS_SPECS[@]}"; do
@@ -150,12 +171,12 @@ if [ "$MODS_SET" = 1 ]; then
 fi
 
 MODS_TOUCHING=0
-if [ "$PB_MODE" = 1 ] || [ "$MODS_SET" = 1 ] || [ "$MODS_REFRESH" = 1 ] || [ "$MODS_OFFLINE" = 1 ] || [ "$DRY_RUN" = 1 ]; then
+if [ "$PB_MODE" = 1 ] || [ "$SF_MODE" = 1 ] || [ "$MODS_SET" = 1 ] || [ "$MODS_REFRESH" = 1 ] || [ "$MODS_OFFLINE" = 1 ] || [ "$DRY_RUN" = 1 ]; then
     MODS_TOUCHING=1
 fi
 
 if [ "$ATTACH" = 1 ] && [ "$MODS_TOUCHING" = 1 ]; then
-    log_warn "Mod-affecting flags (--mods, --pb, --refresh-mods, --offline, --dry-run) only apply to launch mode; --attach uses the running session's load state."
+    log_warn "Mod-affecting flags (--mods, --pb, --sf, --refresh-mods, --offline, --dry-run) only apply to launch mode; --attach uses the running session's load state."
     exit 2
 fi
 
@@ -165,7 +186,7 @@ if [ "$TEARDOWN" = 1 ] && [ "$KEEP_OPEN" = 1 ]; then
 fi
 
 if [ "$DO_SYNC" = 0 ] && [ "$MODS_TOUCHING" = 1 ]; then
-    log_error "--no-sync cannot be combined with mod-affecting flags (--mods, --pb, --refresh-mods, --offline, --dry-run)."
+    log_error "--no-sync cannot be combined with mod-affecting flags (--mods, --pb, --sf, --refresh-mods, --offline, --dry-run)."
     exit 2
 fi
 
@@ -389,12 +410,16 @@ main() {
         log_warn "Mod/test file changes are NOT hot-reloaded; relaunch for those."
         local stamp="$mods_dir/integration_runner/session.txt"
         if [ -f "$stamp" ]; then
-            local stamp_mods stamp_pb
+            local stamp_mods stamp_pb stamp_sf
             stamp_mods="$(sed -n 's/^mods=//p' "$stamp" | head -n1)"
             stamp_pb="$(sed -n 's/^pb=//p' "$stamp" | head -n1)"
-            log_info "Session mod set: ${stamp_mods:-<none>} (pb=${stamp_pb:-?})"
+            stamp_sf="$(sed -n 's/^sf=//p' "$stamp" | head -n1)"
+            log_info "Session mod set: ${stamp_mods:-<none>} (pb=${stamp_pb:-?}, sf=${stamp_sf:-?})"
             if [[ "$PATTERN" == *"/pb"* ]] && [ "$stamp_pb" = "0" ]; then
                 log_warn "Pattern '$PATTERN' looks like a PB suite, but this session was launched without --pb."
+            fi
+            if [[ "$PATTERN" == *"/sf"* ]] && [ "$stamp_sf" = "0" ]; then
+                log_warn "Pattern '$PATTERN' looks like an SF suite, but this session was launched without --sf."
             fi
         else
             log_warn "No session stamp found; the running session was not launched by this harness."
@@ -413,6 +438,10 @@ main() {
             if [ "$PB_MODE" = 1 ]; then
                 MODS_PB_FLAG=1
             fi
+            MODS_SF_FLAG=0
+            if [ "$SF_MODE" = 1 ]; then
+                MODS_SF_FLAG=1
+            fi
             log_info "Building a clean Mods folder (${#MODS_SPECS[@]} mod spec(s) + infra)..."
             if ! mods_setup "$mods_dir" "$save_dir" "${MODS_SPECS[@]}"; then
                 log_error "Mod setup failed."
@@ -422,6 +451,11 @@ main() {
                 [ -d "$mods_dir/Paperback" ] || { log_error "PB mode requested but Mods/Paperback is missing after setup."; exit 1; }
             else
                 [ ! -e "$mods_dir/Paperback" ] || { log_error "Main run must stay PB-free but Mods/Paperback exists after setup."; exit 1; }
+            fi
+            if [ "$SF_MODE" = 1 ]; then
+                [ -d "$mods_dir/Sticky_Fingers" ] || { log_error "SF mode requested but Mods/Sticky_Fingers is missing after setup."; exit 1; }
+            else
+                [ ! -e "$mods_dir/Sticky_Fingers" ] || { log_error "Main/SF-free run must not include Mods/Sticky_Fingers."; exit 1; }
             fi
             if ! record_launch_fingerprints "$mods_dir"; then
                 log_warn "Could not record launch fingerprints; this session will not produce test evidence."
@@ -501,10 +535,13 @@ main() {
         else
             # The session stamp records the launch mode (attach runs cannot pass
             # --pb, so the CLI flag alone would mislabel a PB session).
-            local ev_mode="main" stamp_pb
+            local ev_mode="main" stamp_pb stamp_sf
             stamp_pb="$(awk -F= '$1 == "pb" { print $2; exit }' "$mods_dir/integration_runner/session.txt" 2>/dev/null || true)"
+            stamp_sf="$(awk -F= '$1 == "sf" { print $2; exit }' "$mods_dir/integration_runner/session.txt" 2>/dev/null || true)"
             if [ "$stamp_pb" = "1" ]; then
                 ev_mode="pb"
+            elif [ "$stamp_sf" = "1" ]; then
+                ev_mode="sf"
             fi
             local -a ev_mods=()
             mapfile -t ev_mods < <(evidence_covered_mods "$ev_mode" "$PATTERN" $(local_mods_for_evidence))

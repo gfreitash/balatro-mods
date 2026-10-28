@@ -63,6 +63,7 @@ printf 'BInt.register_test("riosodu/qol_bundle/alpha", function(test) end)\n' > 
 printf 'BInt.register_test("riosodu/qol_bundle/beta", function(test) end)\n' > qol-bundle/tests/a.lua
 printf 'BInt.register_test("riosodu/qol_bundle/beta2", function(test) end)\n' > qol-bundle/tests/b.lua
 printf 'BInt.register_test("riosodu/pb/compat_alpha", function(test) end)\n' > qol-bundle/tests/pb_compat.lua
+printf 'BInt.register_test("riosodu/sf/compat_alpha", function(test) end)\n' > qol-bundle/tests/sf_compat.lua
 printf '{"name":"Black_Seal","version":"1.0.0"}\n' > black-seal/smods.json
 printf 'BInt.register_test("riosodu/black_seal/x", function(test) end)\n' > black-seal/tests.lua
 printf 'return "1.0.0"\n' > _common/version.lua
@@ -127,10 +128,16 @@ check "expected main tests" \
 check "expected pb tests" \
     "$(evidence_expected_tests qol-bundle riosodu/pb | paste -sd, -)" \
     "riosodu/pb/compat_alpha"
+check "expected sf tests" \
+    "$(evidence_expected_tests qol-bundle riosodu/sf | paste -sd, -)" \
+    "riosodu/sf/compat_alpha"
 check "expected unknown suite" "$(evidence_expected_tests qol-bundle riosodu/nope)" ""
 check "expected tests for a whole mode" \
     "$(evidence_mode_expected_tests qol-bundle main | paste -sd, -)" \
     "riosodu/qol_bundle/alpha,riosodu/qol_bundle/beta,riosodu/qol_bundle/beta2"
+check "expected tests for sf mode" \
+    "$(evidence_mode_expected_tests qol-bundle sf | paste -sd, -)" \
+    "riosodu/sf/compat_alpha"
 
 check_exit "pattern covers exact suite"  0 evidence_pattern_covers_suite qol-bundle riosodu/qol_bundle riosodu/qol_bundle
 check_exit "pattern covers all suites"   0 evidence_pattern_covers_suite qol-bundle riosodu riosodu/qol_bundle
@@ -155,12 +162,13 @@ check "main block totals" "$(jq -c '.runs.main.totals' "$MAIN_REPORT")" '{"total
 check "main block has only its own mod hash" "$(jq -r '.runs.main.hashes.mods | keys | join(",")' "$MAIN_REPORT")" "qol-bundle"
 check "main block filtered to the qol suite" "$(jq -r '.runs.main.tests[].name' "$MAIN_REPORT" | paste -sd, -)" "riosodu/qol_bundle/alpha,riosodu/qol_bundle/beta,riosodu/qol_bundle/beta2"
 check "main write leaves pb absent" "$(jq -r '.runs.pb // "absent"' "$MAIN_REPORT")" "absent"
+check "main write leaves sf absent" "$(jq -r '.runs.sf // "absent"' "$MAIN_REPORT")" "absent"
 
 check "covered mods for the qol suite" "$(evidence_covered_mods main riosodu/qol_bundle qol-bundle black-seal | paste -sd, -)" "qol-bundle"
 check "covered mods for the full main pattern" "$(evidence_covered_mods main riosodu qol-bundle black-seal | paste -sd, -)" "qol-bundle,black-seal"
 check "covered mods for a narrow pattern" "$(evidence_covered_mods main riosodu/qol_bundle/alpha qol-bundle | paste -sd, -)" ""
 
-# qol-bundle also requires PB evidence.
+# qol-bundle also requires PB and SF evidence.
 check_exit "gate requires pb evidence for qol-bundle" 1 "$CHECKER" qol-bundle
 
 printf 'Integration Test Results\n========================\n\nTotal: 1\nPassed: 1\nFailed: 0\nDuration: 0.5s\n\n' > results-pb.txt
@@ -169,7 +177,17 @@ PB_REPORT="$(evidence_write_report pb riosodu/pb results-pb.txt test-reports qol
 check "pb write reuses the mod file" "$PB_REPORT" "$MAIN_REPORT"
 check "pb block totals" "$(jq -c '.runs.pb.totals' "$MAIN_REPORT")" '{"total":1,"passed":1,"failed":0}'
 check "pb write preserves main" "$(jq -c '.runs.main.totals' "$MAIN_REPORT")" '{"total":3,"passed":3,"failed":0}'
-check_exit "gate passes with main+pb evidence" 0 "$CHECKER" qol-bundle
+check "pb write leaves sf absent" "$(jq -r '.runs.sf // "absent"' "$MAIN_REPORT")" "absent"
+check_exit "gate still requires sf evidence for qol-bundle" 1 "$CHECKER" qol-bundle
+
+printf 'Integration Test Results\n========================\n\nTotal: 1\nPassed: 1\nFailed: 0\nDuration: 0.5s\n\n' > results-sf.txt
+printf 'test=riosodu/sf/compat_alpha\tpass\n' >> results-sf.txt
+SF_REPORT="$(evidence_write_report sf riosodu/sf results-sf.txt test-reports qol-bundle)"
+check "sf write reuses the mod file" "$SF_REPORT" "$MAIN_REPORT"
+check "sf block totals" "$(jq -c '.runs.sf.totals' "$MAIN_REPORT")" '{"total":1,"passed":1,"failed":0}'
+check "sf write preserves main" "$(jq -c '.runs.main.totals' "$MAIN_REPORT")" '{"total":3,"passed":3,"failed":0}'
+check "sf write preserves pb" "$(jq -c '.runs.pb.totals' "$MAIN_REPORT")" '{"total":1,"passed":1,"failed":0}'
+check_exit "gate passes with main+pb+sf evidence" 0 "$CHECKER" qol-bundle
 
 # Content change invalidates until the suite is re-run.
 printf 'return { changed = true }\n' > qol-bundle/src/init.lua

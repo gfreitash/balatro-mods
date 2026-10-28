@@ -433,7 +433,7 @@ return {
             },
             c_ankh_modified = {
                 "Remove os adesivos {C:qolb_eternal}Eterna{}, {C:qolb_perishable}Perecível{}",
-                "e {C:qolb_rental}Aluguel{} de todos os {C:attention}Curingas{};",
+                "e {C:qolb_rental}Aluguel{} do {C:attention}Curinga{} selecionado;",
                 "dois {C:attention}Curingas{} aleatórios ficam {C:qolb_eternal}Eternos",
             },
             c_hex_original = {
@@ -551,9 +551,8 @@ return {
             },
             qolb_ankh_rework_label = 'Ativar reformulação do Ankh',
             qolb_ankh_rework_info = {
-                'O Ankh remove os adesivos {C:qolb_eternal}Eterna{}, {C:qolb_perishable}Perecível{}',
-                'e {C:qolb_rental}Aluguel{} de todos os Curingas',
-                'e deixa dois Curingas aleatórios {C:qolb_eternal}Eternos'
+                'O Ankh remove os adesivos {C:qolb_eternal}Eterna{}, {C:qolb_perishable}Perecível{} e {C:qolb_rental}Aluguel{}',
+                'do {C:attention}Curinga{} selecionado e deixa dois Curingas aleatórios {C:qolb_eternal}Eternos'
             },
             qolb_lovers_two_cards_label = 'Ativar melhoria de 2 cartas dos Amantes',
             qolb_lovers_two_cards_info = {

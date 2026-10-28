@@ -5,18 +5,18 @@
     "main": {
       "mode": "main",
       "pattern": "riosodu/qol_bundle",
-      "generated_at": "2026-10-28T13:35:27Z",
-      "git_head": "4088847b5fa04ff57e231d10fe6421eccc63f997",
+      "generated_at": "2026-10-28T14:47:44Z",
+      "git_head": "6fc0e746efbc28b5477a002042ba9f855b417a6b",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "qol-bundle": "3f11da79cc85a8f1177e38a715c37fe111bc05f5e33e3111bdc4dac7bca7210b"
+          "qol-bundle": "5aed15d7d08c45bf5e740f2671e0ef66655dcefca0518401586f215966422aa3"
         },
         "harness": "cf2a1fd25af2361b9ae0aa1ea077ee579d27b1134193504da07da2a42684f831"
       },
       "totals": {
-        "total": 171,
-        "passed": 171,
+        "total": 172,
+        "passed": 172,
         "failed": 0
       },
       "tests": [
@@ -529,15 +529,19 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_ankh_strips_stickers_and_eternals_two",
+          "name": "riosodu/qol_bundle/beta_ankh_strips_selected_and_eternalizes_two",
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_ankh_clears_expired_perishable_debuff",
+          "name": "riosodu/qol_bundle/beta_ankh_requires_selection",
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_ankh_fewer_than_two_jokers",
+          "name": "riosodu/qol_bundle/beta_ankh_single_expired_perishable_becomes_eternal",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/beta_ankh_controller_selects_joker",
           "passed": true
         },
         {
@@ -709,12 +713,12 @@
     "pb": {
       "mode": "pb",
       "pattern": "riosodu/pb",
-      "generated_at": "2026-10-28T13:37:18Z",
-      "git_head": "4088847b5fa04ff57e231d10fe6421eccc63f997",
+      "generated_at": "2026-10-28T14:48:18Z",
+      "git_head": "6fc0e746efbc28b5477a002042ba9f855b417a6b",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "qol-bundle": "3f11da79cc85a8f1177e38a715c37fe111bc05f5e33e3111bdc4dac7bca7210b"
+          "qol-bundle": "5aed15d7d08c45bf5e740f2671e0ef66655dcefca0518401586f215966422aa3"
         },
         "harness": "cf2a1fd25af2361b9ae0aa1ea077ee579d27b1134193504da07da2a42684f831"
       },
@@ -774,6 +778,38 @@
         },
         {
           "name": "riosodu/pb/pb_spectral_and_voucher_texts",
+          "passed": true
+        }
+      ]
+    },
+    "sf": {
+      "mode": "sf",
+      "pattern": "riosodu/sf",
+      "generated_at": "2026-10-28T14:49:00Z",
+      "git_head": "6fc0e746efbc28b5477a002042ba9f855b417a6b",
+      "worktree_dirty": true,
+      "hashes": {
+        "mods": {
+          "qol-bundle": "5aed15d7d08c45bf5e740f2671e0ef66655dcefca0518401586f215966422aa3"
+        },
+        "harness": "cf2a1fd25af2361b9ae0aa1ea077ee579d27b1134193504da07da2a42684f831"
+      },
+      "totals": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0
+      },
+      "tests": [
+        {
+          "name": "riosodu/sf/sf_loaded_sanity",
+          "passed": true
+        },
+        {
+          "name": "riosodu/sf/sf_touch_tap_selects_joker",
+          "passed": true
+        },
+        {
+          "name": "riosodu/sf/sf_touch_ankh_flow",
           "passed": true
         }
       ]

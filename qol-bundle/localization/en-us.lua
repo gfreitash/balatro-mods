@@ -432,7 +432,7 @@ return {
             },
             c_ankh_modified = {
                 "Remove {C:qolb_eternal}Eternal{}, {C:qolb_perishable}Perishable{} and",
-                "{C:qolb_rental}Rental{} stickers from all {C:attention}Jokers{};",
+                "{C:qolb_rental}Rental{} stickers from the selected {C:attention}Joker{};",
                 "two random {C:attention}Jokers{} become {C:qolb_eternal}Eternal",
             },
             c_hex_original = {
@@ -550,9 +550,8 @@ return {
             },
             qolb_ankh_rework_label = 'Enable Ankh Rework',
             qolb_ankh_rework_info = {
-                'Ankh removes {C:qolb_eternal}Eternal{}, {C:qolb_perishable}Perishable{}',
-                'and {C:qolb_rental}Rental{} stickers from all Jokers',
-                'and makes two random Jokers {C:qolb_eternal}Eternal'
+                'Ankh removes {C:qolb_eternal}Eternal{}, {C:qolb_perishable}Perishable{} and {C:qolb_rental}Rental{} stickers',
+                'from the selected {C:attention}Joker{} and makes two random Jokers {C:qolb_eternal}Eternal'
             },
             qolb_lovers_two_cards_label = 'Enable The Lovers Two-Card Enhancement',
             qolb_lovers_two_cards_info = {

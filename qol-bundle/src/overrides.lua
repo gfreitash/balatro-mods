@@ -182,6 +182,17 @@ function Blind:debuff_card(card, from_blind)
 end
 
 function Card:can_use_consumeable(any_state, skip_check)
+    -- Ankh selection: exactly one highlighted Joker is required.
+    if self.ability and self.ability.name == 'Ankh'
+        and QOL_BUNDLE.config.ankh_rework_enabled then
+        local can_use_original = QOL_BUNDLE.original.Card_can_use_consumeable(self, any_state, skip_check)
+        if not can_use_original then
+            return false
+        end
+        return G.jokers ~= nil and G.jokers.highlighted ~= nil
+            and #G.jokers.highlighted == 1
+    end
+
     -- Early return if not Sigil/Ouija OR if the overrides are disabled
     if not self.ability
         or (self.ability.name ~= 'Ouija' and self.ability.name ~= 'Sigil')
@@ -363,12 +374,31 @@ end
 
 -- Ankh rework: the reworked Ankh no longer copies a Joker, so the vanilla
 -- "no free Joker slot" check must not block it. Every other consumable keeps
--- the vanilla check.
+-- the vanilla check. Selection is gated separately in can_use_consumeable.
 QOL_BUNDLE.original.Card_check_use = Card.check_use
 function Card:check_use()
     if QOL_BUNDLE.config.ankh_rework_enabled and self.ability.name == 'Ankh' then
         return nil
     end
     return QOL_BUNDLE.original.Card_check_use(self)
+end
+
+-- Controller support: vanilla CardArea:can_highlight only allows hand cards
+-- while controller HID is active. Let a controller click on a Joker toggle the
+-- Ankh selection without changing can_highlight, which would interfere with
+-- Joker reordering and its coyote-time handling.
+QOL_BUNDLE.original.Card_click = Card.click
+function Card:click()
+    if G.jokers and self.area == G.jokers and QOL_BUNDLE.config.ankh_rework_enabled
+        and G.CONTROLLER and G.CONTROLLER.HID.controller then
+        if self.highlighted then
+            G.jokers:remove_from_highlighted(self)
+            play_sound('cardSlide2', nil, 0.3)
+        else
+            G.jokers:add_to_highlighted(self)
+        end
+        return
+    end
+    return QOL_BUNDLE.original.Card_click(self)
 end
 

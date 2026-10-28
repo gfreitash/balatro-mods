@@ -4,19 +4,19 @@
   "runs": {
     "main": {
       "mode": "main",
-      "pattern": "riosodu",
-      "generated_at": "2026-10-22T22:40:06Z",
-      "git_head": "907688f830cef984bac1a1f8129d1b964065cef2",
+      "pattern": "riosodu/qol_bundle",
+      "generated_at": "2026-10-28T13:35:27Z",
+      "git_head": "4088847b5fa04ff57e231d10fe6421eccc63f997",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "qol-bundle": "d6373b6d51571c54b0f64ce33fd2c4df6368073c0d793a5c26a0d95d0d637cf8"
+          "qol-bundle": "3f11da79cc85a8f1177e38a715c37fe111bc05f5e33e3111bdc4dac7bca7210b"
         },
         "harness": "cf2a1fd25af2361b9ae0aa1ea077ee579d27b1134193504da07da2a42684f831"
       },
       "totals": {
-        "total": 168,
-        "passed": 168,
+        "total": 171,
+        "passed": 171,
         "failed": 0
       },
       "tests": [
@@ -525,7 +525,15 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/beta_wraith_accelerates_perishable_timer",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/beta_ankh_strips_stickers_and_eternals_two",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/beta_ankh_clears_expired_perishable_debuff",
           "passed": true
         },
         {
@@ -598,6 +606,10 @@
         },
         {
           "name": "riosodu/qol_bundle/beta_planet_merchant_context_and_planet_lookup",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/ankh_tooltip_uses_sticker_colours",
           "passed": true
         },
         {
@@ -697,12 +709,12 @@
     "pb": {
       "mode": "pb",
       "pattern": "riosodu/pb",
-      "generated_at": "2026-10-22T22:40:32Z",
-      "git_head": "907688f830cef984bac1a1f8129d1b964065cef2",
+      "generated_at": "2026-10-28T13:37:18Z",
+      "git_head": "4088847b5fa04ff57e231d10fe6421eccc63f997",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "qol-bundle": "d6373b6d51571c54b0f64ce33fd2c4df6368073c0d793a5c26a0d95d0d637cf8"
+          "qol-bundle": "3f11da79cc85a8f1177e38a715c37fe111bc05f5e33e3111bdc4dac7bca7210b"
         },
         "harness": "cf2a1fd25af2361b9ae0aa1ea077ee579d27b1134193504da07da2a42684f831"
       },

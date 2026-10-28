@@ -63,6 +63,8 @@ return function(T)
 		test:assert_true(not eternal.ability.perishable, "Eternal Jokers must not become Perishable")
 		test:assert_true(G.jokers.cards[3].ability.perishable == true,
 			"every other Joker should become Perishable")
+		test:assert_eq(G.jokers.cards[3].ability.perish_tally, G.GAME.perishable_rounds,
+			"a newly Perishable Joker should get a fresh timer")
 	end)
 
 	BInt.register_test("riosodu/qol_bundle/beta_wraith_single_joker", function(test)
@@ -81,6 +83,52 @@ return function(T)
 			"the single source Joker must not become Perishable")
 		test:assert_true(not G.jokers.cards[2].ability.perishable,
 			"the copy must not become Perishable")
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/beta_wraith_accelerates_perishable_timer", function(test)
+		setup(test, "QOL_BETA_WRAITH_TIMER", "wraith_rework_enabled", "c_wraith",
+			F.get_ownership_spectral_wraith)
+		test:spawn_joker("j_joker"):assert()
+		test:spawn_joker("j_greedy_joker"):assert()
+		test:spawn_joker("j_misprint"):assert()
+		test:spawn_joker("j_abstract"):assert()
+		test:spawn_consumable("c_wraith"):assert()
+
+		local source, three, last, expired = G.jokers.cards[1], G.jokers.cards[2],
+			G.jokers.cards[3], G.jokers.cards[4]
+
+		source:set_perishable(true)
+		source.ability.perish_tally = 4
+
+		three:set_perishable(true)
+		three.ability.perish_tally = 3
+
+		last:set_perishable(true)
+		last.ability.perish_tally = 1
+
+		expired:set_perishable(true)
+		expired.ability.perish_tally = 0
+		expired:set_debuff(true)
+		test:assert_true(expired.debuff, "precondition: the expired Joker is disabled")
+
+		-- Chosen Joker: index 1.
+		test:mock("pseudorandom_element", 1)
+		test:use_consumable("c_wraith"):assert()
+		test:clear_all_mocks()
+		BInt._wait.stable_drain()
+
+		test:assert_eq(source.ability.perish_tally, 4,
+			"the chosen Joker's timer must not change")
+		test:assert_eq(G.jokers.cards[#G.jokers.cards].ability.perish_tally, 4,
+			"the copy must inherit the timer without advancing it")
+		test:assert_eq(three.ability.perish_tally, 2,
+			"an existing Perishable timer should advance by one round")
+		test:assert_eq(last.ability.perish_tally, 0,
+			"a Joker on its last round should expire")
+		test:assert_true(last.debuff, "the expiring Joker should be disabled immediately")
+		test:assert_eq(expired.ability.perish_tally, 0,
+			"an already expired timer must not be reset or go negative")
+		test:assert_true(expired.debuff, "an already expired Joker should stay disabled")
 	end)
 
 	-- === Ankh ============================================================

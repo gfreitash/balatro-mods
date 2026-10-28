@@ -34,8 +34,14 @@ function QOL_BUNDLE.funcs.get_ownership_spectral_wraith()
 
                     for _, joker in ipairs(G.jokers.cards) do
                         if joker ~= chosen and joker ~= copy and not SMODS.is_eternal(joker, used_tarot) then
-                            -- set_perishable also enforces perishable_compat.
-                            joker:set_perishable(true)
+                            if joker.ability.perishable then
+                                -- Advance the existing timer through the normal
+                                -- expiry/debuff path instead of resetting it.
+                                joker:calculate_perishable()
+                            else
+                                -- set_perishable also enforces perishable_compat.
+                                joker:set_perishable(true)
+                            end
                         end
                     end
                     return true

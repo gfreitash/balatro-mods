@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- Renamed the 8 Ball and Space Joker options to "Easier ..." for consistency with Wheel of Fortune.
 - Ankh rework (beta): now removes Eternal, Perishable and Rental stickers from the selected Joker and makes up to two random Jokers Eternal. Perishable targets are cleansed before becoming Eternal; Pinned and modded stickers are left untouched. Selection works with mouse, controller and touch.
 - Hex rework (beta): now applies only Eternal, Perishable or Rental (modded variants are ignored, since their side effects cannot be known). The tooltip and config text now name all three explicitly.
 

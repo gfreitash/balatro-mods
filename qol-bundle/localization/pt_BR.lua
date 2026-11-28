@@ -442,9 +442,9 @@ return {
                 "todos os outros Curingas",
             },
             c_hex_modified = {
-                "Adiciona {C:dark_edition}Policromático{} e um",
-                "{C:attention}adesivo{} aleatório a um",
-                "{C:attention}Curinga{} aleatório",
+                "Adiciona {C:dark_edition}Policromático{} e",
+                "{C:qolb_eternal}Eterno{}, {C:qolb_perishable}Perecível{}",
+                "ou {C:qolb_rental}Aluguel{} a um {C:attention}Curinga{} aleatório",
             },
             c_lovers_original = {
                 "Aprimora {C:attention}#1#{} carta",
@@ -566,8 +566,9 @@ return {
             },
             qolb_hex_rework_label = 'Ativar reformulação do Feitiço',
             qolb_hex_rework_info = {
-                'O Feitiço adiciona Poli e um adesivo aleatório',
-                'a um Curinga sem destruir os outros'
+                'O Feitiço adiciona Poli e um Eterno,',
+                'Perecível ou Aluguel a um Curinga',
+                'sem destruir os outros'
             },
             qolb_matador_rework_label = 'Ativar reformulação do Matador',
             qolb_matador_rework_info = {

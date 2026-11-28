@@ -103,6 +103,8 @@ local CENTER_FIELDS = {
 	"cost",
 	"enhancement_gate",
 	"update",
+	"use",
+	"can_use",
 	"taken_ownership",
 	"is_loc_modified",
 	"generate_ui",

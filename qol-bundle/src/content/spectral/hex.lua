@@ -1,17 +1,23 @@
 -- Override Hex: still adds Polychrome to a random Joker, but instead of
--- destroying the others it rolls one random sticker for that same Joker.
--- Vanilla compat rules apply (no Perishable on Eternal, etc.).
+-- destroying the others it rolls one of the three vanilla run stickers for
+-- that same Joker. Vanilla compat rules apply (no Perishable on Eternal, etc.).
+--
+-- Only Eternal, Perishable and Rental are considered. Iterating
+-- SMODS.Sticker.obj_buffer would also pull in modded stickers, whose side
+-- effects this mod cannot know about.
+local HEX_STICKERS = { 'eternal', 'perishable', 'rental' }
+
 function QOL_BUNDLE.funcs.get_ownership_spectral_hex()
     if not QOL_BUNDLE.config.hex_rework_enabled then
         return
     end
 
     -- Stickers that can legally be applied to this card right now, using the
-    -- vanilla setters' own compatibility rules for the base game stickers.
+    -- vanilla compat rules for the three run stickers.
     local function sticker_candidates(joker)
         local out = {}
-        for _, key in ipairs(SMODS.Sticker.obj_buffer) do
-            if key ~= 'pinned' and not joker.ability[key] then
+        for _, key in ipairs(HEX_STICKERS) do
+            if not joker.ability[key] then
                 local ok = true
                 if key == 'eternal' then
                     ok = joker.config.center.eternal_compat and not joker.ability.perishable
@@ -26,19 +32,7 @@ function QOL_BUNDLE.funcs.get_ownership_spectral_hex()
         return out
     end
 
-    local function apply_sticker(joker, key)
-        if key == 'eternal' then
-            joker:set_eternal(true)
-        elseif key == 'perishable' then
-            joker:set_perishable(true)
-        elseif key == 'rental' then
-            joker:set_rental(true)
-        else
-            joker:add_sticker(key, true)
-        end
-    end
-
-    QOL_BUNDLE.state.hex = SMODS.Consumable:take_ownership('c_hex', {
+    local hex_definition = {
         use = function(self, card, area, copier)
             local used_tarot = copier or card
             local pool = {}
@@ -60,14 +54,20 @@ function QOL_BUNDLE.funcs.get_ownership_spectral_hex()
                         return true
                     end
 
-                    target:set_edition({ polychrome = true }, true)
+                    -- SMODS prefers the string form of set_edition; it is the
+                    -- stable API across Steamodded versions.
+                    target:set_edition('e_polychrome', true)
                     check_for_unlock({ type = 'have_edition' })
 
                     local candidates = sticker_candidates(target)
                     if #candidates > 0 then
                         local sticker_key = pseudorandom_element(candidates, pseudoseed('hex_sticker'))
                         if sticker_key then
-                            apply_sticker(target, sticker_key)
+                            -- add_sticker runs the SMODS sticker apply hooks
+                            -- (Rental updates the cost, Perishable resets the
+                            -- tally). The vanilla run stickers opt out of the
+                            -- random shop roll, hence bypass_check.
+                            target:add_sticker(sticker_key, true)
                         end
                     end
 
@@ -77,11 +77,24 @@ function QOL_BUNDLE.funcs.get_ownership_spectral_hex()
             }))
             delay(0.5)
         end
-    })
+    }
+
+    -- take_ownership only dereferences SMODS.current_mod while mods are
+    -- loading; this runs at file load, so the global is still set.
+    QOL_BUNDLE.state.hex = SMODS.Consumable:take_ownership('c_hex', hex_definition)
+
+    local function takeover_active()
+        local center = G.P_CENTERS and G.P_CENTERS.c_hex
+        return center ~= nil
+            and center == QOL_BUNDLE.state.hex
+            and center.use == hex_definition.use
+    end
 
     local apply_localization = function()
         local loc = localize('c_hex_original')
-        if QOL_BUNDLE.config.hex_rework_enabled then
+        -- Keep the tooltip honest: only show the reworked text while our
+        -- takeover is actually installed on the live center.
+        if QOL_BUNDLE.config.hex_rework_enabled and takeover_active() then
             loc = localize('c_hex_modified')
         end
         G.localization.descriptions.Spectral.c_hex.text = loc

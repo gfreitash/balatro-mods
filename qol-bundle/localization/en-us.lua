@@ -442,8 +442,8 @@ return {
             },
             c_hex_modified = {
                 "Add {C:dark_edition}Polychrome{} and a",
-                "random {C:attention}sticker{} to a random",
-                "{C:attention}Joker{}",
+                "{C:qolb_eternal}Eternal{}, {C:qolb_perishable}Perishable{} or {C:qolb_rental}Rental{}",
+                "to a random {C:attention}Joker{}",
             },
             c_lovers_original = {
                 "Enhances {C:attention}#1#{} selected",
@@ -565,8 +565,9 @@ return {
             },
             qolb_hex_rework_label = 'Enable Hex Rework',
             qolb_hex_rework_info = {
-                'Hex adds Polychrome and a random sticker',
-                'to a random Joker without destroying the others'
+                'Hex adds Polychrome and a random Eternal,',
+                'Perishable or Rental to a random Joker',
+                'without destroying the others'
             },
             qolb_matador_rework_label = 'Enable Matador Rework',
             qolb_matador_rework_info = {

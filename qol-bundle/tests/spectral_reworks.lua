@@ -6,8 +6,8 @@
 -- Ankh:   strips the vanilla run stickers (Eternal, Perishable, Rental) from
 --         every Joker, then up to two random Eternal-compatible Jokers become
 --         Eternal. Modded stickers and Pinned are intentionally untouched.
--- Hex:    gives Polychrome AND one random applicable sticker to the same
---         random Joker; no other Joker is destroyed or modified.
+-- Hex:    gives Polychrome AND one random Eternal, Perishable or Rental to
+--         the same random Joker; no other Joker is destroyed or modified.
 
 return function(T)
 	local F = QOL_BUNDLE.funcs
@@ -271,6 +271,39 @@ return function(T)
 
 	-- === Hex =============================================================
 
+	--- Snapshot the current Joker references so a test can prove that using
+	--- Hex did not destroy (or replace) any of them.
+	local function snapshot_jokers()
+		local refs = {}
+		for i, joker in ipairs(G.jokers.cards) do
+			refs[i] = joker
+		end
+		return refs
+	end
+
+	local function assert_same_jokers(test, refs)
+		test:assert_eq(#G.jokers.cards, #refs, "Hex must not destroy or create Jokers")
+		for i, joker in ipairs(refs) do
+			test:assert_true(G.jokers.cards[i] == joker,
+				"Joker " .. i .. " must still be the same card after Hex")
+		end
+	end
+
+	local function has_run_sticker(joker)
+		return joker.ability.eternal or joker.ability.perishable or joker.ability.rental
+	end
+
+	--- create_card() polls a random edition for every spawned Joker, even when
+	--- a key is forced. Strip them so the target pool and index mocks are
+	--- deterministic.
+	local function clear_editions()
+		for _, joker in ipairs(G.jokers.cards) do
+			if joker.edition then
+				joker:set_edition(nil, true, true)
+			end
+		end
+	end
+
 	BInt.register_test("riosodu/qol_bundle/beta_hex_polychrome_and_sticker_on_one_joker", function(test)
 		setup(test, "QOL_BETA_HEX_1", "hex_rework_enabled", "c_hex",
 			F.get_ownership_spectral_hex)
@@ -279,7 +312,16 @@ return function(T)
 		test:spawn_joker("j_misprint"):assert()
 		test:spawn_consumable("c_hex"):assert()
 
-		local jokers_before = #G.jokers.cards
+		clear_editions()
+		local refs = snapshot_jokers()
+
+		-- The SMODS takeover must actually be installed on the live center:
+		-- issue #11 reported vanilla Hex behavior, i.e. the custom use was
+		-- missing at use time.
+		test:assert_true(type(G.P_CENTERS.c_hex.use) == "function",
+			"the c_hex takeover should install a custom use")
+		test:assert_true(G.P_CENTERS.c_hex.taken_ownership == true,
+			"c_hex should be marked as taken over")
 
 		-- Target: index 2. Sticker: index 2 of the candidate list (Perishable,
 		-- since the target has no incompatible stickers).
@@ -289,17 +331,21 @@ return function(T)
 		test:clear_all_mocks()
 		BInt._wait.stable_drain()
 
-		local target = G.jokers.cards[2]
-		test:assert_eq(#G.jokers.cards, jokers_before, "Hex must not destroy any Joker")
+		local target = refs[2]
+		assert_same_jokers(test, refs)
 		test:assert_true(target.edition and target.edition.polychrome,
 			"the target Joker should gain Polychrome")
+		test:assert_eq(target.edition.key, "e_polychrome",
+			"the edition key should be SMODS' e_polychrome")
 		test:assert_true(target.ability.perishable == true,
 			"the same Joker should gain the rolled sticker")
-		for i, joker in ipairs(G.jokers.cards) do
+		test:assert_eq(target.ability.perish_tally, G.GAME.perishable_rounds,
+			"a newly Perishable Joker should get a fresh timer")
+		for i, joker in ipairs(refs) do
 			if i ~= 2 then
 				test:assert_true(not joker.edition, "other Jokers must not gain an edition")
-				test:assert_true(not joker.ability.eternal and not joker.ability.perishable
-					and not joker.ability.rental, "other Jokers must not gain a sticker")
+				test:assert_true(not has_run_sticker(joker),
+					"only the Polychromed Joker may gain the rolled modifier")
 			end
 		end
 	end)
@@ -310,7 +356,9 @@ return function(T)
 		test:spawn_joker("j_joker"):assert()
 		test:spawn_consumable("c_hex"):assert()
 
-		local target = G.jokers.cards[1]
+		clear_editions()
+		local refs = snapshot_jokers()
+		local target = refs[1]
 		target:set_eternal(true)
 		test:assert_true(target.ability.eternal, "precondition: the target is Eternal")
 
@@ -322,11 +370,147 @@ return function(T)
 		test:clear_all_mocks()
 		BInt._wait.stable_drain()
 
+		assert_same_jokers(test, refs)
 		test:assert_true(target.edition and target.edition.polychrome,
 			"the Eternal Joker should still gain Polychrome")
+		test:assert_eq(target.edition.key, "e_polychrome",
+			"the edition key should be e_polychrome")
 		test:assert_true(not target.ability.perishable,
 			"an Eternal Joker must never become Perishable")
 		test:assert_true(target.ability.rental == true,
 			"the fallback sticker should come from the filtered candidate list")
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/beta_hex_skips_editioned_jokers", function(test)
+		setup(test, "QOL_BETA_HEX_EDITIONED", "hex_rework_enabled", "c_hex",
+			F.get_ownership_spectral_hex)
+		for _ = 1, 4 do
+			test:spawn_joker("j_joker"):assert()
+		end
+		test:spawn_consumable("c_hex"):assert()
+
+		clear_editions()
+		local refs = snapshot_jokers()
+		test:assert_true(refs[1] ~= refs[2] and refs[2] ~= refs[3] and refs[3] ~= refs[4],
+			"precondition: the spawned Jokers should be distinct cards")
+		test:assert_true(not refs[2].edition and not refs[3].edition and not refs[4].edition,
+			"precondition: the other Jokers should start editionless")
+		local editioned = refs[1]
+		editioned:set_edition("e_foil", true, true)
+		test:assert_true(not refs[2].edition,
+			"setting Foil on one Joker must not leak to another")
+		test:assert_eq(editioned.edition and editioned.edition.key, "e_foil",
+			"precondition: the first Joker is Foil")
+
+		-- The target pool is {2, 3, 4}; index 2 selects the third Joker.
+		-- Sticker index 3 is Rental on a clean target.
+		test:mock("pseudorandom_element", 2)
+		test:mock("pseudorandom_element", 3)
+		test:use_consumable("c_hex"):assert()
+		test:clear_all_mocks()
+		BInt._wait.stable_drain()
+
+		local target = refs[3]
+		assert_same_jokers(test, refs)
+		local function describe(joker)
+			return (joker.edition and joker.edition.key or "no-edition")
+				.. "/rental:" .. tostring(joker.ability.rental == true)
+				.. "/perishable:" .. tostring(joker.ability.perishable == true)
+				.. "/eternal:" .. tostring(joker.ability.eternal == true)
+		end
+		test:assert_eq(editioned.edition and editioned.edition.key, "e_foil",
+			"an editioned Joker must be skipped and keep its edition")
+		test:assert_true(not has_run_sticker(editioned),
+			"the skipped Joker must not gain a sticker")
+		test:assert_true(target.edition and target.edition.polychrome,
+			"the chosen editionless Joker should gain Polychrome: "
+				.. describe(refs[1]) .. " | " .. describe(refs[2]) .. " | "
+				.. describe(refs[3]) .. " | " .. describe(refs[4]))
+		test:assert_true(target.ability.rental == true,
+			"the same Joker should gain the rolled modifier")
+		test:assert_true(not refs[2].edition and not refs[4].edition,
+			"untouched Jokers must not gain an edition")
+		test:assert_true(not has_run_sticker(refs[2]) and not has_run_sticker(refs[4]),
+			"untouched Jokers must not gain a sticker")
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/beta_hex_only_rolls_vanilla_stickers", function(test)
+		setup(test, "QOL_BETA_HEX_MODDED_STICKER", "hex_rework_enabled", "c_hex",
+			F.get_ownership_spectral_hex)
+		test:spawn_joker("j_joker"):assert()
+		test:spawn_consumable("c_hex"):assert()
+
+		clear_editions()
+		local target = G.jokers.cards[1]
+		local fake_key = "qolb_test_hex_sticker"
+		SMODS.Stickers[fake_key] = {
+			key = fake_key,
+			apply = function(self, card, val)
+				card.ability[self.key] = val
+			end,
+		}
+		table.insert(SMODS.Sticker.obj_buffer, fake_key)
+
+		-- Index 4 only exists if the fake modded sticker is considered.
+		test:mock("pseudorandom_element", 1)
+		test:mock("pseudorandom_element", 4)
+		local ok, err = pcall(function()
+			test:use_consumable("c_hex"):assert()
+			BInt._wait.stable_drain()
+		end)
+
+		SMODS.Stickers[fake_key] = nil
+		for i, key in ipairs(SMODS.Sticker.obj_buffer) do
+			if key == fake_key then
+				table.remove(SMODS.Sticker.obj_buffer, i)
+				break
+			end
+		end
+		test:clear_all_mocks()
+
+		if not ok then
+			error(err)
+		end
+		test:assert_true(target.edition and target.edition.polychrome,
+			"the target should still gain Polychrome")
+		test:assert_true(not target.ability[fake_key],
+			"a modded sticker must never be applied by the Hex rework")
+		test:assert_true(not has_run_sticker(target),
+			"an out-of-range sticker roll should skip the sticker")
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/beta_hex_survives_prototype_rebuild", function(test)
+		T.apply_feature("hex_rework_enabled", "c_hex", F.get_ownership_spectral_hex)
+		local installed = G.P_CENTERS.c_hex.use
+		test:assert_true(type(installed) == "function",
+			"precondition: the takeover installed our use")
+
+		G:init_item_prototypes()
+		test:assert_true(type(G.P_CENTERS.c_hex.use) == "function",
+			"the custom use should survive Game:init_item_prototypes")
+		test:assert_true(G.P_CENTERS.c_hex.use == installed,
+			"the same takeover should be re-injected after a rebuild")
+
+		T.start_run(test, "QOL_BETA_HEX_REBUILD", 1)
+		test:select_blind():assert()
+		test:spawn_joker("j_joker"):assert()
+		test:spawn_joker("j_greedy_joker"):assert()
+		test:spawn_consumable("c_hex"):assert()
+
+		clear_editions()
+		local refs = snapshot_jokers()
+		test:mock("pseudorandom_element", 1)
+		test:mock("pseudorandom_element", 1)
+		test:use_consumable("c_hex"):assert()
+		test:clear_all_mocks()
+		BInt._wait.stable_drain()
+
+		assert_same_jokers(test, refs)
+		test:assert_true(refs[1].edition and refs[1].edition.polychrome,
+			"Polychrome should apply after a prototype rebuild")
+		test:assert_true(refs[1].ability.eternal == true,
+			"the sticker should apply after a prototype rebuild")
+		test:assert_true(not has_run_sticker(refs[2]),
+			"the other Joker must not gain the rolled modifier")
 	end)
 end

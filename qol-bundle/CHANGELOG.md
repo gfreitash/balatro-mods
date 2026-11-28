@@ -8,9 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Ankh rework (beta): now removes Eternal, Perishable and Rental stickers from the selected Joker and makes up to two random Jokers Eternal. Perishable targets are cleansed before becoming Eternal; Pinned and modded stickers are left untouched. Selection works with mouse, controller and touch.
+- Hex rework (beta): now applies only Eternal, Perishable or Rental (modded variants are ignored, since their side effects cannot be known). The tooltip and config text now name all three explicitly.
 
 ### Fixed
 - Ankh rework (beta): removing an expired Perishable sticker now clears its disabled state, and removing a Rental restores the Joker's cost and sell value.
+- Hex rework (beta): Polychrome is now applied through the SMODS string edition API, keeping the edition compatible across Steamodded versions.
 
 ## [1.13.1] - 2026-10-22
 ### Added

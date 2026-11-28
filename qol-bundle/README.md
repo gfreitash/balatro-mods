@@ -40,7 +40,7 @@ Balance and gameplay changes that feels good, configurable per feature. Bad mod 
 - **Ankh Rework** (beta): Ankh removes Eternal, Perishable and Rental stickers from the selected Joker, then up to two random Jokers become Eternal. Selection works with mouse, controller and touch.
 - **The Lovers Two-Card Enhancement** (beta): The Lovers can enhance up to 2 selected cards into Wild Cards.
 - **Strength Two-Card Rework** (beta): Strength now requires selecting 2 cards; the lower rank card is raised to the higher rank.
-- **Hex Rework** (beta): Hex adds Polychrome and a random sticker to a random Joker instead of destroying the other Jokers.
+- **Hex Rework** (beta): Hex adds Polychrome and a random Eternal, Perishable or Rental to a random Joker instead of destroying the other Jokers.
 - **Matador Rework** (beta): Matador earns $5 for each hand played during a Boss Blind, paid at the end of the round.
 - **Red Card Rework** (beta): Red Card gains +1 Mult per Booster Pack opened and +2 Mult per Booster Pack skipped.
 - **Bull Buff** (beta): Bull gives +3 Chips for each $1 (was +2).

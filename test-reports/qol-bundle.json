@@ -5,18 +5,18 @@
     "main": {
       "mode": "main",
       "pattern": "riosodu/qol_bundle",
-      "generated_at": "2026-10-28T14:47:44Z",
-      "git_head": "6fc0e746efbc28b5477a002042ba9f855b417a6b",
+      "generated_at": "2026-11-28T17:43:04Z",
+      "git_head": "c05db43d863414f6a4e29a82265021ede242afd5",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "qol-bundle": "5aed15d7d08c45bf5e740f2671e0ef66655dcefca0518401586f215966422aa3"
+          "qol-bundle": "c5bed1e9c5ab9145d8b5008988c00120c9d3b3f0957a5e97f3d8c17d6a604d72"
         },
         "harness": "cf2a1fd25af2361b9ae0aa1ea077ee579d27b1134193504da07da2a42684f831"
       },
       "totals": {
-        "total": 172,
-        "passed": 172,
+        "total": 176,
+        "passed": 176,
         "failed": 0
       },
       "tests": [
@@ -553,6 +553,18 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/beta_hex_skips_editioned_jokers",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/beta_hex_only_rolls_vanilla_stickers",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/beta_hex_survives_prototype_rebuild",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/beta_lovers_two_cards_config",
           "passed": true
         },
@@ -614,6 +626,10 @@
         },
         {
           "name": "riosodu/qol_bundle/ankh_tooltip_uses_sticker_colours",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/hex_tooltip_names_each_sticker",
           "passed": true
         },
         {

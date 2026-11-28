@@ -46,7 +46,7 @@
 --- @field ankh_rework_enabled boolean Enable/disable Ankh removing Eternal, Perishable and Rental stickers from the selected Joker and making two random Jokers Eternal
 --- @field lovers_two_cards_enabled boolean Enable/disable The Lovers enhancing up to two cards
 --- @field strength_two_cards_enabled boolean Enable/disable Strength requiring two cards and equalizing their ranks
---- @field hex_rework_enabled boolean Enable/disable Hex adding Polychrome and a sticker to one Joker
+--- @field hex_rework_enabled boolean Enable/disable Hex adding Polychrome and an Eternal, Perishable or Rental to one Joker
 --- @field matador_rework_enabled boolean Enable/disable Matador paying $5 per hand during a Boss Blind
 --- @field red_card_rework_enabled boolean Enable/disable Red Card gaining Mult from opened and skipped Booster Packs
 --- @field bull_buff_enabled boolean Enable/disable Bull giving +3 Chips per dollar
@@ -122,7 +122,7 @@ return {
   ankh_rework_enabled = false, -- Enable/disable Ankh removing Eternal, Perishable and Rental stickers from the selected Joker and making two random Jokers Eternal (beta)
   lovers_two_cards_enabled = false, -- Enable/disable The Lovers enhancing up to two cards (beta)
   strength_two_cards_enabled = false, -- Enable/disable Strength requiring two cards and equalizing their ranks (beta)
-  hex_rework_enabled = false, -- Enable/disable Hex adding Polychrome and a sticker to one Joker (beta)
+  hex_rework_enabled = false, -- Enable/disable Hex adding Polychrome and an Eternal, Perishable or Rental to one Joker (beta)
   matador_rework_enabled = false, -- Enable/disable Matador paying $5 per hand during a Boss Blind (beta)
   red_card_rework_enabled = false, -- Enable/disable Red Card gaining Mult from opened and skipped Booster Packs (beta)
   bull_buff_enabled = false, -- Enable/disable Bull giving +3 Chips per dollar (beta)

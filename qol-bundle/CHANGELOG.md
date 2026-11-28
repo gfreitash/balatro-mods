@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.13.2] - 2026-11-28
 ### Changed
 - Renamed the 8 Ball and Space Joker options to "Easier ..." for consistency with Wheel of Fortune.
 - Ankh rework (beta): now removes Eternal, Perishable and Rental stickers from the selected Joker and makes up to two random Jokers Eternal. Perishable targets are cleansed before becoming Eternal; Pinned and modded stickers are left untouched. Selection works with mouse, controller and touch.
@@ -14,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Ankh rework (beta): removing an expired Perishable sticker now clears its disabled state, and removing a Rental restores the Joker's cost and sell value.
 - Hex rework (beta): Polychrome is now applied through the SMODS string edition API, keeping the edition compatible across Steamodded versions.
+- Wraith rework (beta): an already-Perishable Joker's timer now advances one round instead of resetting to the full duration when Wraith is used.
 
 ## [1.13.1] - 2026-10-22
 ### Added

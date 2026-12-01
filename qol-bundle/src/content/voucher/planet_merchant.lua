@@ -65,7 +65,7 @@ function QOL_BUNDLE.funcs.get_ownership_voucher_planet_merchant()
         return
     end
 
-    QOL_BUNDLE.state.planet_merchant = SMODS.Voucher:take_ownership('v_planet_merchant', {
+    QOL_BUNDLE.state.planet_merchant = QOL_BUNDLE.utils.take_ownership(SMODS.Voucher, 'v_planet_merchant', "planet_merchant_rework_enabled", {
         config = { extra = 9.6 / 4, extra_disp = 4 },
         -- Replaces the vanilla "planets appear 2X more often" effect.
         redeem = function(self, voucher) end,
@@ -78,7 +78,7 @@ function QOL_BUNDLE.funcs.get_ownership_voucher_planet_merchant()
         end
     })
 
-    QOL_BUNDLE.state.planet_tycoon = SMODS.Voucher:take_ownership('v_planet_tycoon', {
+    QOL_BUNDLE.state.planet_tycoon = QOL_BUNDLE.utils.take_ownership(SMODS.Voucher, 'v_planet_tycoon', "planet_merchant_rework_enabled", {
         config = { extra = 32 / 4, extra_disp = 2 },
         -- Replaces the vanilla "planets appear 3X more often" effect.
         redeem = function(self, voucher) end,
@@ -94,8 +94,8 @@ function QOL_BUNDLE.funcs.get_ownership_voucher_planet_merchant()
             merchant = localize('v_planet_merchant_modified')
             tycoon = localize('v_planet_tycoon_modified')
         end
-        G.localization.descriptions.Voucher.v_planet_merchant.text = merchant
-        G.localization.descriptions.Voucher.v_planet_tycoon.text = tycoon
+        QOL_BUNDLE.utils.apply_owned_loc("planet_merchant_rework_enabled", "v_planet_merchant", "Voucher", merchant)
+        QOL_BUNDLE.utils.apply_owned_loc("planet_merchant_rework_enabled", "v_planet_tycoon", "Voucher", tycoon)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

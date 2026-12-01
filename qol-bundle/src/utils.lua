@@ -1,5 +1,213 @@
 QOL_BUNDLE.utils = QOL_BUNDLE.utils or {}
 
+-- ---------------------------------------------------------------------------
+-- Takeover ownership tracking
+-- ---------------------------------------------------------------------------
+-- take_ownership mutates the live center in place, and later takers can use
+-- silent=true (so dependencies are not appended). To know whether our version
+-- is still the one installed, snapshot the fields we wrote plus the center's
+-- callbacks/scalars and compare them on demand.
+local OWNERSHIP_IGNORED_FIELDS = {
+    key = true,
+    mod = true,
+    original_mod = true,
+    dependencies = true,
+    original_key = true,
+    prefix_config = true,
+    taken_ownership = true,
+    registered = true,
+    path_mod = true,
+    rarity_original = true,
+    _saved_d_u = true,
+    _d = true,
+    _u = true,
+}
+
+local OWNERSHIP_VALUE_FIELDS = {
+    'config',
+    'rarity',
+    'cost',
+    'enhancement_gate',
+    'blueprint_compat',
+    'perishable_compat',
+    'eternal_compat',
+    'weight',
+    'soul_rate',
+}
+
+local function snapshot_value_fields(center)
+    local out = {}
+    for _, field in ipairs(OWNERSHIP_VALUE_FIELDS) do
+        out[field] = center[field]
+    end
+    return out
+end
+
+local function snapshot_function_fields(center)
+    local out = {}
+    for field, value in pairs(center) do
+        if type(value) == 'function' then
+            out[field] = value
+        end
+    end
+    return out
+end
+
+local function copy_list(list)
+    local out = {}
+    for i, value in ipairs(list or {}) do
+        out[i] = value
+    end
+    return out
+end
+
+--- Records the live center after a successful takeover.
+--- @param config_key string The config option that controls this feature
+--- @param center table The live G.P_CENTERS entry
+--- @param definition table The table passed to take_ownership
+function QOL_BUNDLE.utils.track_ownership(config_key, center, definition)
+    if not center or not center.key then
+        return
+    end
+
+    local definition_fields = {}
+    for field, value in pairs(definition or {}) do
+        if not OWNERSHIP_IGNORED_FIELDS[field] then
+            definition_fields[field] = value
+        end
+    end
+
+    QOL_BUNDLE.ownership.entries[center.key] = {
+        config_key = config_key,
+        center_key = center.key,
+        definition_fields = definition_fields,
+        value_fields = snapshot_value_fields(center),
+        function_fields = snapshot_function_fields(center),
+        dependencies = copy_list(center.dependencies),
+    }
+end
+
+--- Wrapper around SMODS take_ownership that remembers what we installed.
+function QOL_BUNDLE.utils.take_ownership(class, key, config_key, definition)
+    local center = class:take_ownership(key, definition)
+    if center then
+        QOL_BUNDLE.utils.track_ownership(config_key, center, definition)
+    end
+    return center
+end
+
+local function entry_is_owned(entry)
+    local center = G.P_CENTERS and G.P_CENTERS[entry.center_key]
+    if not center then
+        return false
+    end
+
+    for field, expected in pairs(entry.definition_fields) do
+        if center[field] ~= expected then
+            return false
+        end
+    end
+
+    for field, expected in pairs(entry.function_fields) do
+        if center[field] ~= expected then
+            return false
+        end
+    end
+    -- A later takeover may add a callback we did not have before.
+    for field, value in pairs(center) do
+        if type(value) == 'function' and entry.function_fields[field] == nil then
+            return false
+        end
+    end
+
+    for _, field in ipairs(OWNERSHIP_VALUE_FIELDS) do
+        if center[field] ~= entry.value_fields[field] then
+            return false
+        end
+    end
+
+    local dependencies = center.dependencies or {}
+    if #dependencies ~= #entry.dependencies then
+        return false
+    end
+    for i, dependency in ipairs(dependencies) do
+        if entry.dependencies[i] ~= dependency then
+            return false
+        end
+    end
+
+    return true
+end
+
+--- Whether the live center for `center_key` still contains our takeover.
+function QOL_BUNDLE.utils.is_owned(config_key, center_key)
+    local entry = QOL_BUNDLE.ownership.entries[center_key]
+    if not entry then
+        return false
+    end
+    if config_key and entry.config_key ~= config_key then
+        return false
+    end
+    return entry_is_owned(entry)
+end
+
+--- Returns the localized warning when an enabled option no longer owns one of
+--- its centers, or nil when everything is still ours.
+function QOL_BUNDLE.utils.get_ownership_warning(config_key)
+    if not config_key or not QOL_BUNDLE.config or not QOL_BUNDLE.config[config_key] then
+        return nil
+    end
+
+    local overridden = {}
+    for center_key, entry in pairs(QOL_BUNDLE.ownership.entries) do
+        if entry.config_key == config_key and not entry_is_owned(entry) then
+            overridden[#overridden + 1] = center_key
+        end
+    end
+    if #overridden == 0 then
+        return nil
+    end
+
+    if not QOL_BUNDLE.ownership.warned[config_key] then
+        QOL_BUNDLE.ownership.warned[config_key] = true
+        table.sort(overridden)
+        RIOSODU_SHARED.utils.sendWarnMessage(
+            ("%s is enabled, but these centers are no longer ours: %s")
+                :format(config_key, table.concat(overridden, ", ")),
+            QOL_BUNDLE.mod_id
+        )
+    end
+
+    local warning = localize('qolb_ownership_warning')
+    if warning == 'ERROR' then
+        warning = "Part of this feature is overridden by another mod; QoL's changes may not apply."
+    end
+    return warning
+end
+
+--- Writes a localized description only while the config is on and our
+--- takeover is still installed. When another mod owns the center we leave its
+--- text untouched instead of clobbering it with ours.
+function QOL_BUNDLE.utils.apply_owned_loc(config_key, center_key, set, text)
+    if not QOL_BUNDLE.config or not QOL_BUNDLE.config[config_key] then
+        return false
+    end
+    if not QOL_BUNDLE.utils.is_owned(config_key, center_key) then
+        return false
+    end
+
+    local description = G.localization
+        and G.localization.descriptions
+        and G.localization.descriptions[set]
+        and G.localization.descriptions[set][center_key]
+    if not description then
+        return false
+    end
+
+    description.text = text
+    return true
+end
+
 -- Resolve a suit key to its light/dark shade. Prefers Steamodded's shade
 -- metadata (vanilla suits and modded ones like Paperback's Stars/Crowns),
 -- then Paperback's suit lists, then the vanilla red/black groups.

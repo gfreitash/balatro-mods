@@ -5,7 +5,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_red_card()
         return
     end
 
-    QOL_BUNDLE.state.red_card = SMODS.Joker:take_ownership('j_red_card', {
+    QOL_BUNDLE.state.red_card = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_red_card', "red_card_rework_enabled", {
         calculate = function(self, card, context)
             local gain = 0
             if context.open_booster and not context.blueprint then
@@ -49,7 +49,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_red_card()
         if QOL_BUNDLE.config.red_card_rework_enabled then
             loc = localize('j_red_card_modified')
         end
-        G.localization.descriptions.Joker.j_red_card.text = loc
+        QOL_BUNDLE.utils.apply_owned_loc("red_card_rework_enabled", "j_red_card", "Joker", loc)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

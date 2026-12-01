@@ -1,7 +1,7 @@
 function QOL_BUNDLE.funcs.get_ownership_joker_jester_of_nihil()
     if not PB_UTIL then return end
 
-    QOL_BUNDLE.state.jester_of_nihil = SMODS.Joker:take_ownership('j_paperback_jester_of_nihil', {
+    QOL_BUNDLE.state.jester_of_nihil = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_paperback_jester_of_nihil', "wildcard_fix_enabled", {
         update = function(self, card, dt)
             -- Update the mult this card gives by counting the amount of debuffed cards
             if G.playing_cards then

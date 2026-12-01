@@ -6,7 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Config options now show a warning when another mod has taken over one of the cards or vouchers controlled by that option.
+
 ### Changed
+- Dynamic tooltips are now applied only while QoL Bundle still owns the reworked content. When another mod takes over, its tooltip is left untouched instead of being replaced by QoL Bundle's text.
 - QoL Bundle now loads at priority 50 (previously 10), so content mods such as Pokermon-Maelmc (priority 20) no longer replace its enabled reworks.
 
 ### Fixed

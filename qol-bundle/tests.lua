@@ -109,7 +109,16 @@ local CENTER_FIELDS = {
 	"is_loc_modified",
 	"generate_ui",
 	"mod",
+	"dependencies",
 }
+
+local function copy_list(list)
+	local out = {}
+	for i, value in ipairs(list or {}) do
+		out[i] = value
+	end
+	return out
+end
 
 local center_snapshots = {}
 local active_centers = {}
@@ -123,7 +132,11 @@ function T.snap_center(key)
 		end
 		local snap = {}
 		for _, field in ipairs(CENTER_FIELDS) do
-			snap[field] = center[field]
+			if field == "dependencies" then
+				snap[field] = center[field] and copy_list(center[field]) or nil
+			else
+				snap[field] = center[field]
+			end
 		end
 		center_snapshots[key] = snap
 	end
@@ -139,7 +152,11 @@ function T.restore_center(key)
 		return
 	end
 	for _, field in ipairs(CENTER_FIELDS) do
-		center[field] = snap[field]
+		if field == "dependencies" then
+			center[field] = snap[field] and copy_list(snap[field]) or nil
+		else
+			center[field] = snap[field]
+		end
 	end
 end
 
@@ -358,6 +375,32 @@ function T.loc_contains(text, needle)
 	return false
 end
 
+--- Cycle-safe search for text in a UI definition tree.
+function T.ui_contains_text(node, needle, visited)
+	if type(node) == "string" then
+		return node:find(needle, 1, true) ~= nil
+	end
+	if type(node) ~= "table" then
+		return false
+	end
+	visited = visited or {}
+	if visited[node] then
+		return false
+	end
+	visited[node] = true
+
+	if node.config and type(node.config.text) == "string"
+		and node.config.text:find(needle, 1, true) then
+		return true
+	end
+	for _, value in pairs(node) do
+		if T.ui_contains_text(value, needle, visited) then
+			return true
+		end
+	end
+	return false
+end
+
 function T.hand_limit()
 	return G.hand and G.hand.config.card_limit or nil
 end
@@ -376,6 +419,8 @@ T.SF = next(SMODS.find_mod('eramdam.sticky-fingers')) ~= nil
 -- ---------------------------------------------------------------------------
 
 local FILES = {
+	"tests/ownership.lua",
+	"tests/ownership_fixture.lua", -- self-skips unless the higher-priority fixture is installed
 	"tests/loader.lua",
 	"tests/interest_skip.lua",
 	"tests/shop_size.lua",

@@ -4,7 +4,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_mime()
         return
     end
 
-    QOL_BUNDLE.state.mime = SMODS.Joker:take_ownership('j_mime', {
+    QOL_BUNDLE.state.mime = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_mime', "mime_rare_enabled", {
         rarity = 3, -- Rare (was 2 - Uncommon)
         cost = 6,   -- Higher price (was 5)
     })

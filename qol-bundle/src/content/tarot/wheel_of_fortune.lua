@@ -4,7 +4,7 @@ function QOL_BUNDLE.funcs.get_ownership_wheel_of_fortune()
         return
     end
 
-    QOL_BUNDLE.state.wheel_of_fortune = SMODS.Consumable:take_ownership('wheel_of_fortune', {
+    QOL_BUNDLE.state.wheel_of_fortune = QOL_BUNDLE.utils.take_ownership(SMODS.Consumable, 'wheel_of_fortune', "wheel_of_fortune_enabled", {
         config = {
             extra = QOL_BUNDLE.config.wheel_of_fortune_value or 4
         }

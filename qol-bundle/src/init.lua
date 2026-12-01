@@ -22,6 +22,7 @@ QOL_BUNDLE.init = function(self)
   -- initialize globals/subtables
   self.state = {}
   self.utils = {}
+  self.ownership = { entries = {}, warned = {} } -- Tracks which centers our takeovers still own
   self.callbacks = {} -- Table to store callback functions
   self.original = {} -- Table to store original functions or values before overrides
   self.debug = {}    -- Namespace for debug functions

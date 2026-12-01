@@ -14,7 +14,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_seance()
         return not SMODS.is_poker_hand_visible(hand)
     end
 
-    QOL_BUNDLE.state.seance = SMODS.Joker:take_ownership('j_seance', {
+    QOL_BUNDLE.state.seance = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_seance', "seance_rework_enabled", {
         rarity = 3, -- Rare (was 2 - Uncommon)
         cost = 8,   -- More expensive (was 6)
         calculate = function(self, card, context)
@@ -63,7 +63,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_seance()
         if QOL_BUNDLE.config.seance_rework_enabled then
             loc = localize('j_seance_modified')
         end
-        G.localization.descriptions.Joker.j_seance.text = loc
+        QOL_BUNDLE.utils.apply_owned_loc("seance_rework_enabled", "j_seance", "Joker", loc)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

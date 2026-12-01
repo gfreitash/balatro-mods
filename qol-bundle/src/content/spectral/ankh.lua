@@ -58,7 +58,7 @@ function QOL_BUNDLE.funcs.get_ownership_spectral_ankh()
         return
     end
 
-    QOL_BUNDLE.state.ankh = SMODS.Consumable:take_ownership('c_ankh', {
+    QOL_BUNDLE.state.ankh = QOL_BUNDLE.utils.take_ownership(SMODS.Consumable, 'c_ankh', "ankh_rework_enabled", {
         use = function(self, card, area, copier)
             local used_tarot = copier or card
             local selected = G.jokers.highlighted and G.jokers.highlighted[1]
@@ -140,7 +140,7 @@ function QOL_BUNDLE.funcs.get_ownership_spectral_ankh()
         if QOL_BUNDLE.config.ankh_rework_enabled then
             loc = localize('c_ankh_modified')
         end
-        G.localization.descriptions.Spectral.c_ankh.text = loc
+        QOL_BUNDLE.utils.apply_owned_loc("ankh_rework_enabled", "c_ankh", "Spectral", loc)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

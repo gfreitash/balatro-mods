@@ -4,7 +4,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_satellite()
         return
     end
 
-    QOL_BUNDLE.state.satellite_joker = SMODS.Joker:take_ownership('j_satellite', {
+    QOL_BUNDLE.state.satellite_joker = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_satellite', "satellite_joker_enabled", {
         loc_vars = function(self, info_queue, center)
             -- Find the highest poker hand level
             local highest_level = 0
@@ -49,7 +49,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_satellite()
         if QOL_BUNDLE.config.satellite_joker_enabled then
             loc = localize('j_satellite_modified')
         end
-        G.localization.descriptions.Joker.j_satellite.text = loc
+        QOL_BUNDLE.utils.apply_owned_loc("satellite_joker_enabled", "j_satellite", "Joker", loc)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

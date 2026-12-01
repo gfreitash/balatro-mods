@@ -4,7 +4,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_pareidolia()
         return
     end
 
-    QOL_BUNDLE.state.pareidolia = SMODS.Joker:take_ownership('j_pareidolia', {
+    QOL_BUNDLE.state.pareidolia = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_pareidolia', "pareidolia_common_enabled", {
         rarity = 1, -- Common (was 2 - Uncommon)
         cost = 4,   -- Cheaper (was 5)
     })

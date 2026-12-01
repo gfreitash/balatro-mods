@@ -4,7 +4,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_yorick()
         return
     end
 
-    QOL_BUNDLE.state.yorick = SMODS.Joker:take_ownership('j_yorick', {
+    QOL_BUNDLE.state.yorick = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_yorick', "yorick_multiplier_enabled", {
         config = {
             extra = {
                 xmult = QOL_BUNDLE.config.yorick_multiplier_value or 1.23,

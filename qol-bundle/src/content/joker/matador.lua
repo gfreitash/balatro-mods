@@ -5,7 +5,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_matador()
         return
     end
 
-    QOL_BUNDLE.state.matador = SMODS.Joker:take_ownership('j_matador', {
+    QOL_BUNDLE.state.matador = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_matador', "matador_rework_enabled", {
         config = { extra = 5 },
         calculate = function(self, card, context)
             -- Claim the context so the vanilla "boss ability triggered" $8
@@ -30,7 +30,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_matador()
         if QOL_BUNDLE.config.matador_rework_enabled then
             loc = localize('j_matador_modified')
         end
-        G.localization.descriptions.Joker.j_matador.text = loc
+        QOL_BUNDLE.utils.apply_owned_loc("matador_rework_enabled", "j_matador", "Joker", loc)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

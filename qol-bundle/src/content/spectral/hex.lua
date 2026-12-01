@@ -81,23 +81,13 @@ function QOL_BUNDLE.funcs.get_ownership_spectral_hex()
 
     -- take_ownership only dereferences SMODS.current_mod while mods are
     -- loading; this runs at file load, so the global is still set.
-    QOL_BUNDLE.state.hex = SMODS.Consumable:take_ownership('c_hex', hex_definition)
-
-    local function takeover_active()
-        local center = G.P_CENTERS and G.P_CENTERS.c_hex
-        return center ~= nil
-            and center == QOL_BUNDLE.state.hex
-            and center.use == hex_definition.use
-    end
+    QOL_BUNDLE.state.hex = QOL_BUNDLE.utils.take_ownership(SMODS.Consumable, 'c_hex', "hex_rework_enabled", hex_definition)
 
     local apply_localization = function()
-        local loc = localize('c_hex_original')
-        -- Keep the tooltip honest: only show the reworked text while our
-        -- takeover is actually installed on the live center.
-        if QOL_BUNDLE.config.hex_rework_enabled and takeover_active() then
-            loc = localize('c_hex_modified')
-        end
-        G.localization.descriptions.Spectral.c_hex.text = loc
+        -- apply_owned_loc keeps the tooltip honest: if another mod has taken
+        -- over c_hex, it leaves that mod's text untouched.
+        QOL_BUNDLE.utils.apply_owned_loc(
+            "hex_rework_enabled", "c_hex", "Spectral", localize('c_hex_modified'))
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

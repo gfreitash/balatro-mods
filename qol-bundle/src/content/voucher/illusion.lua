@@ -49,7 +49,7 @@ function QOL_BUNDLE.funcs.get_ownership_voucher_illusion()
         return
     end
 
-    QOL_BUNDLE.state.illusion = SMODS.Voucher:take_ownership('v_illusion', {
+    QOL_BUNDLE.state.illusion = QOL_BUNDLE.utils.take_ownership(SMODS.Voucher, 'v_illusion', "new_illusion_enabled", {
         -- Keep the same config (extra = 4 for playing_card_rate)  
         -- The actual new logic will be in the shop card generation override
     })
@@ -61,7 +61,7 @@ function QOL_BUNDLE.funcs.get_ownership_voucher_illusion()
             loc_text = localize('v_illusion_deck_based')
         end
 
-        G.localization.descriptions.Voucher.v_illusion.text = loc_text
+        QOL_BUNDLE.utils.apply_owned_loc("new_illusion_enabled", "v_illusion", "Voucher", loc_text)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

@@ -4,7 +4,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_stone()
         return
     end
 
-    QOL_BUNDLE.state.stone_joker = SMODS.Joker:take_ownership('j_stone', {
+    QOL_BUNDLE.state.stone_joker = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_stone', "stone_joker_mult_enabled", {
         config = { extra = 4 },
         loc_vars = function(self, info_queue, center)
             local stone_tally = center.ability.stone_tally or 0
@@ -37,7 +37,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_stone()
         if QOL_BUNDLE.config.stone_joker_mult_enabled then
             loc = localize('j_stone_modified')
         end
-        G.localization.descriptions.Joker.j_stone.text = loc
+        QOL_BUNDLE.utils.apply_owned_loc("stone_joker_mult_enabled", "j_stone", "Joker", loc)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

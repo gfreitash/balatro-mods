@@ -4,7 +4,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_dna()
         return
     end
 
-    QOL_BUNDLE.state.dna = SMODS.Joker:take_ownership('j_dna', {
+    QOL_BUNDLE.state.dna = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_dna', "dna_uncommon_enabled", {
         rarity = 2, -- Uncommon (was 3 - Rare)
         cost = 6,   -- Cheaper (was 8)
     })

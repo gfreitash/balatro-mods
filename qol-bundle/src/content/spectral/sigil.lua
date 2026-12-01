@@ -4,7 +4,7 @@ function QOL_BUNDLE.funcs.get_ownership_spectral_sigil()
         return
     end
 
-    QOL_BUNDLE.state.sigil = SMODS.Consumable:take_ownership('c_sigil', {
+    QOL_BUNDLE.state.sigil = QOL_BUNDLE.utils.take_ownership(SMODS.Consumable, 'c_sigil', "sigil_control_enabled", {
         config = {
             max_highlighted = 1
         }
@@ -17,7 +17,7 @@ function QOL_BUNDLE.funcs.get_ownership_spectral_sigil()
             loc_text = localize('sigil_loc_text_controlled')
         end
 
-        G.localization.descriptions.Spectral.c_sigil.text = loc_text
+        QOL_BUNDLE.utils.apply_owned_loc("sigil_control_enabled", "c_sigil", "Spectral", loc_text)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

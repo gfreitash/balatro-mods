@@ -17,7 +17,7 @@ function QOL_BUNDLE.funcs.get_ownership_voucher_magic_trick()
         return
     end
 
-    QOL_BUNDLE.state.magic_trick = SMODS.Voucher:take_ownership('v_magic_trick', {
+    QOL_BUNDLE.state.magic_trick = QOL_BUNDLE.utils.take_ownership(SMODS.Voucher, 'v_magic_trick', "enhanced_magic_trick_enabled", {
         -- Keep the same config (extra = 4 for playing_card_rate)
         -- The actual enhancement logic will be in the shop card generation override
     })
@@ -33,7 +33,7 @@ function QOL_BUNDLE.funcs.get_ownership_voucher_magic_trick()
             loc_text = localize('v_magic_trick_paperback')
         end
 
-        G.localization.descriptions.Voucher.v_magic_trick.text = loc_text
+        QOL_BUNDLE.utils.apply_owned_loc("enhanced_magic_trick_enabled", "v_magic_trick", "Voucher", loc_text)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

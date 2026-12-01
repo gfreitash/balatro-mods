@@ -5,7 +5,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_mr_bones()
         return
     end
 
-    QOL_BUNDLE.state.mr_bones = SMODS.Joker:take_ownership('j_mr_bones', {
+    QOL_BUNDLE.state.mr_bones = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_mr_bones', "mr_bones_rework_enabled", {
         cost = 10,
         calculate = function(self, card, context)
             if not context.game_over then
@@ -61,7 +61,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_mr_bones()
         if QOL_BUNDLE.config.mr_bones_rework_enabled then
             loc = localize('j_mr_bones_modified')
         end
-        G.localization.descriptions.Joker.j_mr_bones.text = loc
+        QOL_BUNDLE.utils.apply_owned_loc("mr_bones_rework_enabled", "j_mr_bones", "Joker", loc)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

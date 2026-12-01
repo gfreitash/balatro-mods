@@ -4,7 +4,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_baron()
         return
     end
 
-    QOL_BUNDLE.state.baron = SMODS.Joker:take_ownership('j_baron', {
+    QOL_BUNDLE.state.baron = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_baron', "baron_uncommon_enabled", {
         rarity = 2, -- Uncommon (was 3 - Rare)
         cost = 5,   -- Cheaper (was 8)
     })

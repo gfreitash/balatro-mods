@@ -5,21 +5,53 @@
     "main": {
       "mode": "main",
       "pattern": "riosodu/qol_bundle",
-      "generated_at": "2026-12-01T16:05:12Z",
-      "git_head": "5cb6407e7f69b55d0a3a27a519be9915acace1c3",
+      "generated_at": "2026-12-01T17:24:34Z",
+      "git_head": "f9de484b381ae2688503dbad76df30cd4b77dab0",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "qol-bundle": "ce214ee49fef92cb203e41099b4f1b871aa91b1cd796dbdd3ac1f63e1f94f9f4"
+          "qol-bundle": "c8414e910fb93c7f4c34fa8c3830effdef8e2cea9bc4ac1dcb64c9b7160629d5"
         },
         "harness": "cf2a1fd25af2361b9ae0aa1ea077ee579d27b1134193504da07da2a42684f831"
       },
       "totals": {
-        "total": 176,
-        "passed": 176,
+        "total": 184,
+        "passed": 184,
         "failed": 0
       },
       "tests": [
+        {
+          "name": "riosodu/qol_bundle/ownership_matches_boot_state",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/ownership_tracks_live_takeover",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/ownership_detects_later_takeover",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/ownership_detects_silent_takeover",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/ownership_preserves_other_mod_tooltip",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/ownership_applies_own_tooltip",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/ownership_warns_in_config_menu",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/ownership_warns_for_any_overridden_center",
+          "passed": true
+        },
         {
           "name": "riosodu/qol_bundle/loader_globals",
           "passed": true
@@ -729,12 +761,12 @@
     "pb": {
       "mode": "pb",
       "pattern": "riosodu/pb",
-      "generated_at": "2026-11-28T17:58:41Z",
-      "git_head": "47ec5fa73fff87b6ed760afb75ed30be8cac17e1",
+      "generated_at": "2026-12-01T17:24:52Z",
+      "git_head": "f9de484b381ae2688503dbad76df30cd4b77dab0",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "qol-bundle": "ce214ee49fef92cb203e41099b4f1b871aa91b1cd796dbdd3ac1f63e1f94f9f4"
+          "qol-bundle": "c8414e910fb93c7f4c34fa8c3830effdef8e2cea9bc4ac1dcb64c9b7160629d5"
         },
         "harness": "cf2a1fd25af2361b9ae0aa1ea077ee579d27b1134193504da07da2a42684f831"
       },
@@ -801,12 +833,12 @@
     "sf": {
       "mode": "sf",
       "pattern": "riosodu/sf",
-      "generated_at": "2026-11-28T17:59:00Z",
-      "git_head": "47ec5fa73fff87b6ed760afb75ed30be8cac17e1",
+      "generated_at": "2026-12-01T17:25:10Z",
+      "git_head": "f9de484b381ae2688503dbad76df30cd4b77dab0",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "qol-bundle": "ce214ee49fef92cb203e41099b4f1b871aa91b1cd796dbdd3ac1f63e1f94f9f4"
+          "qol-bundle": "c8414e910fb93c7f4c34fa8c3830effdef8e2cea9bc4ac1dcb64c9b7160629d5"
         },
         "harness": "cf2a1fd25af2361b9ae0aa1ea077ee579d27b1134193504da07da2a42684f831"
       },

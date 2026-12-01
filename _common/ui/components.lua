@@ -28,9 +28,9 @@ function RIOSODU_SHARED.UIDEF.create_option_toggle(args)
     toggle_args.active_colour = args.active_colour or G.C.BLUE
     toggle_args.info = type(args.info) == 'string' and { args.info } or args.info
 
-    -- Badges (beta / requires_restart) render inside the info row, so make sure
-    -- create_toggle builds one even when no info text was provided
-    local has_badges = args.beta or args.requires_restart
+    -- Badges (beta / requires_restart / warning) render inside the info row, so
+    -- make sure create_toggle builds one even when no info text was provided
+    local has_badges = args.beta or args.requires_restart or args.warning
     if not toggle_args.info and has_badges then
         toggle_args.info = {}
     end
@@ -85,6 +85,23 @@ function RIOSODU_SHARED.UIDEF.create_option_toggle(args)
                     config = { text = restart_text, scale = 0.25, colour = HEX("ff9f43") }, -- Orange color for warning
                 }},
             })
+        end
+
+        -- Add ownership/conflict warning if specified
+        if args.warning then
+            local warning_lines = type(args.warning) == 'table' and args.warning or { args.warning }
+            for _, line in ipairs(warning_lines) do
+                if line and line ~= '' then
+                    table.insert(info, {
+                        n = G.UIT.R,
+                        config = { align = "cm", minh = 0.005 },
+                        nodes = {{
+                            n = G.UIT.T,
+                            config = { text = line, scale = 0.25, colour = HEX("ff6b6b") }, -- Red color for conflict warning
+                        }},
+                    })
+                end
+            end
         end
 
         -- Replace info with ours

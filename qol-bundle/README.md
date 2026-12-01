@@ -65,6 +65,7 @@ Balance and gameplay changes that feels good, configurable per feature. Bad mod 
 - **Unweighted Base Editions**: Makes Foil, Holo, and Polychrome editions equally likely when rolled, while preserving the original probability of Negative editions.
 - **Interest on Skip**: Gain interest when skipping blinds, calculated and awarded before obtaining the tag.
 - **Paperback Compatibility**: Added compatibility for Paperback mod's Jester of Nihil joker and suit considerations for Smeared Joker.
+- **Conflict-aware Tooltips**: Reworked tooltips are only shown while QoL Bundle still controls the card. If another mod takes over the same content, the affected option shows a warning instead of displaying a misleading description.
 
 ## Installation
 

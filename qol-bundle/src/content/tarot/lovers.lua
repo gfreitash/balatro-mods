@@ -6,7 +6,7 @@ function QOL_BUNDLE.funcs.get_ownership_tarot_lovers()
         return
     end
 
-    QOL_BUNDLE.state.lovers = SMODS.Consumable:take_ownership('c_lovers', {
+    QOL_BUNDLE.state.lovers = QOL_BUNDLE.utils.take_ownership(SMODS.Consumable, 'c_lovers', "lovers_two_cards_enabled", {
         config = { mod_conv = 'm_wild', max_highlighted = 2 }
     })
 
@@ -15,7 +15,7 @@ function QOL_BUNDLE.funcs.get_ownership_tarot_lovers()
         if QOL_BUNDLE.config.lovers_two_cards_enabled then
             loc = localize('c_lovers_modified')
         end
-        G.localization.descriptions.Tarot.c_lovers.text = loc
+        QOL_BUNDLE.utils.apply_owned_loc("lovers_two_cards_enabled", "c_lovers", "Tarot", loc)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

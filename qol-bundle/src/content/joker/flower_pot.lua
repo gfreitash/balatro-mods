@@ -4,7 +4,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_flower_pot()
         return
     end
 
-    QOL_BUNDLE.state.flower_pot = SMODS.Joker:take_ownership('j_flower_pot', {
+    QOL_BUNDLE.state.flower_pot = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_flower_pot', "flower_pot_wildcard_enabled", {
         enhancement_gate = 'm_wild', -- Only show in shop if wildcard cards exist
         calculate = function(self, card, context)
             if context.joker_main then
@@ -32,7 +32,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_flower_pot()
         if QOL_BUNDLE.config.flower_pot_wildcard_enabled then
             loc = localize('j_flower_pot_modified')
         end
-        G.localization.descriptions.Joker.j_flower_pot.text = loc
+        QOL_BUNDLE.utils.apply_owned_loc("flower_pot_wildcard_enabled", "j_flower_pot", "Joker", loc)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

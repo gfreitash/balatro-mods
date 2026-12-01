@@ -4,7 +4,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_steel()
         return
     end
 
-    QOL_BUNDLE.state.steel_joker = SMODS.Joker:take_ownership('j_steel_joker', {
+    QOL_BUNDLE.state.steel_joker = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_steel_joker', "steel_joker_enabled", {
         config = { extra = 0.25 }
     })
 end

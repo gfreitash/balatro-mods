@@ -5,7 +5,7 @@ function QOL_BUNDLE.funcs.get_ownership_tarot_strength()
         return
     end
 
-    QOL_BUNDLE.state.strength = SMODS.Consumable:take_ownership('c_strength', {
+    QOL_BUNDLE.state.strength = QOL_BUNDLE.utils.take_ownership(SMODS.Consumable, 'c_strength', "strength_two_cards_enabled", {
         config = {
             mod_conv = 'up_rank',
             max_highlighted = 2,
@@ -94,7 +94,7 @@ function QOL_BUNDLE.funcs.get_ownership_tarot_strength()
         if QOL_BUNDLE.config.strength_two_cards_enabled then
             loc = localize('c_strength_modified')
         end
-        G.localization.descriptions.Tarot.c_strength.text = loc
+        QOL_BUNDLE.utils.apply_owned_loc("strength_two_cards_enabled", "c_strength", "Tarot", loc)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

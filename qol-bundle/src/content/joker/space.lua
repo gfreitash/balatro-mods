@@ -4,7 +4,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_space()
         return
     end
 
-    QOL_BUNDLE.state.space_joker = SMODS.Joker:take_ownership('j_space', {
+    QOL_BUNDLE.state.space_joker = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_space', "space_joker_enabled", {
         config = {
             extra = QOL_BUNDLE.config.space_joker_value or 3
         }

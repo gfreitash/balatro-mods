@@ -3,6 +3,7 @@ return {
         dictionary={
             qolb_mod_name = 'QoL Bundle',
             qolb_mod_description = 'A collection of quality-of-life improvements for Balatro.',
+            qolb_ownership_warning = 'Part of this feature is overridden by another mod; QoL Bundle changes may not apply.',
             qolb_shop_size_label = 'Enable Increased Shop Size',
             qolb_shop_size_info = 'Increases shop size by 1',
             qolb_wildcard_fix_label = 'Enable Wildcard/Smeared Joker Fix',

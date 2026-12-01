@@ -5,7 +5,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_hit_the_road()
         return
     end
 
-    QOL_BUNDLE.state.hit_the_road_joker = SMODS.Joker:take_ownership('j_hit_the_road', {
+    QOL_BUNDLE.state.hit_the_road_joker = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_hit_the_road', "hit_the_road_joker_enabled", {
         calculate = function(self, card, context)
             if context.blueprint then return nil end
 
@@ -58,7 +58,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_hit_the_road()
         if QOL_BUNDLE.config.hit_the_road_joker_enabled then
             loc = localize('j_hit_the_road_modified')
         end
-        G.localization.descriptions.Joker.j_hit_the_road.text = loc
+        QOL_BUNDLE.utils.apply_owned_loc("hit_the_road_joker_enabled", "j_hit_the_road", "Joker", loc)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

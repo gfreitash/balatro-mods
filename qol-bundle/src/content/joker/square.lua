@@ -4,7 +4,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_square()
         return
     end
 
-    QOL_BUNDLE.state.square_joker = SMODS.Joker:take_ownership('j_square', {
+    QOL_BUNDLE.state.square_joker = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_square', "square_joker_enabled", {
         rarity = 2, -- Uncommon
         config = {
             extra = {
@@ -90,7 +90,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_square()
         if QOL_BUNDLE.config.square_joker_enabled then
             loc = localize('j_square_modified')
         end
-        G.localization.descriptions.Joker.j_square.text = loc
+        QOL_BUNDLE.utils.apply_owned_loc("square_joker_enabled", "j_square", "Joker", loc)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

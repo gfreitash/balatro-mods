@@ -4,7 +4,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_onyx_agate()
         return
     end
 
-    QOL_BUNDLE.state.onyx_agate = SMODS.Joker:take_ownership('j_onyx_agate', {
+    QOL_BUNDLE.state.onyx_agate = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_onyx_agate', "onyx_agate_enabled", {
         config = { extra = 3 },
         loc_vars = function(self, info_queue, center)
             return {
@@ -38,7 +38,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_onyx_agate()
         if QOL_BUNDLE.config.onyx_agate_enabled then
             loc = localize('j_onyx_agate_modified')
         end
-        G.localization.descriptions.Joker.j_onyx_agate.text = loc
+        QOL_BUNDLE.utils.apply_owned_loc("onyx_agate_enabled", "j_onyx_agate", "Joker", loc)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

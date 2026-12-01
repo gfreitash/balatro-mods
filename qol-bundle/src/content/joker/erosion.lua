@@ -4,7 +4,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_erosion()
         return
     end
 
-    QOL_BUNDLE.state.erosion = SMODS.Joker:take_ownership('j_erosion', {
+    QOL_BUNDLE.state.erosion = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_erosion', "erosion_xmult_enabled", {
         config = {
             extra = 0.175
         },
@@ -39,7 +39,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_erosion()
         if QOL_BUNDLE.config.erosion_xmult_enabled then
             loc = localize('j_erosion_xmult')
         end
-        G.localization.descriptions.Joker.j_erosion.text = loc
+        QOL_BUNDLE.utils.apply_owned_loc("erosion_xmult_enabled", "j_erosion", "Joker", loc)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

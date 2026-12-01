@@ -14,7 +14,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_marble()
         end
     end
 
-    QOL_BUNDLE.state.marble_joker = SMODS.Joker:take_ownership('j_marble', {
+    QOL_BUNDLE.state.marble_joker = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_marble', "marble_joker_xchips_enabled", {
         config = { extra = { xchips = 1 } },
         loc_vars = function(self, info_queue, center)
             local extra = center.ability.extra
@@ -65,7 +65,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_marble()
         if QOL_BUNDLE.config.marble_joker_xchips_enabled then
             loc = localize('j_marble_modified')
         end
-        G.localization.descriptions.Joker.j_marble.text = loc
+        QOL_BUNDLE.utils.apply_owned_loc("marble_joker_xchips_enabled", "j_marble", "Joker", loc)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

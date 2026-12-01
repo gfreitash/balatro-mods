@@ -7,7 +7,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_splash()
         return
     end
 
-    QOL_BUNDLE.state.splash_joker = SMODS.Joker:take_ownership('j_splash', {
+    QOL_BUNDLE.state.splash_joker = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_splash', "splash_joker_retrigger_enabled", {
         calculate = function(self, card, context)
             -- On scoring start, select two random cards to retrigger on the repetition phase
             if context.initial_scoring_step then
@@ -54,7 +54,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_splash()
         if QOL_BUNDLE.config.splash_joker_retrigger_enabled then
             loc = localize('j_splash_retrigger')
         end
-        G.localization.descriptions.Joker.j_splash.text = loc
+        QOL_BUNDLE.utils.apply_owned_loc("splash_joker_retrigger_enabled", "j_splash", "Joker", loc)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

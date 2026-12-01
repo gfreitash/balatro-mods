@@ -3,6 +3,7 @@ return {
         dictionary={
             qolb_mod_name = 'Pacote QoL',
             qolb_mod_description = 'Uma coleção de melhorias de qualidade de vida para Balatro.',
+            qolb_ownership_warning = 'Parte deste recurso foi substituída por outro mod; as mudanças do QoL Bundle podem não ser aplicadas.',
             qolb_shop_size_label = 'Ativar tamanho aumentado da loja',
             qolb_shop_size_info = 'Aumenta o tamanho da loja em 1',
             qolb_wildcard_fix_label = 'Ativar correção do Curinga/Curinga Borrado',

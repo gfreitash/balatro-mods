@@ -4,7 +4,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_8_ball()
         return
     end
 
-    QOL_BUNDLE.state.eight_ball_joker = SMODS.Joker:take_ownership('8_ball', {
+    QOL_BUNDLE.state.eight_ball_joker = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, '8_ball', "eight_ball_joker_enabled", {
         config = {
             extra = QOL_BUNDLE.config.eight_ball_joker_value or 4
         }

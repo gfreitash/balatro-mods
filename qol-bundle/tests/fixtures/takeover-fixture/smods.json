@@ -1,0 +1,12 @@
+{
+  "id": "qolb_test_takeover",
+  "name": "QoL Test Takeover",
+  "author": [
+    "Riosodu"
+  ],
+  "description": "Test-only higher-priority takeover fixture for QoL Bundle ownership tests.",
+  "prefix": "qolbtest",
+  "main_file": "main.lua",
+  "version": "0.0.1",
+  "priority": 60
+}

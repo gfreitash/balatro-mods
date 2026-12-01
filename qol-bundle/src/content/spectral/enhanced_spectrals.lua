@@ -92,13 +92,13 @@ function QOL_BUNDLE.funcs.get_ownership_spectral_enhanced()
         end
     end
 
-    QOL_BUNDLE.state.spectral_familiar = SMODS.Consumable:take_ownership('c_familiar', {
+    QOL_BUNDLE.state.spectral_familiar = QOL_BUNDLE.utils.take_ownership(SMODS.Consumable, 'c_familiar', "spectral_seal_clip_enabled", {
         use = make_use(pick_rank.familiar)
     })
-    QOL_BUNDLE.state.spectral_grim = SMODS.Consumable:take_ownership('c_grim', {
+    QOL_BUNDLE.state.spectral_grim = QOL_BUNDLE.utils.take_ownership(SMODS.Consumable, 'c_grim', "spectral_seal_clip_enabled", {
         use = make_use(pick_rank.grim)
     })
-    QOL_BUNDLE.state.spectral_incantation = SMODS.Consumable:take_ownership('c_incantation', {
+    QOL_BUNDLE.state.spectral_incantation = QOL_BUNDLE.utils.take_ownership(SMODS.Consumable, 'c_incantation', "spectral_seal_clip_enabled", {
         use = make_use(pick_rank.incantation)
     })
 
@@ -109,7 +109,7 @@ function QOL_BUNDLE.funcs.get_ownership_spectral_enhanced()
             { key = 'c_incantation', upgraded = PB_UTIL and 'c_incantation_upgraded_paperback' or 'c_incantation_upgraded' },
         }
         for _, v in ipairs(variants) do
-            G.localization.descriptions.Spectral[v.key].text = localize(v.upgraded)
+            QOL_BUNDLE.utils.apply_owned_loc("spectral_seal_clip_enabled", v.key, "Spectral", localize(v.upgraded))
         end
     end
 

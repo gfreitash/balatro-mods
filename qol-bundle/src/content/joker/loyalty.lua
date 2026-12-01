@@ -6,7 +6,7 @@ function QOL_BUNDLE.funcs.get_ownership_loyalty_card()
         return
     end
 
-    QOL_BUNDLE.state.loyalty_card = SMODS.Joker:take_ownership('j_loyalty_card', {
+    QOL_BUNDLE.state.loyalty_card = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_loyalty_card', "loyalty_card_scaling_enabled", {
         config = {
             extra = {
                 Xmult = 1,

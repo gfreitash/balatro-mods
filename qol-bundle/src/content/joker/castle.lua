@@ -4,7 +4,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_castle()
         return
     end
 
-    QOL_BUNDLE.state.castle = SMODS.Joker:take_ownership('j_castle', {
+    QOL_BUNDLE.state.castle = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_castle', "castle_checkered_enabled", {
         loc_vars = function(self, info_queue, center)
             local chosen_group = G.GAME and G.GAME.current_round and G.GAME.current_round.castle_card_group or 'dark'
 
@@ -97,7 +97,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_castle()
                 loc = localize('j_castle_checkered')
             end
         end
-        G.localization.descriptions.Joker.j_castle.text = loc
+        QOL_BUNDLE.utils.apply_owned_loc("castle_checkered_enabled", "j_castle", "Joker", loc)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

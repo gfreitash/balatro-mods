@@ -490,6 +490,8 @@ return function(T)
 			"the custom use should survive Game:init_item_prototypes")
 		test:assert_true(G.P_CENTERS.c_hex.use == installed,
 			"the same takeover should be re-injected after a rebuild")
+		test:assert_true(QOL_BUNDLE.utils.is_owned("hex_rework_enabled", "c_hex"),
+			"ownership should survive Game:init_item_prototypes")
 
 		T.start_run(test, "QOL_BETA_HEX_REBUILD", 1)
 		test:select_blind():assert()

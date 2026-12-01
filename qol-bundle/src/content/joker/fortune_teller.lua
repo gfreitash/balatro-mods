@@ -4,7 +4,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_fortune_teller()
         return
     end
 
-    QOL_BUNDLE.state.fortune_teller = SMODS.Joker:take_ownership('j_fortune_teller', {
+    QOL_BUNDLE.state.fortune_teller = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_fortune_teller', "fortune_teller_cheaper_enabled", {
         cost = 4, -- Cheaper (was 6)
     })
 end

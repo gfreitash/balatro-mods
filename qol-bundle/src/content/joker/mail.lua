@@ -4,7 +4,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_mail()
         return
     end
 
-    QOL_BUNDLE.state.mail_in_rebate = SMODS.Joker:take_ownership('j_mail', {
+    QOL_BUNDLE.state.mail_in_rebate = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_mail', "mail_in_rebate_uncommon_enabled", {
         rarity = 2, -- Uncommon (was 1 - Common)
         cost = 8,   -- Cheaper (was 4)
     })

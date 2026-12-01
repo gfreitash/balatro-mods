@@ -247,6 +247,11 @@ return function(T)
 
 	-- PB text variants selected at runtime.
 	BInt.register_test("riosodu/pb/pb_spectral_and_voucher_texts", function(test)
+		for _, key in ipairs({ "c_familiar", "c_grim", "c_incantation" }) do
+			T.snap_center(key)
+		end
+		T.apply_feature("spectral_seal_clip_enabled", nil, F.get_ownership_spectral_enhanced)
+		T.apply_feature("enhanced_magic_trick_enabled", "v_magic_trick", F.get_ownership_voucher_magic_trick)
 		T.refresh_loc()
 
 		test:assert_true(G.localization.descriptions.Spectral.c_familiar.text == localize('c_familiar_upgraded_paperback'),

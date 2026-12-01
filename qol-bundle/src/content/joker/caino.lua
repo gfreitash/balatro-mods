@@ -5,7 +5,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_caino()
         return
     end
 
-    QOL_BUNDLE.state.caino = SMODS.Joker:take_ownership('j_caino', {
+    QOL_BUNDLE.state.caino = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_caino', "caino_rework_enabled", {
         config = { extra = 0.5 },
         loc_vars = function(self, info_queue, center)
             return {
@@ -94,7 +94,7 @@ function QOL_BUNDLE.funcs.get_ownership_joker_caino()
         if QOL_BUNDLE.config.caino_rework_enabled then
             loc = localize('j_caino_modified')
         end
-        G.localization.descriptions.Joker.j_caino.text = loc
+        QOL_BUNDLE.utils.apply_owned_loc("caino_rework_enabled", "j_caino", "Joker", loc)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

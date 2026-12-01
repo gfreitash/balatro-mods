@@ -4,7 +4,7 @@ function QOL_BUNDLE.funcs.get_ownership_spectral_wraith()
         return
     end
 
-    QOL_BUNDLE.state.wraith = SMODS.Consumable:take_ownership('c_wraith', {
+    QOL_BUNDLE.state.wraith = QOL_BUNDLE.utils.take_ownership(SMODS.Consumable, 'c_wraith', "wraith_rework_enabled", {
         use = function(self, card, area, copier)
             local used_tarot = copier or card
             if #G.jokers.cards == 0 or #G.jokers.cards >= G.jokers.config.card_limit then
@@ -56,7 +56,7 @@ function QOL_BUNDLE.funcs.get_ownership_spectral_wraith()
         if QOL_BUNDLE.config.wraith_rework_enabled then
             loc = localize('c_wraith_modified')
         end
-        G.localization.descriptions.Spectral.c_wraith.text = loc
+        QOL_BUNDLE.utils.apply_owned_loc("wraith_rework_enabled", "c_wraith", "Spectral", loc)
     end
 
     RIOSODU_SHARED.register_hook('on_game_start', function ()

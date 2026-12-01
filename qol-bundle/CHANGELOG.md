@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- QoL Bundle now loads at priority 50 (previously 10), so content mods such as Pokermon-Maelmc (priority 20) no longer replace its enabled reworks.
+
+### Fixed
+- Hex rework (beta): no longer reverts to vanilla Hex (destroying the other Jokers and applying no Eternal, Perishable or Rental) when Pokermon-Maelmc loads after QoL Bundle.
+
 ## [1.13.2] - 2026-11-28
 ### Changed
 - Renamed the 8 Ball and Space Joker options to "Easier ..." for consistency with Wheel of Fortune.

@@ -5,8 +5,8 @@
     "main": {
       "mode": "main",
       "pattern": "riosodu/qol_bundle",
-      "generated_at": "2026-11-28T17:58:17Z",
-      "git_head": "47ec5fa73fff87b6ed760afb75ed30be8cac17e1",
+      "generated_at": "2026-12-01T16:05:12Z",
+      "git_head": "5cb6407e7f69b55d0a3a27a519be9915acace1c3",
       "worktree_dirty": true,
       "hashes": {
         "mods": {

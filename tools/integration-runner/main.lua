@@ -13,9 +13,9 @@
 -- turns into machine-readable test evidence (see scripts/lib/test-evidence.sh).
 --
 -- The marker is polled continuously: a fresh launch picks it up on boot, and
--- while the game is running new markers re-trigger suites in the live session
--- (used by the runner script's --attach mode for fast iteration). A pending
--- request waits until the main menu is reached and no suite is in progress.
+-- while the game is running new markers re-trigger suites in the same boot
+-- (used by --patterns and launch-balatro.sh). A pending request waits until
+-- the main menu is reached and no suite is in progress.
 
 local runner = SMODS.current_mod
 local MOD_PATH = runner.path
@@ -189,6 +189,23 @@ function Game:update(dt)
 		local matches = count_matching(req.pattern)
 		if matches == 0 then
 			sendWarnMessage(("[integration-runner] no tests match pattern '%s' (%d registered)"):format(req.pattern or "", #BInt._tests), runner.id)
+			-- The runner script waits for the run token. Without a result file
+			-- a zero-match request would look like a hang, so publish a small
+			-- explicit result for this token.
+			if req.token then
+				local results_path = BInt._MOD_METADATA.path .. "results/latest.txt"
+				local ok = pcall(function()
+					pcall(NFS.createDirectory, BInt._MOD_METADATA.path .. "results/")
+					local file = NFS.newFile(results_path)
+					if not file then error("could not create " .. results_path) end
+					file:open("w")
+					file:write("Total: 0\nPassed: 0\nFailed: 0\nno_matches=1\nrun_token=" .. req.token .. "\n")
+					file:close()
+				end)
+				if not ok then
+					sendWarnMessage("[integration-runner] could not write the zero-match result file", runner.id)
+				end
+			end
 			if req.quit then quit_requested = true end
 		else
 			sendDebugMessage(("[integration-runner] starting %d test(s) matching '%s'"):format(matches, req.pattern or "<all>"), runner.id)

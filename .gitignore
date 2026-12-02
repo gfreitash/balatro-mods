@@ -10,3 +10,8 @@ misc/
 dist/
 CLAUDE.md
 GEMINI.md
+
+# Integration harness runtime output (runs, logs, backups, snapshots)
+.temp/integration-results/
+.integration-harness/
+lib/mod_folder_snapshots/

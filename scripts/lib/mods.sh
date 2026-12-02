@@ -3,8 +3,8 @@
 #
 # Shared mod setup/teardown library for the integration test harness.
 #
-# Sourced by scripts/run-integration-tests.sh, scripts/test-mods.sh and
-# setup-libs.sh. Provides:
+# Sourced by scripts/run-integration-tests.sh, scripts/test-mods.sh,
+# scripts/launch-balatro.sh, sync-mods.sh and setup-libs.sh. Provides:
 #   - mod spec parsing (local / thunderstore / github / github-release)
 #   - cache-first fetching under lib/mods-cache/ (gitignored)
 #   - a clean Mods-folder setup: back up what will be wiped (Mods entries +
@@ -18,7 +18,10 @@
 #     set, so crashed or failed runs cannot poison the next one.
 #   - The backup is reuse-or-create: while a restore is pending, later setups
 #     reuse it instead of overwriting it with test-built state.
-#   - Nothing outside the Mods folder and the save dir's config/ is touched.
+#   - Backups, pending state and the write-ahead journal live in the shared
+#     <save_dir>/.integration-harness/ directory (outside Mods/).
+#   - Nothing outside the Mods folder, the save dir's config/ and the harness
+#     state directory is touched.
 #   - No side effects on source.
 
 # --- logging fallbacks (callers usually define colored versions) -------------
@@ -39,9 +42,15 @@ fi
 MODS_LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MODS_REPO_ROOT="$(cd "$MODS_LIB_DIR/../.." && pwd)"
 MODS_CACHE_DIR="${MODS_CACHE_DIR:-$MODS_REPO_ROOT/lib/mods-cache}"
-MODS_SNAPSHOT_DIR="${MODS_SNAPSHOT_DIR:-$MODS_REPO_ROOT/lib/mod_folder_snapshots}"
-MODS_PENDING_FILE="$MODS_SNAPSHOT_DIR/pending"
 MODS_SNAPSHOTS_KEEP="${MODS_SNAPSHOTS_KEEP:-3}"
+MODS_LEGACY_SNAPSHOT_DIR="${MODS_LEGACY_SNAPSHOT_DIR:-$MODS_REPO_ROOT/lib/mod_folder_snapshots}"
+
+# shellcheck source=harness-state.sh
+source "$MODS_LIB_DIR/harness-state.sh"
+
+# Set by the entry points after acquiring the transient claim. Low-level tests
+# may set MODS_ALLOW_UNLOCKED=1 instead.
+MODS_LOCK_HELD="${MODS_LOCK_HELD:-0}"
 
 # Behavior switches (set by callers before calling into the library).
 MODS_OFFLINE="${MODS_OFFLINE:-0}"
@@ -71,6 +80,33 @@ mods_save_dir() { # MODS_DIR -> echoes the Balatro save dir (parent of Mods)
     local resolved
     resolved="$(readlink -f "$1")"
     dirname "$resolved"
+}
+
+mods_state_dir() { # MODS_DIR
+    harness_state_dir "$1"
+}
+
+mods_snapshot_dir() { # MODS_DIR
+    printf '%s/snapshots' "$(mods_state_dir "$1")"
+}
+
+mods_pending_file() { # MODS_DIR
+    printf '%s/pending' "$(mods_state_dir "$1")"
+}
+
+mods_tmp_dir() { # MODS_DIR
+    printf '%s/tmp' "$(mods_state_dir "$1")"
+}
+
+# mods_require_lock
+#   Destructive library operations must run under the transient claim. Tests
+#   can set MODS_ALLOW_UNLOCKED=1 for scratch exercise.
+mods_require_lock() {
+    if [ "${MODS_LOCK_HELD:-0}" = "1" ] || [ "${MODS_ALLOW_UNLOCKED:-0}" = "1" ]; then
+        return 0
+    fi
+    log_error "Refusing to modify the Mods folder without the harness claim."
+    return 1
 }
 
 mods_default_specs() { # echoes the default content-mod specs, one per line
@@ -652,55 +688,163 @@ mods_guard_destination() { # MODS_DIR
     return 0
 }
 
-mods_backup_create() { # MODS_DIR SAVE_DIR BACKUP_DIR
-    local mods_dir="$1" save_dir="$2" backup="$3"
-    mkdir -p "$backup/mods" || return 1
-    local entry base
+mods_guard_save_dir() { # SAVE_DIR
+    local save_dir="$1" resolved
+    if [ -z "$save_dir" ]; then
+        log_error "Refusing to manage an empty save dir"
+        return 1
+    fi
+    resolved="$(readlink -f "$save_dir" 2>/dev/null || printf '%s' "$save_dir")"
+    if [ "$resolved" = "/" ] || [ "$resolved" = "$HOME" ] || [ "$resolved" = "$MODS_REPO_ROOT" ]; then
+        log_error "Refusing to manage config/ under suspicious path: $resolved"
+        return 1
+    fi
+    return 0
+}
+
+mods_backup_manifest_get() { # BACKUP_DIR KEY
+    local backup="$1" key="$2"
+    [ -f "$backup/manifest.txt" ] || return 1
+    awk -v k="$key" 'index($0, k "=") == 1 { print substr($0, length(k) + 2); exit }' "$backup/manifest.txt"
+}
+
+mods_backup_target_matches() { # BACKUP_DIR MODS_DIR
+    local backup="$1" mods_dir="$2" want got
+    want="$(mods_backup_manifest_get "$backup" mods_dir || true)"
+    got="$(readlink -f "$mods_dir")"
+    if [ -z "$want" ]; then
+        log_warn "Backup $backup has no recorded mods_dir; assuming it matches $got."
+        return 0
+    fi
+    want="$(readlink -f "$want" 2>/dev/null || printf '%s' "$want")"
+    if [ "$want" != "$got" ]; then
+        log_error "Backup $backup belongs to '$want', not '$got'."
+        return 1
+    fi
+    return 0
+}
+
+mods_backup_save_matches() { # BACKUP_DIR SAVE_DIR
+    local backup="$1" save_dir="$2" want got
+    want="$(mods_backup_manifest_get "$backup" save_dir || true)"
+    got="$(readlink -f "$save_dir")"
+    if [ -z "$want" ]; then
+        return 0
+    fi
+    want="$(readlink -f "$want" 2>/dev/null || printf '%s' "$want")"
+    if [ "$want" != "$got" ]; then
+        log_error "Backup $backup belongs to save dir '$want', not '$got'."
+        return 1
+    fi
+    return 0
+}
+
+# mods_backup_create_atomic MODS_DIR SAVE_DIR SPECS...
+#   Copy the current Mods entries + save config into a staged directory, write
+#   the manifest, sync the tree, and atomically rename it into snapshots/.
+#   Echoes the backup path. The caller records it in `pending` and the journal.
+mods_backup_create_atomic() { # MODS_DIR SAVE_DIR SPECS...
+    local mods_dir="$1" save_dir="$2"
+    shift 2
+    local state staging target joined="" spec entry base
+    mods_require_lock || return 1
+    mods_guard_destination "$mods_dir" || return 1
+    mods_guard_save_dir "$save_dir" || return 1
+    state="$(mods_state_dir "$mods_dir")"
+    harness_state_init "$mods_dir" || return 1
+
+    staging="$(mktemp -d "$state/tmp/backup.XXXXXX")" || return 1
+    if ! mkdir -p "$staging/mods"; then
+        rm -rf "$staging"
+        return 1
+    fi
     while IFS= read -r -d '' entry; do
         base="$(basename "$entry")"
         [ "$base" = "lovely" ] && continue
-        rm -rf "$backup/mods/$base"
-        if ! cp -a "$entry" "$backup/mods/$base"; then
+        rm -rf "$staging/mods/$base"
+        if ! cp -a "$entry" "$staging/mods/$base"; then
             log_error "Could not back up $entry"
+            rm -rf "$staging"
             return 1
         fi
     done < <(find "$mods_dir" -mindepth 1 -maxdepth 1 -print0)
 
     if [ -d "$save_dir/config" ]; then
-        rm -rf "$backup/config"
-        cp -a "$save_dir/config" "$backup/config" || return 1
+        if ! cp -a "$save_dir/config" "$staging/config"; then
+            log_error "Could not back up $save_dir/config"
+            rm -rf "$staging"
+            return 1
+        fi
     fi
 
+    for spec in "$@"; do
+        joined="${joined:+$joined,}$spec"
+    done
     {
-        echo "created_at=$(date -Iseconds)"
-        echo "mods_dir=$mods_dir"
-        echo "save_dir=$save_dir"
+        echo "version=1"
+        echo "created_at=$(harness_now)"
+        echo "mods_dir=$(readlink -f "$mods_dir")"
+        echo "save_dir=$(readlink -f "$save_dir")"
+        echo "owner_worktree=$(harness_current_worktree)"
+        echo "owner_host=$(harness_host)"
+        echo "specs=$joined"
         echo "entries:"
-        (cd "$backup/mods" && find . -mindepth 1 -maxdepth 1 | sed 's|^\./||' | sort)
-    } > "$backup/manifest.txt"
+        (cd "$staging/mods" && find . -mindepth 1 -maxdepth 1 | sed 's|^\./||' | sort)
+    } > "$staging/manifest.txt" || {
+        log_error "Could not write the backup manifest"
+        rm -rf "$staging"
+        return 1
+    }
+
+    # The backup must be durable before any destructive write can start.
+    if ! harness_sync "$staging"; then
+        log_error "Could not sync the staged backup"
+        rm -rf "$staging"
+        return 1
+    fi
+
+    target="$state/snapshots/$(date +%Y%m%d-%H%M%S)-$$"
+    if [ -e "$target" ]; then
+        target="${target}-${RANDOM}"
+    fi
+    if ! mv "$staging" "$target"; then
+        log_error "Could not publish the backup to $target"
+        rm -rf "$staging"
+        return 1
+    fi
+    harness_fsync_dir "$(dirname "$target")" || true
+    harness_sync "$state" || true
+    printf '%s' "$target"
     return 0
 }
 
 mods_clean() { # MODS_DIR
     local mods_dir="$1"
+    mods_require_lock || return 1
     mods_guard_destination "$mods_dir" || return 1
     find "$mods_dir" -mindepth 1 -maxdepth 1 ! -name lovely -exec rm -rf {} + || return 1
     return 0
 }
 
-mods_restore() { # MODS_DIR SAVE_DIR BACKUP_DIR
+# mods_restore_apply MODS_DIR SAVE_DIR BACKUP_DIR
+#   Idempotent restore body, without starting/committing a journal. Used by
+#   recovery and by mods_restore.
+mods_restore_apply() { # MODS_DIR SAVE_DIR BACKUP_DIR
     local mods_dir="$1" save_dir="$2" backup="$3"
-    if [ ! -d "$backup" ] || [ ! -d "$backup/mods" ]; then
-        log_error "Backup not found or incomplete: $backup"
+    mods_require_lock || return 1
+    if [ -z "$backup" ] || [ ! -d "$backup" ] || [ ! -d "$backup/mods" ]; then
+        log_error "Backup not found or incomplete: ${backup:-<empty>}"
         return 1
     fi
     mods_guard_destination "$mods_dir" || return 1
+    mods_guard_save_dir "$save_dir" || return 1
+    mods_backup_target_matches "$backup" "$mods_dir" || return 1
+    mods_backup_save_matches "$backup" "$save_dir" || return 1
     mods_clean "$mods_dir" || return 1
     if ! cp -a "$backup/mods/." "$mods_dir/"; then
         log_error "Failed to restore Mods entries from $backup"
         return 1
     fi
-    # Config: restore exactly what existed before (deletes test-created files).
     if [ -d "$backup/config" ]; then
         rm -rf "$save_dir/config"
         if ! cp -a "$backup/config" "$save_dir/config"; then
@@ -710,39 +854,138 @@ mods_restore() { # MODS_DIR SAVE_DIR BACKUP_DIR
     else
         rm -rf "$save_dir/config"
     fi
+    harness_sync "$mods_dir" || true
+    harness_sync "$save_dir" || true
+    return 0
+}
+
+# mods_restore MODS_DIR SAVE_DIR BACKUP_DIR
+#   Transactional teardown. Keeps pending + journal on failure.
+mods_restore() { # MODS_DIR SAVE_DIR BACKUP_DIR
+    local mods_dir="$1" save_dir="$2" backup="$3" state
+    mods_require_lock || return 1
+    state="$(mods_state_dir "$mods_dir")"
+    harness_state_init "$mods_dir" || return 1
+    if ! declare -F txn_begin >/dev/null 2>&1 || ! declare -F txn_restore_from_backup >/dev/null 2>&1; then
+        log_error "Harness transaction library is not loaded"
+        return 1
+    fi
+    if ! txn_begin "$state" restore "$backup" "$mods_dir" "$save_dir" 0; then
+        return 1
+    fi
+    if ! txn_phase "$state" applying; then
+        return 1
+    fi
+    if ! txn_restore_from_backup "$state" "$mods_dir" "$save_dir" "$backup"; then
+        log_error "Restore failed; backup and journal kept for recovery."
+        return 1
+    fi
+    harness_history_append "$state" "restore committed backup=$backup" || true
     return 0
 }
 
 # --- pending backup / session stamp -----------------------------------------
 
-mods_pending_get() {
-    if [ -f "$MODS_PENDING_FILE" ]; then
-        cat "$MODS_PENDING_FILE"
+mods_pending_get() { # MODS_DIR
+    local file
+    file="$(mods_pending_file "$1")"
+    if [ -f "$file" ]; then
+        head -n1 "$file"
     fi
 }
 
-mods_pending_set() { # BACKUP_DIR
-    mkdir -p "$MODS_SNAPSHOT_DIR"
-    printf '%s\n' "$1" > "$MODS_PENDING_FILE"
+mods_pending_set() { # MODS_DIR BACKUP_DIR
+    local mods_dir="$1" backup="$2" state
+    state="$(mods_state_dir "$mods_dir")"
+    harness_state_init "$mods_dir" || return 1
+    printf '%s\n' "$backup" | harness_atomic_write "$state/pending" || return 1
+    harness_sync "$state" || true
+    return 0
 }
 
-mods_pending_clear() {
-    rm -f "$MODS_PENDING_FILE"
+mods_pending_clear() { # MODS_DIR
+    local mods_dir="$1" state
+    state="$(mods_state_dir "$mods_dir")"
+    rm -f "$state/pending" || return 1
+    harness_fsync_dir "$state" || true
+    return 0
 }
 
-mods_prune_snapshots() {
-    [ -d "$MODS_SNAPSHOT_DIR" ] || return 0
-    local pending dirs dir count=0
-    pending="$(mods_pending_get)"
-    dirs="$(ls -1dt "$MODS_SNAPSHOT_DIR"/*/ 2>/dev/null || true)"
-    for dir in $dirs; do
-        dir="${dir%/}"
-        [ "$dir" = "$pending" ] && continue
+mods_pending_valid() { # MODS_DIR BACKUP_DIR
+    local mods_dir="$1" backup="$2"
+    [ -n "$backup" ] || return 1
+    [ -d "$backup" ] || return 1
+    [ -d "$backup/mods" ] || return 1
+    [ -f "$backup/manifest.txt" ] || return 1
+    mods_backup_target_matches "$backup" "$mods_dir" || return 1
+    mods_backup_save_matches "$backup" "$(mods_save_dir "$mods_dir")" || return 1
+}
+
+mods_prune_snapshots() { # MODS_DIR
+    local mods_dir="$1" state snapshots pending txn_backup dir count=0
+    state="$(mods_state_dir "$mods_dir")"
+    snapshots="$state/snapshots"
+    [ -d "$snapshots" ] || return 0
+    pending="$(mods_pending_get "$mods_dir")"
+    txn_backup=""
+    if declare -F txn_read >/dev/null 2>&1 && txn_read "$state"; then
+        txn_backup="${TXN_BACKUP:-}"
+    fi
+    while IFS= read -r -d '' dir; do
+        [ -n "$dir" ] || continue
+        # Newest snapshot names sort last; reverse the order.
+        [ -n "$pending" ] && [ "$dir" = "$pending" ] && continue
+        [ -n "$txn_backup" ] && [ "$dir" = "$txn_backup" ] && continue
         count=$((count + 1))
         if [ "$count" -gt "$MODS_SNAPSHOTS_KEEP" ]; then
-            rm -rf "$dir"
+            rm -rf "$dir" || true
         fi
-    done
+    done < <(find "$snapshots" -mindepth 1 -maxdepth 1 -type d -print0 2>/dev/null | sort -zr)
+    harness_fsync_dir "$snapshots" || true
+    # Crash leftovers in tmp/ are safe to discard after a day; the claim
+    # prevents pruning an active staging directory.
+    if [ -d "$state/tmp" ]; then
+        find "$state/tmp" -mindepth 1 -maxdepth 1 -mmin +1440 -exec rm -rf {} + 2>/dev/null || true
+    fi
+    harness_history_rotate "$state" || true
+    return 0
+}
+
+# mods_migrate_legacy_state MODS_DIR
+#   One-time import of lib/mod_folder_snapshots/pending into the shared state.
+#   Old snapshot directories are left in place.
+mods_migrate_legacy_state() { # MODS_DIR
+    local mods_dir="$1" state legacy_root legacy_pending backup target base
+    state="$(mods_state_dir "$mods_dir")"
+    harness_state_init "$mods_dir" || return 1
+    [ -f "$state/pending" ] && return 0
+    legacy_root="$MODS_LEGACY_SNAPSHOT_DIR"
+    legacy_pending="$legacy_root/pending"
+    [ -f "$legacy_pending" ] || return 0
+    backup="$(head -n1 "$legacy_pending" 2>/dev/null || true)"
+    [ -n "$backup" ] || return 0
+    if [[ "$backup" != /* ]]; then
+        backup="$legacy_root/$backup"
+    fi
+    if [ ! -d "$backup/mods" ]; then
+        log_warn "Legacy pending backup is missing or incomplete: $backup"
+        return 0
+    fi
+    base="legacy-$(basename "$backup")-$$"
+    target="$state/snapshots/$base"
+    if [ -e "$target" ]; then
+        target="${target}-${RANDOM}"
+    fi
+    if ! cp -a "$backup" "$target"; then
+        log_error "Could not migrate legacy backup $backup"
+        rm -rf "$target"
+        return 1
+    fi
+    harness_sync "$target" || true
+    mods_pending_set "$mods_dir" "$target" || return 1
+    rm -f "$legacy_pending" || true
+    harness_fsync_dir "$legacy_root" || true
+    log_warn "Migrated legacy pending backup to $target"
     return 0
 }
 
@@ -755,44 +998,74 @@ mods_session_stamp_write() { # MODS_DIR SAVE_DIR BACKUP PB_FLAG SF_FLAG SPECS...
     done
     mkdir -p "$mods_dir/integration_runner"
     {
-        echo "launched_at=$(date -Iseconds)"
+        echo "launched_at=$(harness_now)"
         echo "mods_dir=$mods_dir"
         echo "save_dir=$save_dir"
         echo "backup=$backup"
         echo "pb=$pb"
         echo "sf=$sf"
         echo "mods=$joined"
+        echo "worktree=$(harness_current_worktree)"
+        echo "run_id=${HARNESS_RUN_ID:-}"
+        echo "host=$(harness_host)"
     } > "$mods_dir/integration_runner/session.txt"
 }
+
 
 # --- setup / teardown --------------------------------------------------------
 
 mods_setup_rollback() {
     [ "${MODS_ROLLED_BACK:-0}" = 1 ] && return 0
     MODS_ROLLED_BACK=1
-    trap - EXIT INT TERM
-    log_warn "Setup failed or was interrupted — rolling back to the pre-run state..."
-    if mods_restore "${MODS_MODS_DIR:-}" "${MODS_SAVE_DIR:-}" "${MODS_BACKUP_DIR:-}"; then
-        mods_pending_clear
-        log_success "Pre-run state restored from $MODS_BACKUP_DIR"
-    else
-        log_error "Rollback restore failed; the backup is kept at $MODS_BACKUP_DIR"
+    local mods_dir="${MODS_MODS_DIR:-${1:-}}" save_dir="${MODS_SAVE_DIR:-}" state backup
+    state="$(mods_state_dir "$mods_dir" 2>/dev/null || true)"
+    backup="${MODS_BACKUP_DIR:-}"
+    if [ -z "$backup" ] && [ -n "$state" ] && declare -F txn_read >/dev/null 2>&1 && txn_read "$state"; then
+        backup="${TXN_BACKUP:-}"
     fi
+    log_warn "Setup failed — rolling back to the pre-run state..."
+    if [ -n "$backup" ] && mods_restore_apply "$mods_dir" "$save_dir" "$backup"; then
+        mods_pending_clear "$mods_dir" || true
+        if [ -n "$state" ] && declare -F txn_clear >/dev/null 2>&1; then
+            txn_clear "$state" || true
+        fi
+        log_success "Pre-run state restored from $backup"
+        MODS_SETUP_IN_PROGRESS=0
+        return 0
+    fi
+    MODS_SETUP_IN_PROGRESS=0
+    log_error "Rollback restore failed; the backup and journal were kept for recovery."
+    return 1
 }
 
 # mods_setup MODS_DIR SAVE_DIR SPECS...
 #   Resolves + fetches all specs (Mods folder untouched), creates or reuses the
-#   pending backup, then wipes and installs infra + specs.
-#   On success sets MODS_BACKUP_DIR / MODS_PENDING_REUSED.
+#   pending backup, then wipes and installs infra + specs. All destructive work
+#   is journaled. On success sets MODS_BACKUP_DIR / MODS_PENDING_REUSED.
 mods_setup() {
     local mods_dir="$1" save_dir="$2"
     shift 2
     local -a specs=("$@")
+    local state pending backup reused=0
+    mods_require_lock || return 1
     mods_guard_destination "$mods_dir" || return 1
+    state="$(mods_state_dir "$mods_dir")"
+    harness_state_init "$mods_dir" || return 1
+    mods_migrate_legacy_state "$mods_dir" || return 1
+
+    if ! declare -F txn_begin >/dev/null 2>&1; then
+        log_error "Harness transaction library is not loaded"
+        return 1
+    fi
+    if txn_exists "$state"; then
+        log_error "An interrupted harness transaction exists; recovery must run before setup."
+        return 1
+    fi
 
     MODS_MODS_DIR="$mods_dir"
     MODS_SAVE_DIR="$save_dir"
     MODS_ROLLED_BACK=0
+    MODS_SETUP_IN_PROGRESS=0
 
     # Phase 1: resolve + fetch (Mods folder untouched).
     MODS_PHASE=fetch
@@ -822,33 +1095,43 @@ mods_setup() {
         log_info "Resolved $spec -> Mods/$dest"
     done
 
-    # Phase 2: backup (reuse-or-create; never overwrite a pending backup).
+    # Phase 2: backup (reuse-or-create; never overwrite an active pending backup).
     MODS_PHASE=backup
-    local pending
-    pending="$(mods_pending_get)"
-    if [ -n "$pending" ] && [ -d "$pending" ]; then
-        MODS_BACKUP_DIR="$pending"
-        MODS_PENDING_REUSED=1
+    pending="$(mods_pending_get "$mods_dir")"
+    if [ -n "$pending" ] && mods_pending_valid "$mods_dir" "$pending"; then
+        backup="$pending"
+        reused=1
         log_info "Reusing pending backup from a previous setup: $pending"
     else
-        MODS_BACKUP_DIR="$MODS_SNAPSHOT_DIR/$(date +%Y%m%d-%H%M%S)"
-        MODS_PENDING_REUSED=0
-        mkdir -p "$MODS_BACKUP_DIR"
-        if ! mods_backup_create "$mods_dir" "$save_dir" "$MODS_BACKUP_DIR"; then
-            log_error "Backup failed; aborting before touching the Mods folder."
-            rm -rf "$MODS_BACKUP_DIR"
-            return 1
+        if [ -n "$pending" ]; then
+            log_warn "Ignoring invalid pending backup: $pending"
         fi
-        mods_pending_set "$MODS_BACKUP_DIR"
-        log_info "Backed up the current Mods folder and configs to $MODS_BACKUP_DIR"
+        backup="$(mods_backup_create_atomic "$mods_dir" "$save_dir" "${specs[@]}")" || {
+            log_error "Backup failed; aborting before touching the Mods folder."
+            return 1
+        }
+        mods_pending_set "$mods_dir" "$backup" || return 1
+        log_info "Backed up the current Mods folder and configs to $backup"
     fi
-    mods_prune_snapshots
+    MODS_BACKUP_DIR="$backup"
+    MODS_PENDING_REUSED="$reused"
 
-    # Phase 3: destructive (clean + install), rollback on failure/interrupt.
-    trap 'mods_setup_rollback' EXIT
-    trap 'exit 130' INT TERM
+    if ! txn_begin "$state" setup "$backup" "$mods_dir" "$save_dir" "$reused"; then
+        log_error "Could not start the setup journal."
+        return 1
+    fi
+    if ! txn_phase "$state" backed_up; then
+        return 1
+    fi
+    MODS_SETUP_IN_PROGRESS=1
+    if ! txn_phase "$state" installing; then
+        mods_setup_rollback
+        return 1
+    fi
+
+    # Phase 3: destructive (clean + install). The `installing` marker is
+    # durable before this point, so a crash always has a backup to roll back to.
     MODS_PHASE=destructive
-
     if ! mods_clean "$mods_dir"; then
         mods_setup_rollback
         return 1
@@ -875,9 +1158,24 @@ mods_setup() {
         log_info "Installed ${specs[$i]} -> Mods/${dests[$i]}"
     done
 
-    mods_session_stamp_write "$mods_dir" "$save_dir" "$MODS_BACKUP_DIR" "${MODS_PB_FLAG:-0}" "${MODS_SF_FLAG:-0}" "${specs[@]}"
+    mods_session_stamp_write "$mods_dir" "$save_dir" "$backup" "${MODS_PB_FLAG:-0}" "${MODS_SF_FLAG:-0}" "${specs[@]}" || {
+        log_error "Could not write the session stamp"
+        mods_setup_rollback
+        return 1
+    }
+    harness_sync "$mods_dir" || true
+    harness_sync "$save_dir" || true
+    if ! txn_phase "$state" installed; then
+        mods_setup_rollback
+        return 1
+    fi
+    if ! txn_phase "$state" committed; then
+        mods_setup_rollback
+        return 1
+    fi
+    txn_clear "$state" || return 1
+    MODS_SETUP_IN_PROGRESS=0
     MODS_PHASE=done
-    trap - EXIT INT TERM
     return 0
 }
 
@@ -887,10 +1185,12 @@ mods_plan() {
     local mods_dir="$1" save_dir="$2"
     shift 2
     local -a specs=("$@")
-    local rc=0
+    local rc=0 state
 
+    state="$(mods_state_dir "$mods_dir")"
     echo "target:   $mods_dir"
     echo "save:     $save_dir"
+    echo "state:    $state"
     echo "infra:    smods (lib/smods) -> Mods/smods"
     echo "          BalatroIntegration (lib/BalatroIntegration) -> Mods/BalatroIntegration"
     echo "          integration_runner -> Mods/integration_runner"
@@ -923,11 +1223,14 @@ mods_plan() {
     echo "preserve: lovely/"
 
     local pending
-    pending="$(mods_pending_get)"
-    if [ -n "$pending" ]; then
+    pending="$(mods_pending_get "$mods_dir")"
+    if [ -n "$pending" ] && mods_pending_valid "$mods_dir" "$pending"; then
         echo "backup:   reuse pending $pending"
+    elif [ -n "$pending" ]; then
+        echo "backup:   pending is invalid and would be replaced: $pending"
     else
-        echo "backup:   would create $MODS_SNAPSHOT_DIR/<timestamp>/ (Mods entries + save config/)"
+        echo "backup:   would create $state/snapshots/<timestamp>/ (Mods entries + save config/)"
     fi
+    echo "teardown: run-integration-tests restores by default; test-mods teardown is explicit"
     return "$rc"
 }

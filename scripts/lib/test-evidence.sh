@@ -171,6 +171,27 @@ evidence_covered_mods() {
     done
 }
 
+# evidence_results_cover_mod MODE RESULTS_FILE MOD_DIR
+#   True when every test expected for MOD_DIR in MODE is present and passed in
+#   RESULTS_FILE. Used for aggregated multi-pattern runs, where a single
+#   substring pattern cannot describe coverage.
+evidence_results_cover_mod() {
+    local mode="$1" results="$2" mod="${3%/}"
+    [ -n "$mod" ] || return 1
+    local expected expected_json all_tests filtered missing
+    expected="$(evidence_mode_expected_tests "$mod" "$mode")"
+    [ -n "$expected" ] || return 1
+    expected_json="$(printf '%s\n' "$expected" | jq -R . | jq -s .)" || return 1
+    all_tests="$(evidence_tests_json "$results")" || return 1
+    filtered="$(jq -c --argjson names "$expected_json" \
+        'map(select(.name as $n | $names | index($n)))' <<<"$all_tests")" || return 1
+    missing="$(comm -23 \
+        <(printf '%s\n' "$expected" | LC_ALL=C sort -u) \
+        <(jq -r '.[] | select(.passed) | .name' <<<"$filtered" | LC_ALL=C sort -u) \
+        || true)"
+    [ -z "$missing" ]
+}
+
 # evidence_report_file OUT_DIR MOD_DIR
 #   Canonical report path for a mod.
 evidence_report_file() {

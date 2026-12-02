@@ -86,18 +86,24 @@ To test the exact Thunderstore artifact (including the bundled shared library an
 
 #### Integration Test Runs
 
-The repository ships an end-to-end test harness that runs [BalatroIntegration](https://github.com/V-rtualized/BalatroIntegration) suites inside a real Balatro session (main, Paperback-mode and Sticky Fingers-mode suites). Every launch builds a **clean Mods folder**: it backs up what it will wipe (Mods entries + your `config/`) to `lib/mod_folder_snapshots/`, wipes everything except `lovely/`, and installs exactly the declared mods plus the test infrastructure.
+The repository ships an end-to-end test harness that runs [BalatroIntegration](https://github.com/V-rtualized/BalatroIntegration) suites inside a real Balatro session (main, Paperback-mode and Sticky Fingers-mode suites). Every run builds a **clean Mods folder** in one game boot: it backs up what it will wipe (Mods entries + your `config/`) to `<save_dir>/.integration-harness/`, wipes everything except `lovely/`, installs exactly the declared mods plus the test infrastructure, launches Balatro once, and closes the game. `--teardown` is the default, so the pre-run Mods entries and `config/` are restored afterwards; `--no-teardown` leaves the test state for inspection.
 
 ```bash
-./scripts/run-integration-tests.sh --keep-open riosodu                          # full suite (PB/SF-free)
-./scripts/run-integration-tests.sh --keep-open --pb                             # Paperback-mode suite
-./scripts/run-integration-tests.sh --keep-open --sf                             # Sticky Fingers-mode suite
-./scripts/run-integration-tests.sh --dry-run                                    # show what a run would install/wipe
-./scripts/run-integration-tests.sh --attach "riosodu/qol_bundle/hit_the_road"  # fast re-run in the live session
-./scripts/run-integration-tests.sh --teardown                                   # run, then restore the pre-session state
-./scripts/test-mods.sh teardown                                                 # restore the pending backup (game closed)
-./scripts/check-test-evidence.sh qol-bundle black-seal rebalanced-stakes        # verify release evidence
+./scripts/run-integration-tests.sh riosodu                          # full suite (PB/SF-free), closes + restores
+./scripts/run-integration-tests.sh --pb                             # Paperback-mode suite
+./scripts/run-integration-tests.sh --sf                             # Sticky Fingers-mode suite
+./scripts/run-integration-tests.sh --patterns "riosodu/qol_bundle/hit_the_road,riosodu/black_seal"  # one boot, several patterns
+./scripts/run-integration-tests.sh --no-teardown                    # leave test state for inspection
+./scripts/run-integration-tests.sh --dry-run                        # show what a run would install/wipe
+./scripts/launch-balatro.sh --mods local:qol-bundle --offline \
+    --pattern riosodu/qol_bundle/config_ui                          # UI/screenshot session; leaves the game open
+./scripts/test-mods.sh teardown                                     # restore after a UI/manual session
+./scripts/test-mods.sh status                                       # inspect claim, backup, journal and game state
+./scripts/tests/test-harness.sh                                     # network-free harness tests (needs setup-libs)
+./scripts/check-test-evidence.sh qol-bundle black-seal rebalanced-stakes  # verify release evidence
 ```
+
+`--keep-open` and `--attach` were removed. Each test run relaunches Balatro; use `--patterns` to batch tests in one boot, and `launch-balatro.sh` for visual UI work.
 
 Mods are declared as parameters, for example:
 
@@ -105,7 +111,11 @@ Mods are declared as parameters, for example:
 --mods "local:qol-bundle,thunderstore:PaperbackedProjects-Paperback@0.9.1,github:gfreitash/balatro-mods::qol-bundle/"
 ```
 
-Specs: `local:<dir>`, `thunderstore:<ns>-<name>[@<ver>]`, `github:<owner>/<repo>[@<ref>][::<subdir>]`, `github-release:<owner>/<repo>@<tag>#<asset>`. Run `scripts/test-mods.sh --help` for the plan/setup/clean/status/prune commands.
+Specs: `local:<dir>`, `thunderstore:<ns>-<name>[@<ver>]`, `github:<owner>/<repo>[@<ref>][::<subdir>]`, `github-release:<owner>/<repo>@<tag>#<asset>`. Run `scripts/test-mods.sh --help` for the plan/setup/teardown/clean/status/prune/lock commands.
+
+The harness uses a transient claim for cross-worktree exclusion, a write-ahead journal for setup/teardown, and power-loss-safe syncing. State, backups and recovery metadata live in `<save_dir>/.integration-harness/`; do not delete that directory while a run or backup is pending.
+
+If a run is refused, `scripts/test-mods.sh status` shows the claim, backup, journal and game state. Close a UI/manual game first, then run `scripts/test-mods.sh teardown`. Stale claims are reclaimed automatically; `scripts/test-mods.sh lock break --force` is only for corrupt or hung metadata and never touches the Mods folder or backups.
 
 Successful runs that cover a full suite update that mod's machine-readable report at `test-reports/<mod>.json` (one block per run mode: main, PB and SF). Releases are gated on it: CI (and `./scripts/check-test-evidence.sh <mod>...`) verifies that every required mode has a passing block whose content fingerprint still matches the code being released. Version bumps and changelog edits don't invalidate a report, but any change to mod code, tests, or the harness does — so commit the updated report with your changes.
 

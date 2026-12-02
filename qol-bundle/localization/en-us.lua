@@ -4,15 +4,24 @@ return {
             qolb_mod_name = 'QoL Bundle',
             qolb_mod_description = 'A collection of quality-of-life improvements for Balatro.',
             qolb_ownership_warning = 'Part of this feature is overridden by another mod; QoL Bundle changes may not apply.',
+            qolb_tab_jokers = 'Jokers',
+            qolb_tab_tarot = 'Tarot Cards',
+            qolb_tab_spectral = 'Spectral Cards',
+            qolb_tab_vouchers = 'Vouchers',
+            qolb_tab_misc = 'Misc',
+            qolb_section_chances = 'Chances & Scaling',
+            qolb_section_rarity = 'Rarity & Cost',
+            qolb_section_reworks = 'Reworks & Buffs',
+            qolb_section_chances_short = 'Chances',
+            qolb_section_rarity_short = 'Rarity & Cost',
+            qolb_section_reworks_short = 'Reworks & Buffs',
             qolb_shop_size_label = 'Enable Increased Shop Size',
             qolb_shop_size_info = 'Increases shop size by 1',
             qolb_wildcard_fix_label = 'Enable Wildcard/Smeared Joker Fix',
-            qolb_wildcard_fix_info = {
-                'Prevents Wildcard/Smeared Joker from',
-                'being debuffed by suit debuffs',
-                'If Paperback is present,',
+            qolb_wildcard_fix_info = 'Prevents Wildcard/Smeared Joker from being debuffed by suit debuffs',
+            qolb_wildcard_fix_info_paperback = {
+                'Prevents Wildcard/Smeared Joker from being debuffed by suit debuffs',
                 'Smeared Joker will consider Crowns/Stars',
-
             },
             qolb_wheel_fortune_label = 'Enable Easier Wheel of Fortune',
             qolb_wheel_fortune_info = 'Adjust ease of Wheel of Fortune (1=100%, 4=25%).',
@@ -31,104 +40,61 @@ return {
             },
             qolb_square_joker_label = 'Enable Square Joker Modification',
             qolb_square_joker_info = {
-                'Square Joker gives +2 Chips,',
-                'each scoring card has 1 in 2 chance for +4 more.',
+                'Square Joker gives +2 Chips, each scoring card has 1 in 2 chance for +4 more.',
                 'Uncommon rarity.',
             },
             qolb_flower_pot_wildcard_label = 'Enable Flower Pot Wildcard Rework',
             qolb_flower_pot_wildcard_info = {
-                'Flower Pot only appears in shop',
-                'when Wildcard-enhanced cards exist in deck.',
+                'Flower Pot only appears in shop when Wildcard-enhanced cards exist in deck.',
                 'Triggers if scoring hand has any Wildcard.'
             },
             qolb_baron_uncommon_label = 'Enable Baron Uncommon',
-            qolb_baron_uncommon_info = {
-                'Makes Baron joker Uncommon rarity',
-                '(cost $5 instead of $8)'
-            },
+            qolb_baron_uncommon_info = 'Makes Baron joker Uncommon rarity (cost $5 instead of $8)',
             qolb_mime_rare_label = 'Enable Mime Rare',
-            qolb_mime_rare_info = {
-                'Makes Mime joker Rare rarity',
-                '(cost $6 instead of $5)'
-            },
+            qolb_mime_rare_info = 'Makes Mime joker Rare rarity (cost $6 instead of $5)',
             qolb_dna_uncommon_label = 'Enable DNA Uncommon',
-            qolb_dna_uncommon_info = {
-                'Makes DNA joker Uncommon rarity',
-                '(cost $6 instead of $8)'
-            },
+            qolb_dna_uncommon_info = 'Makes DNA joker Uncommon rarity (cost $6 instead of $8)',
             qolb_pareidolia_common_label = 'Enable Pareidolia Common',
-            qolb_pareidolia_common_info = {
-                'Makes Pareidolia joker Common rarity',
-                '(cost $4 instead of $5)'
-            },
+            qolb_pareidolia_common_info = 'Makes Pareidolia joker Common rarity (cost $4 instead of $5)',
             qolb_ceremonial_dagger_common_label = 'Enable Ceremonial Dagger Common',
-            qolb_ceremonial_dagger_common_info = {
-                'Makes Ceremonial Dagger joker Common rarity',
-                '(cost $3 instead of $6)'
-            },
+            qolb_ceremonial_dagger_common_info = 'Makes Ceremonial Dagger joker Common rarity (cost $3 instead of $6)',
             qolb_mail_in_rebate_uncommon_label = 'Nerf Mail-In Rebate to Uncommon',
-            qolb_mail_in_rebate_uncommon_info = {
-                'Nerfs Mail-In Rebate joker to Uncommon rarity',
-                '(was Common rarity - makes it rarer)'
-            },
+            qolb_mail_in_rebate_uncommon_info = 'Nerfs Mail-In Rebate joker to Uncommon rarity (was Common rarity - makes it rarer)',
             qolb_fortune_teller_cheaper_label = 'Buff Fortune Teller Cost',
-            qolb_fortune_teller_cheaper_info = {
-                'Makes Fortune Teller joker cheaper',
-                '(cost $4 instead of $6)'
-            },
+            qolb_fortune_teller_cheaper_info = 'Makes Fortune Teller joker cheaper (cost $4 instead of $6)',
             qolb_erosion_xmult_label = 'Rework Erosion to X Mult',
-            qolb_erosion_xmult_info = {
-                'Changes Erosion from +4 Mult per card',
-                'to X0.175 Mult per card below starting amount'
-            },
+            qolb_erosion_xmult_info = 'Changes Erosion from +4 Mult per card to X0.175 Mult per card below starting amount',
             qolb_nerf_hanging_chad_label = 'Enable Nerf Hanging Chad',
-            qolb_nerf_hanging_chad_info = {
-                'Makes Hanging Chad joker Uncommon rarity and',
-                'more expensive (cost $8 instead of $6).'
-            },
+            qolb_nerf_hanging_chad_info = 'Makes Hanging Chad joker Uncommon rarity and more expensive (cost $7 instead of $6).',
             qolb_satellite_joker_label = 'Enable Satellite Joker Rework',
-            qolb_satellite_joker_info = {
-                'Satellite now gives gold equal to half',
-                'the highest poker hand level (rounded down)'
-            },
+            qolb_satellite_joker_info = 'Satellite now gives gold equal to half the highest poker hand level (rounded down)',
             qolb_sigil_control_label = 'Enable Controlled Sigil',
             qolb_sigil_control_info = {
                 'Sigil now requires selecting a card first.',
-                'All cards in hand are converted to the',
-                'selected card\'s suit instead of random suit.'
+                'All cards in hand are converted to the selected card\'s suit instead of random suit.'
             },
             qolb_ouija_control_label = 'Enable Controlled Ouija',
             qolb_ouija_control_info = {
                 'Ouija now requires selecting a card first.',
-                'All cards in hand are converted to the',
-                'selected card\'s rank instead of random rank.'
+                'All cards in hand are converted to the selected card\'s rank instead of random rank.'
             },
             qolb_loyalty_card_scaling_label = 'Enable Loyalty Card Scaling Mode',
             qolb_loyalty_card_scaling_info = {
-                'Loyalty Card starts at X1 Mult, gains X0.5 Mult',
-                'after finishing a blind, and redeems back to X2',
-                'after finishing a blind at X4'
+                'Loyalty Card starts at X1 Mult, gains X0.5 Mult after finishing a blind,',
+                'and redeems back to X2 after finishing a blind at X4',
             },
             qolb_spectral_seal_clip_label = 'Spectral Created Cards Can Have Seals',
-            qolb_spectral_seal_clip_info = {
-                'Cards created by Familiar, Grim and Incantation',
-                'have a chance to come with a Seal'
-            },
+            qolb_spectral_seal_clip_info = 'Cards created by Familiar, Grim and Incantation have a chance to come with a Seal',
             qolb_spectral_seal_clip_info_paperback = {
                 'Cards created by Familiar, Grim and Incantation',
-                'have a chance to come with a Seal',
-                'or a paper clip (with Paperback)'
+                'have a chance to come with a Seal or a paper clip',
             },
             qolb_splash_joker_retrigger_label = 'Enable Splash Joker Retrigger',
-            qolb_splash_joker_retrigger_info = {
-                'Splash Joker additionally retriggers',
-                'two random scoring cards'
-            },
+            qolb_splash_joker_retrigger_info = 'Splash Joker additionally retriggers two random scoring cards',
             qolb_interest_on_skip_label = 'Enable Interest on Skip',
             qolb_interest_on_skip_info = {
                 'Gain interest when skipping blinds.',
-                'Interest is calculated and awarded',
-                'before obtaining the tag'
+                'Interest is calculated and awarded before obtaining the tag'
             },
 
             -- Original spectral texts (from base game)
@@ -357,16 +323,12 @@ return {
 
             -- Enhanced voucher config labels
             qolb_enhanced_magic_trick_label = 'Enable Enhanced Magic Trick',
-            qolb_enhanced_magic_trick_info = {
-                'Magic Trick spawns playing cards with',
-                'enhancements, editions, seals',
-                'and clips (if Paperback is present)'
-            },
+            qolb_enhanced_magic_trick_info = 'Magic Trick spawns playing cards with enhancements, editions, seals',
+            qolb_enhanced_magic_trick_info_paperback = 'Magic Trick spawns playing cards with enhancements, editions, seals and clips',
             qolb_new_illusion_label = 'Enable New Illusion',
             qolb_new_illusion_info = {
                 'Illusion spawns cards from your deck',
-                'and rerolls their enhancements while',
-                'preserving existing ones if reroll fails'
+                'and rerolls their enhancements while preserving existing ones if reroll fails',
             },
 
             -- Original voucher texts (from base game)
@@ -506,94 +468,52 @@ return {
             -- Castle joker config
             qolb_castle_checkered_label = 'Enable Castle Checkered Enhancement',
             qolb_castle_checkered_info = {
-                'Castle now counts either',
-                'Clubs and Spades or Hearts and Diamonds.',
+                'Castle now counts either Clubs and Spades or Hearts and Diamonds.',
                 'The group follows the suits in your deck'
             },
             qolb_marble_joker_xchips_label = 'Enable Marble Joker X Chips',
-            qolb_marble_joker_xchips_info = {
-                'Marble Joker gains X0.1 Chips for every',
-                'Stone card added to the deck,',
-                'on top of its original effect'
-            },
+            qolb_marble_joker_xchips_info = 'Marble Joker gains X0.1 Chips for every Stone card added to the deck, on top of its original effect',
             qolb_stone_joker_mult_label = 'Enable Stone Joker Mult',
-            qolb_stone_joker_mult_info = {
-                'Stone Joker gives +4 Mult for each',
-                'Stone Card in your full deck',
-                'instead of +25 Chips'
-            },
+            qolb_stone_joker_mult_info = 'Stone Joker gives +4 Mult for each Stone Card in your full deck instead of +25 Chips',
             qolb_seance_rework_label = 'Enable Seance Rework',
-            qolb_seance_rework_info = {
-                'Seance triggers on Straight Flush',
-                'or any secret hand, and becomes Rare',
-                '(cost $8 instead of $6)'
-            },
+            qolb_seance_rework_info = 'Seance triggers on Straight Flush or any secret hand, and becomes Rare (cost $8 instead of $6)',
             qolb_caino_rework_label = 'Enable Canio Rework',
-            qolb_caino_rework_info = {
-                'Canio destroys played face cards',
-                'and gains X0.5 Mult per destroyed face card'
-            },
+            qolb_caino_rework_info = 'Canio destroys played face cards and gains X0.5 Mult per destroyed face card',
             qolb_onyx_agate_label = 'Enable Onyx Agate Rework',
-            qolb_onyx_agate_info = {
-                'Played Club cards permanently',
-                'gain +3 Mult when scored'
-            },
+            qolb_onyx_agate_info = 'Played Club cards permanently gain +3 Mult when scored',
             qolb_planet_merchant_rework_label = 'Enable Planet Merchant Rework',
-            qolb_planet_merchant_rework_info = {
-                'Planet Merchant and Planet Tycoon',
-                'create the played hand\'s Planet card',
-                '(1 in 4 / 1 in 2 chance)'
-            },
+            qolb_planet_merchant_rework_info = 'Planet Merchant and Planet Tycoon create the played hand\'s Planet card (1 in 4 / 1 in 2 chance)',
             qolb_wraith_rework_label = 'Enable Wraith Rework',
-            qolb_wraith_rework_info = {
-                'Wraith duplicates a random Joker',
-                'and makes the other Jokers Perishable'
-            },
+            qolb_wraith_rework_info = 'Wraith duplicates a random Joker and makes the other Jokers Perishable',
             qolb_ankh_rework_label = 'Enable Ankh Rework',
             qolb_ankh_rework_info = {
-                'Ankh removes {C:qolb_eternal}Eternal{}, {C:qolb_perishable}Perishable{} and {C:qolb_rental}Rental{} stickers',
-                'from the selected {C:attention}Joker{} and makes two random Jokers {C:qolb_eternal}Eternal'
+                'Ankh removes Eternal, Perishable and Rental stickers',
+                'from the selected Joker and makes two random Jokers Eternal.',
             },
             qolb_lovers_two_cards_label = 'Enable The Lovers Two-Card Enhancement',
-            qolb_lovers_two_cards_info = {
-                'The Lovers can enhance up to',
-                '2 selected cards at once'
-            },
+            qolb_lovers_two_cards_info = 'The Lovers can enhance up to 2 selected cards at once',
             qolb_strength_two_cards_label = 'Enable Strength Two-Card Rework',
-            qolb_strength_two_cards_info = {
-                'Strength requires selecting 2 cards:',
-                'the lower rank becomes the higher rank'
-            },
+            qolb_strength_two_cards_info = 'Strength requires selecting 2 cards: the lower rank becomes the higher rank',
             qolb_hex_rework_label = 'Enable Hex Rework',
             qolb_hex_rework_info = {
-                'Hex adds Polychrome and a random Eternal,',
-                'Perishable or Rental to a random Joker',
-                'without destroying the others'
+                'Hex adds Polychrome and a random Eternal, Perishable or Rental',
+                'to a random Joker without destroying the others',
             },
             qolb_matador_rework_label = 'Enable Matador Rework',
-            qolb_matador_rework_info = {
-                'Matador earns $5 per hand played',
-                'during a Boss Blind, paid at round end'
-            },
+            qolb_matador_rework_info = 'Matador earns $5 per hand played during a Boss Blind, paid at round end',
             qolb_red_card_rework_label = 'Enable Red Card Rework',
-            qolb_red_card_rework_info = {
-                'Red Card gains +1 Mult per Booster Pack opened',
-                'and +2 Mult per Booster Pack skipped'
-            },
+            qolb_red_card_rework_info = 'Red Card gains +1 Mult per Booster Pack opened and +2 Mult per Booster Pack skipped',
             qolb_bull_buff_label = 'Enable Bull Buff',
-            qolb_bull_buff_info = {
-                'Bull gives +3 Chips for each $1'
-            },
+            qolb_bull_buff_info = 'Bull gives +3 Chips for each $1',
             qolb_mr_bones_rework_label = 'Enable Mr. Bones Rework',
             qolb_mr_bones_rework_info = {
                 'Mr. Bones always prevents Death, self-destructs,',
                 'sends you back -1 Ante and Cripples the run:',
-                'money set to $0, -1 hand, -1 hand size and -1 discard; costs $10'
+                'money set to $0, -1 hand, -1 hand size and -1 discard; costs $10',
             },
             qolb_yorick_multiplier_label = 'Enable Yorick Multiplier Configuration',
             qolb_yorick_multiplier_info = {
-                'Configure how much X Mult Yorick gains',
-                'per 23 cards discarded.',
+                'Configure how much X Mult Yorick gains per 23 cards discarded.',
                 'Default: 1.23X',
             },
 

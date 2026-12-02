@@ -86,6 +86,7 @@ QOL_BUNDLE.mod.config = QOL_BUNDLE.config -- Re-link config to mod object to mai
 RIOSODU_SHARED.include_mod_file(QOL_BUNDLE.mod_id, "src/utils.lua") -- Utility functions (needed by content files)
 RIOSODU_SHARED.include_mod_file(QOL_BUNDLE.mod_id, "src/main.lua") -- Main mod logic
 RIOSODU_SHARED.include_mod_file(QOL_BUNDLE.mod_id, "src/overrides.lua") -- Function overrides
+RIOSODU_SHARED.include_mod_file(QOL_BUNDLE.mod_id, "src/ui/vertical_tabs.lua") -- Vertical tab/scroll layout helpers
 RIOSODU_SHARED.include_mod_file(QOL_BUNDLE.mod_id, "src/ui/tabs.lua") -- UI definitions
 RIOSODU_SHARED.include_mod_file(QOL_BUNDLE.mod_id, "src/debug.lua") -- Debug functions
 
@@ -105,12 +106,7 @@ RIOSODU_SHARED.utils.sendDebugMessage(
 
 -- SMODS Hooks
 SMODS.current_mod.config_tab = function()
-  return SMODS.GUI.DynamicUIManager.initTab({
-      updateFunctions = {
-          qolConfigOptions = G.FUNCS.qol_bundle_update_config_page, -- This will be handled by the direct function call
-      },
-      staticPageDefinition = QOL_BUNDLE.UI.staticConfigTabContent()
-  })
+  return QOL_BUNDLE.UI.createConfigTab()
 end
 
 

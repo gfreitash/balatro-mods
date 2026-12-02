@@ -30,14 +30,13 @@ return function(T)
 		T.refresh_loc()
 
 		local text = T.loc_text("Spectral", "c_hex")
+		test:assert_true(text == localize("c_hex_modified"),
+			"the modified Hex tooltip should be applied")
 		test:assert_true(T.loc_contains(text, "qolb_eternal"),
 			"the Hex tooltip should name/colour Eternal")
 		test:assert_true(T.loc_contains(text, "qolb_perishable"),
 			"the Hex tooltip should name/colour Perishable")
 		test:assert_true(T.loc_contains(text, "qolb_rental"),
 			"the Hex tooltip should name/colour Rental")
-		test:assert_true(T.loc_contains(text, "Eternal"), "the tooltip should say Eternal")
-		test:assert_true(T.loc_contains(text, "Perishable"), "the tooltip should say Perishable")
-		test:assert_true(T.loc_contains(text, "Rental"), "the tooltip should say Rental")
 	end)
 end

@@ -91,8 +91,8 @@ return function(T)
 		T.refresh_loc()
 
 		local text = T.loc_text("Joker", "j_square")
-		test:assert_true(T.loc_contains(text, "Each scoring card has"),
-			"our tooltip should be applied while the takeover is still active")
+		test:assert_true(text == localize("j_square_modified"),
+			"our modified tooltip should be applied while the takeover is still active")
 	end)
 
 	BInt.register_test("riosodu/qol_bundle/ownership_warns_in_config_menu", function(test)
@@ -107,12 +107,21 @@ return function(T)
 			local warning = localize("qolb_ownership_warning")
 			test:assert_true(warning ~= "ERROR", "the warning localization key should exist")
 
-			local boxes = QOL_BUNDLE.UI.getAllConfigOptionBoxes()
+			local jokers
+			for _, tab in ipairs(QOL_BUNDLE.UI.config_tabs) do
+				if tab.id == "jokers" then
+					jokers = tab
+					break
+				end
+			end
+			test:assert_true(jokers ~= nil, "missing jokers tab")
+
+			local boxes = QOL_BUNDLE.UI.buildConfigTab(jokers, nil)
 			test:assert_false(T.ui_contains_text(boxes, warning),
 				"an owned option should not show a conflict warning")
 
 			G.P_CENTERS.j_square.calculate = function() end
-			boxes = QOL_BUNDLE.UI.getAllConfigOptionBoxes()
+			boxes = QOL_BUNDLE.UI.buildConfigTab(jokers, nil)
 			test:assert_true(T.ui_contains_text(boxes, warning),
 				"an overridden option should show a conflict warning")
 		end)

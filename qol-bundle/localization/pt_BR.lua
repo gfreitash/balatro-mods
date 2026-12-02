@@ -4,15 +4,24 @@ return {
             qolb_mod_name = 'Pacote QoL',
             qolb_mod_description = 'Uma coleção de melhorias de qualidade de vida para Balatro.',
             qolb_ownership_warning = 'Parte deste recurso foi substituída por outro mod; as mudanças do QoL Bundle podem não ser aplicadas.',
+            qolb_tab_jokers = 'Curingas',
+            qolb_tab_tarot = 'Cartas de Tarô',
+            qolb_tab_spectral = 'Cartas Espectrais',
+            qolb_tab_vouchers = 'Cupons',
+            qolb_tab_misc = 'Diversos',
+            qolb_section_chances = 'Chances e Valores',
+            qolb_section_rarity = 'Raridade e Custo',
+            qolb_section_reworks = 'Reformulações e Melhorias',
+            qolb_section_chances_short = 'Chances',
+            qolb_section_rarity_short = 'Raridade e Custo',
+            qolb_section_reworks_short = 'Reformulações',
             qolb_shop_size_label = 'Ativar tamanho aumentado da loja',
             qolb_shop_size_info = 'Aumenta o tamanho da loja em 1',
             qolb_wildcard_fix_label = 'Ativar correção do Curinga/Curinga Borrado',
-            qolb_wildcard_fix_info = {
-                'Impede que o Naipe Curinga/Curinga Borrado',
-                'seja colocado em desvantagem por desvantagem de naipes',
-                'Se Paperback estiver presente,',
+            qolb_wildcard_fix_info = 'Impede que o Naipe Curinga/Curinga Borrado seja colocado em desvantagem por desvantagem de naipes',
+            qolb_wildcard_fix_info_paperback = {
+                'Impede que o Naipe Curinga/Curinga Borrado seja colocado em desvantagem por desvantagem de naipes',
                 'Curinga Borrado considerará Coroas/Estrelas',
-
             },
             qolb_wheel_fortune_label = 'Ativar Roda da Fortuna mais fácil',
             qolb_wheel_fortune_info = 'Ajustar facilidade da Roda da Fortuna (1=100%, 4=25%).',
@@ -25,110 +34,72 @@ return {
             qolb_steel_joker_label = 'Ativar melhoria do Curinga de Aço',
             qolb_steel_joker_info = 'Curinga de Aço dá X0.25 de Multi por Carta de Aço (era X0.2).',
             qolb_hit_the_road_joker_label = 'Ativar reformulação do Pé na Estrada',
-            qolb_hit_the_road_joker_info = { 
+            qolb_hit_the_road_joker_info = {
                 'Quando ativado, Valetes descartados retornam ao baralho.',
                 'O novo efeito é adicionado em conjunto com o efeito original'
             },
             qolb_square_joker_label = 'Ativar modificação do Curinga Quadrado',
             qolb_square_joker_info = {
-                'Curinga Quadrado dá +2 Fichas,', 
-                'cada carta pontuando tem 1 em 2 chance de dar +4 mais.',
+                'Curinga Quadrado dá +2 Fichas, cada carta pontuando tem 1 em 2 chance de dar +4 mais.',
                 'Raridade Incomum.',
             },
             qolb_flower_pot_wildcard_label = 'Ativar ajuste do Vaso de Flores',
             qolb_flower_pot_wildcard_info = {
-                'Vaso de Flores só aparece na loja',
-                'quando cartas com melhoria Naipe Curinga existem no baralho.',
+                'Vaso de Flores só aparece na loja quando cartas com melhoria Naipe Curinga existem no baralho.',
                 'Ativa se a mão tem Naipe Curinga.'
             },
             qolb_baron_uncommon_label = 'Ativar Barão Incomum',
-            qolb_baron_uncommon_info = {
-                'Torna o curinga Barão de raridade Incomum',
-                '(custa $5 ao invés de $8)'
-            },
+            qolb_baron_uncommon_info = 'Torna o curinga Barão de raridade Incomum (custa $5 ao invés de $8)',
             qolb_mime_rare_label = 'Ativar Mímico Raro',
-            qolb_mime_rare_info = {
-                'Torna o curinga Mímico de raridade Rara.',
-                '(custa $6 ao invés de $5)'
-            },
+            qolb_mime_rare_info = 'Torna o curinga Mímico de raridade Rara (custa $6 ao invés de $5)',
             qolb_dna_uncommon_label = 'Ativar DNA Incomum',
-            qolb_dna_uncommon_info = {
-                'Torna o curinga DNA de raridade Incomum',
-                '(custa $6 ao invés de $8)'
-            },
+            qolb_dna_uncommon_info = 'Torna o curinga DNA de raridade Incomum (custa $6 ao invés de $8)',
             qolb_pareidolia_common_label = 'Ativar Pareidolia Comum',
-            qolb_pareidolia_common_info = {
-                'Torna o curinga Pareidolia de raridade Comum',
-                '(custa $4 ao invés de $5)'
-            },
+            qolb_pareidolia_common_info = 'Torna o curinga Pareidolia de raridade Comum (custa $4 ao invés de $5)',
             qolb_ceremonial_dagger_common_label = 'Ativar Adaga Cerimonial Comum',
-            qolb_ceremonial_dagger_common_info = {
-                'Torna a Adaga Cerimonial de raridade Comum',
-                '(custa $3 ao invés de $6)'
-            },
+            qolb_ceremonial_dagger_common_info = 'Torna a Adaga Cerimonial de raridade Comum (custa $3 ao invés de $6)',
             qolb_mail_in_rebate_uncommon_label = 'Nerfar Desconto de Correio para Incomum',
-            qolb_mail_in_rebate_uncommon_info = {
-                'Nerfa o curinga Desconto de Correio para raridade Incomum',
-                '(era raridade Comum - torna mais raro)'
-            },
+            qolb_mail_in_rebate_uncommon_info = 'Nerfa o curinga Desconto de Correio para raridade Incomum (era raridade Comum - torna mais raro)',
             qolb_fortune_teller_cheaper_label = 'Bufar custo do Vidente',
-            qolb_fortune_teller_cheaper_info = {
-                'Torna o curinga Vidente mais barato',
-                '(custa $4 ao invés de $6)'
-            },
+            qolb_fortune_teller_cheaper_info = 'Torna o curinga Vidente mais barato (custa $4 ao invés de $6)',
             qolb_erosion_xmult_label = 'Reformular Erosão para X Multi',
-            qolb_erosion_xmult_info = {
-                'Muda Erosão de +4 Multi por carta',
-                'para X0.175 Multi por carta abaixo da quantidade inicial'
-            },
+            qolb_erosion_xmult_info = 'Muda Erosão de +4 Multi por carta para X0.175 Multi por carta abaixo da quantidade inicial',
             qolb_nerf_hanging_chad_label = 'Ativar nerf do Comprovante',
-            qolb_nerf_hanging_chad_info = {
-                'Torna o curinga Comprovante de raridade Incomum',
-                'e mais caro (custa $8 ao invés de $6).'
-            },
+            qolb_nerf_hanging_chad_info = 'Torna o curinga Comprovante de raridade Incomum e mais caro (custa $7 ao invés de $6).',
             qolb_satellite_joker_label = 'Ativar reformulação do Satélite',
             qolb_satellite_joker_info = {
-                'Satélite agora dá dinheiro igual à metade',
-                'do nível mais alto de mão de pôquer (arredondado para baixo)'
+                'Satélite agora dá dinheiro igual à metade do nível mais alto',
+                'de mão de pôquer (arredondado para baixo)',
             },
             qolb_sigil_control_label = 'Ativar Símbolo controlado',
             qolb_sigil_control_info = {
                 'Símbolo agora requer selecionar uma carta primeiro.',
-                'Todas as cartas na mão são convertidas para o',
-                'naipe da carta selecionada ao invés de naipe aleatório.'
+                'Todas as cartas na mão são convertidas para o naipe',
+                'da carta selecionada ao invés de naipe aleatório.'
             },
             qolb_ouija_control_label = 'Ativar Ouija controlado',
             qolb_ouija_control_info = {
                 'Ouija agora requer selecionar uma carta primeiro.',
-                'Todas as cartas na mão são convertidas para a',
-                'classe da carta selecionada ao invés de classe aleatória.'
+                'Todas as cartas na mão são convertidas para a classe',
+                'da carta selecionada ao invés de classe aleatória.'
             },
             qolb_loyalty_card_scaling_label = 'Ativar Modo Escala da Carta de Lealdade',
             qolb_loyalty_card_scaling_info = {
-                'Carta de Lealdade começa em X1 de Multi, ganha',
-                'X0.5 de Multi ao terminar um blind, e volta',
-                'para X2 após terminar um blind em X4'
+                'Carta de Lealdade começa em X1 de Multi, ganha X0.5 de Multi ao terminar um blind,',
+                'e volta para X2 após terminar um blind em X4',
             },
             qolb_spectral_seal_clip_label = 'Cartas criadas por Espectrais podem ter Selos',
-            qolb_spectral_seal_clip_info = {
-                'Cartas criadas por Familiar, Sombrio e Encantamento',
-                'têm chance de vir com um Selo'
-            },
+            qolb_spectral_seal_clip_info = 'Cartas criadas por Familiar, Sombrio e Encantamento têm chance de vir com um Selo',
             qolb_spectral_seal_clip_info_paperback = {
                 'Cartas criadas por Familiar, Sombrio e Encantamento',
-                'têm chance de vir com um Selo',
-                'ou um clipe de papel (com Paperback)'
+                'têm chance de vir com um Selo ou um clipe de papel',
             },
             qolb_splash_joker_retrigger_label = 'Habilitar Reativação do Splash',
-            qolb_splash_joker_retrigger_info = {
-                'O Splash Joker adicionalmente reativa',
-                'duas cartas pontuantes aleatórias'
-            },
+            qolb_splash_joker_retrigger_info = 'O Splash Joker adicionalmente reativa duas cartas pontuantes aleatórias',
             qolb_interest_on_skip_label = 'Ativar Juros ao Pular',
             qolb_interest_on_skip_info = {
                 'Ganhe juros quando pular blinds.',
-                'Juros são calculados e concedidos',
-                'antes de obter a marca'
+                'Juros são calculados e concedidos antes de obter a marca'
             },
 
             -- Textos espectrais originais (do jogo base)
@@ -357,16 +328,12 @@ return {
 
             -- Enhanced voucher config labels
             qolb_enhanced_magic_trick_label = 'Ativar Truque de Mágica Melhorado',
-            qolb_enhanced_magic_trick_info = {
-                'Truque de Mágica gera cartas de jogar com',
-                'melhorias, edições, selos',
-                'e clipes (se Paperback estiver presente)'
-            },
+            qolb_enhanced_magic_trick_info = 'Truque de Mágica gera cartas de jogar com melhorias, edições, selos',
+            qolb_enhanced_magic_trick_info_paperback = 'Truque de Mágica gera cartas de jogar com melhorias, edições, selos e clipes',
             qolb_new_illusion_label = 'Ativar Nova Ilusão',
             qolb_new_illusion_info = {
                 'Ilusão gera cartas do seu baralho',
-                'e rerrola suas melhorias enquanto',
-                'preserva as existentes se a rerrolagem falhar'
+                'e rerrola suas melhorias enquanto preserva as existentes se a rerrolagem falhar',
             },
 
             -- Original voucher texts (from base game)
@@ -500,101 +467,65 @@ return {
                 "Evita a Morte, depois",
                 "{S:1.1,C:red,E:2}se autodestrói{} e você",
                 "volta {C:red}-1{} Ante;",
-                "{C:attention}Aleija{} sua run",
+                "{C:attention}Aleija{} sua tentativa",
             },
             k_crippled_ex = "Aleijado!",
 
             -- Castle joker config
             qolb_castle_checkered_label = 'Ativar Castelo com melhoria Xadrez',
             qolb_castle_checkered_info = {
-                'Castelo agora conta ou',
-                'Paus e Espadas ou Copas e Ouros.',
+                'Castelo agora conta ou Paus e Espadas ou Copas e Ouros.',
                 'O grupo acompanha os naipes do seu baralho'
             },
             qolb_marble_joker_xchips_label = 'Ativar X Fichas do Curinga de Mármore',
             qolb_marble_joker_xchips_info = {
-                'Curinga de Mármore ganha X0.1 Fichas por cada',
-                'carta de Pedra adicionada ao baralho,',
-                'além do seu efeito original'
+                'Curinga de Mármore ganha X0.1 Fichas por cada carta de Pedra adicionada ao baralho,',
+                'além do seu efeito original',
             },
             qolb_stone_joker_mult_label = 'Ativar Multi do Curinga de Pedra',
-            qolb_stone_joker_mult_info = {
-                'Curinga de Pedra dá +4 de Multi por cada',
-                'Carta de Pedra no baralho completo',
-                'ao invés de +25 Fichas'
-            },
+            qolb_stone_joker_mult_info = 'Curinga de Pedra dá +4 de Multi por cada Carta de Pedra no baralho completo ao invés de +25 Fichas',
             qolb_seance_rework_label = 'Ativar reformulação da Sessão Mediúnica',
             qolb_seance_rework_info = {
-                'Sessão Mediúnica ativa em Straight Flush',
-                'ou qualquer mão secreta, e vira Rara',
-                '(custa $8 ao invés de $6)'
+                'Sessão Mediúnica ativa em Straight Flush ou qualquer mão secreta,',
+                'e vira Rara (custa $8 ao invés de $6)',
             },
             qolb_caino_rework_label = 'Ativar reformulação do Caino',
-            qolb_caino_rework_info = {
-                'Caino destrói cartas de realeza jogadas',
-                'e ganha X0.5 de Multi por carta destruída'
-            },
+            qolb_caino_rework_info = 'Caino destrói cartas de realeza jogadas e ganha X0.5 de Multi por carta destruída',
             qolb_onyx_agate_label = 'Ativar reformulação da Ágata Ônix',
-            qolb_onyx_agate_info = {
-                'Cartas de Paus jogadas ganham',
-                'permanentemente +3 de Multi ao pontuar'
-            },
+            qolb_onyx_agate_info = 'Cartas de Paus jogadas ganham permanentemente +3 de Multi ao pontuar',
             qolb_planet_merchant_rework_label = 'Ativar reformulação do Comerciante de Planetas',
             qolb_planet_merchant_rework_info = {
-                'Comerciante e Magnata dos Planetas',
-                'criam a carta de Planeta da mão jogada',
-                '(chance de 1 em 4 / 1 em 2)'
+                'Comerciante e Magnata dos Planetas criam a carta de Planeta',
+                'da mão jogada (chance de 1 em 4 / 1 em 2)',
             },
             qolb_wraith_rework_label = 'Ativar reformulação do Espectro',
-            qolb_wraith_rework_info = {
-                'O Espectro duplica um Curinga aleatório',
-                'e torna os outros Curingas Perecíveis'
-            },
+            qolb_wraith_rework_info = 'O Espectro duplica um Curinga aleatório e torna os outros Curingas Perecíveis',
             qolb_ankh_rework_label = 'Ativar reformulação do Ankh',
             qolb_ankh_rework_info = {
-                'O Ankh remove os adesivos {C:qolb_eternal}Eterna{}, {C:qolb_perishable}Perecível{} e {C:qolb_rental}Aluguel{}',
-                'do {C:attention}Curinga{} selecionado e deixa dois Curingas aleatórios {C:qolb_eternal}Eternos'
+                'O Ankh remove os adesivos Eterna, Perecível e Aluguel',
+                'do Curinga selecionado e deixa dois Curingas aleatórios Eternos.',
             },
             qolb_lovers_two_cards_label = 'Ativar melhoria de 2 cartas dos Amantes',
-            qolb_lovers_two_cards_info = {
-                'Os Amantes podem aprimorar até',
-                '2 cartas selecionadas'
-            },
+            qolb_lovers_two_cards_info = 'Os Amantes podem aprimorar até 2 cartas selecionadas',
             qolb_strength_two_cards_label = 'Ativar Reforma da Força de 2 Cartas',
-            qolb_strength_two_cards_info = {
-                'Força exige selecionar 2 cartas:',
-                'a de menor classe sobe para a maior'
-            },
+            qolb_strength_two_cards_info = 'Força exige selecionar 2 cartas: a de menor classe sobe para a maior',
             qolb_hex_rework_label = 'Ativar reformulação do Feitiço',
-            qolb_hex_rework_info = {
-                'O Feitiço adiciona Poli e um Eterno,',
-                'Perecível ou Aluguel a um Curinga',
-                'sem destruir os outros'
-            },
+            qolb_hex_rework_info = 'O Feitiço adiciona Poli e um Eterno, Perecível ou Aluguel a um Curinga sem destruir os outros',
             qolb_matador_rework_label = 'Ativar reformulação do Matador',
-            qolb_matador_rework_info = {
-                'O Matador ganha $5 por mão jogada',
-                'durante um Blind de Chefe, pago no fim da rodada'
-            },
+            qolb_matador_rework_info = 'O Matador ganha $5 por mão jogada durante um Blind de Chefe, pago no fim da rodada',
             qolb_red_card_rework_label = 'Ativar reformulação da Carta Vermelha',
-            qolb_red_card_rework_info = {
-                'A Carta Vermelha ganha +1 Multi por pacote aberto',
-                'e +2 Multi por pacote ignorado'
-            },
+            qolb_red_card_rework_info = 'A Carta Vermelha ganha +1 Multi por pacote aberto e +2 Multi por pacote ignorado',
             qolb_bull_buff_label = 'Ativar melhoria do Touro',
-            qolb_bull_buff_info = {
-                'O Touro dá +3 Fichas por $1'
-            },
+            qolb_bull_buff_info = 'O Touro dá +3 Fichas por $1',
             qolb_mr_bones_rework_label = 'Ativar reformulação do Sr. Osso',
             qolb_mr_bones_rework_info = {
                 'O Sr. Osso sempre evita a Morte, se autodestrói,',
-                'volta -1 Ante e Aleija a run: dinheiro $0,',
-                '-1 mão, -1 tamanho da mão e -1 descarte; custa $10'
+                'volta -1 Ante e Aleija a tentativa:',
+                'dinheiro $0, -1 mão, -1 tamanho da mão e -1 descarte; custa $10',
             },
             qolb_yorick_multiplier_label = 'Ativar Configuração do Multiplicador do Yorick',
             qolb_yorick_multiplier_info = {
-                'Configure quanto XMulti Yorick ganha',
-                'por 23 cartas descartadas.',
+                'Configure quanto XMulti Yorick ganha por 23 cartas descartadas.',
                 'Padrão: 1.23X',
             },
 

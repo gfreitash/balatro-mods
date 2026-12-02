@@ -5,15 +5,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
-
 ### Added
 - Config options now show a warning when another mod has taken over one of the cards or vouchers controlled by that option.
 
 ### Changed
+- Reorganized the config menu into five tabs matching the README categories: Jokers, Tarot Cards, Spectral Cards, Vouchers and Misc.
+- Added subsection filters to the Jokers tab for Chances & Scaling, Rarity & Cost and Reworks & Buffs.
+- Added the missing Satellite Joker, Enhanced Magic Trick and New Illusion options to the config menu.
+- Config descriptions use the available width, so most sentences fit on one line in English and Brazilian Portuguese. Paperback-specific text only appears when Paperback is installed.
 - Dynamic tooltips are now applied only while QoL Bundle still owns the reworked content. When another mod takes over, its tooltip is left untouched instead of being replaced by QoL Bundle's text.
 - QoL Bundle now loads at priority 50 (previously 10), so content mods such as Pokermon-Maelmc (priority 20) no longer replace its enabled reworks.
 
 ### Fixed
+- Corrected the Nerf Hanging Chad description to show $7.
 - Hex rework (beta): no longer reverts to vanilla Hex (destroying the other Jokers and applying no Eternal, Perishable or Rental) when Pokermon-Maelmc loads after QoL Bundle.
 
 ## [1.13.2] - 2026-11-28

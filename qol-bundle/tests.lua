@@ -436,6 +436,7 @@ local FILES = {
 	"tests/vouchers.lua",
 	"tests/overrides.lua",
 	"tests/localization.lua",
+	"tests/config_ui.lua",
 	"tests/hit_the_road_repro.lua",
 	"tests/fix_regressions.lua",
 	"tests/pb_compat.lua",

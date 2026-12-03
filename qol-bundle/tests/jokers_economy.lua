@@ -293,72 +293,139 @@ return function(T)
 			.. tostring(G.GAME and G.GAME.selected_back_key and G.GAME.selected_back_key.key))
 	end)
 
-	-- === Marble ===========================================================
+	-- === Marble (beta) =====================================================
 
-	BInt.register_test("riosodu/qol_bundle/econ_marble_added_stone_ticks", function(test)
-		T.apply_feature("marble_joker_xchips_enabled", "j_marble", F.get_ownership_joker_marble)
+	BInt.register_test("riosodu/qol_bundle/econ_marble_counts_played_stones", function(test)
+		T.apply_feature("marble_joker_rework_enabled", "j_marble", F.get_ownership_joker_marble)
 		T.start_run(test, "QOL_ECON_MARBLE_1", 1)
+		test:select_blind():assert()
+		test:spawn_joker("j_marble"):assert()
+
+		local marble = G.jokers.cards[1]
+		local stone_a = G.hand.cards[1]
+		local stone_b = G.hand.cards[2]
+		local base_card = G.hand.cards[3]
+		stone_a:set_ability(G.P_CENTERS.m_stone)
+		stone_b:set_ability(G.P_CENTERS.m_stone)
+
+		test:assert_eq(marble.ability.extra.stones_played, 0, "a new Marble should start at 0")
+		local eval = T.calc(marble, {
+			before = true,
+			full_hand = { stone_a, stone_b, base_card },
+			scoring_hand = { base_card }, -- Stones that did not score still count
+		})
+		test:assert_true(eval ~= nil and next(eval) == nil, "counting should return an empty table")
+		test:assert_eq(marble.ability.extra.stones_played, 2, "both played Stones should count once")
+		test:assert_eq(marble.ability.extra.round_number, G.GAME.round,
+			"the tally should remember its round")
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/econ_marble_ignores_scored_and_added", function(test)
+		T.apply_feature("marble_joker_rework_enabled", "j_marble", F.get_ownership_joker_marble)
+		T.start_run(test, "QOL_ECON_MARBLE_2", 1)
+		test:select_blind():assert()
+		test:spawn_joker("j_marble"):assert()
+
+		local marble = G.jokers.cards[1]
+		local stone = G.hand.cards[1]
+		local base_card = G.hand.cards[2]
+		stone:set_ability(G.P_CENTERS.m_stone)
+
+		-- Scoring/retriggering a Stone is not an additional play.
+		T.calc(marble, {
+			individual = true,
+			cardarea = G.play,
+			other_card = stone,
+			full_hand = { stone },
+		})
+		T.calc(marble, {
+			repetition = true,
+			cardarea = G.play,
+			other_card = stone,
+			full_hand = { stone },
+		})
+		test:assert_eq(marble.ability.extra.stones_played, 0,
+			"scoring events must not count as plays")
+
+		-- Adding a Stone to the deck is not playing it.
+		T.calc(marble, { playing_card_added = true, cards = { stone } })
+		test:assert_eq(marble.ability.extra.stones_played, 0,
+			"added Stones must not count")
+
+		-- Non-Stone played cards do not count.
+		T.calc(marble, { before = true, full_hand = { base_card } })
+		test:assert_eq(marble.ability.extra.stones_played, 0,
+			"non-Stone cards must not count")
+
+		-- Blueprint/Brainstorm copies must not double count the original.
+		T.calc(marble, { before = true, full_hand = { stone }, blueprint = 1 })
+		test:assert_eq(marble.ability.extra.stones_played, 0,
+			"Blueprint copies must not double count")
+
+		T.calc(marble, { before = true, full_hand = { stone } })
+		test:assert_eq(marble.ability.extra.stones_played, 1,
+			"a directly played Stone should count once")
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/econ_marble_payout_per_stone", function(test)
+		T.apply_feature("marble_joker_rework_enabled", "j_marble", F.get_ownership_joker_marble)
+		T.start_run(test, "QOL_ECON_MARBLE_3", 1)
+		test:select_blind():assert()
+		test:spawn_joker("j_marble"):assert()
+
+		local marble = G.jokers.cards[1]
+		local extra = marble.ability.extra
+
+		extra.stones_played = 0
+		extra.round_number = G.GAME.round
+		test:assert_true(marble:calculate_dollar_bonus() == nil, "zero Stones should not pay")
+
+		extra.stones_played = 1
+		extra.round_number = G.GAME.round
+		test:assert_eq(marble:calculate_dollar_bonus(), 2, "one Stone should pay $2")
+		test:assert_eq(extra.stones_played, 0, "the round tally should reset after evaluation")
+
+		extra.stones_played = 3
+		extra.round_number = G.GAME.round
+		test:assert_eq(marble:calculate_dollar_bonus(), 6, "three Stones should pay $6")
+		test:assert_eq(extra.stones_played, 0, "the paid Stones should be cleared")
+
+		extra.stones_played = 5
+		extra.round_number = G.GAME.round
+		test:assert_eq(marble:calculate_dollar_bonus(), 10, "five Stones should pay $10")
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/econ_marble_round_reset", function(test)
+		T.apply_feature("marble_joker_rework_enabled", "j_marble", F.get_ownership_joker_marble)
+		T.start_run(test, "QOL_ECON_MARBLE_4", 1)
 		test:select_blind():assert()
 		test:spawn_joker("j_marble"):assert()
 
 		local marble = G.jokers.cards[1]
 		local stone = G.hand.cards[1]
 		stone:set_ability(G.P_CENTERS.m_stone)
-		test:assert_true(math.abs(marble.ability.extra.xchips - 1) < 1e-9, "X Chips should start at 1")
+		local extra = marble.ability.extra
 
-		local eval = T.calc(marble, { playing_card_added = true, cards = { stone } })
-		test:assert_true(eval ~= nil, "adding a Stone card should tick Marble")
-		test:assert_true(math.abs(marble.ability.extra.xchips - 1.1) < 1e-9, "one Stone card should give X0.1 Chips")
+		extra.stones_played = 1
+		extra.round_number = G.GAME.round
+		local old_round = G.GAME.round
+		G.GAME.round = old_round + 1
+		T.calc(marble, { before = true, full_hand = { stone } })
+		G.GAME.round = old_round
 
-		local stone2 = G.hand.cards[2]
-		stone2:set_ability(G.P_CENTERS.m_stone)
-		T.calc(marble, { playing_card_added = true, cards = { stone, stone2 } })
-		test:assert_true(math.abs(marble.ability.extra.xchips - 1.3) < 1e-9,
-			"re-counting the Stone plus a new one should add X0.2 (total X1.3)")
-	end)
+		test:assert_eq(extra.stones_played, 1,
+			"a new round should discard the previous tally before counting")
 
-	BInt.register_test("riosodu/qol_bundle/econ_marble_non_stone_adds_no_tick", function(test)
-		T.apply_feature("marble_joker_xchips_enabled", "j_marble", F.get_ownership_joker_marble)
-		T.start_run(test, "QOL_ECON_MARBLE_2", 1)
-		test:select_blind():assert()
-		test:spawn_joker("j_marble"):assert()
-
-		local marble = G.jokers.cards[1]
-		marble.ability.extra.xchips = 1.2
-		local base_card = G.hand.cards[3]
-
-		local eval = T.calc(marble, { playing_card_added = true, cards = { base_card } })
-		test:assert_true(eval ~= nil and next(eval) == nil, "a non-Stone add should return an empty table")
-		test:assert_true(math.abs(marble.ability.extra.xchips - 1.2) < 1e-9, "non-Stone adds must not tick")
-
-		-- Defensive: the vanilla creation shape reports {true} (a marker, not a
-		-- card object). SMods patches the caller to pass the real card, but the
-		-- rework must filter the marker either way.
-		local marker = T.calc(marble, { playing_card_added = true, cards = { true } })
-		test:assert_true(marker ~= nil and next(marker) == nil, "the {true} marker should return an empty table")
-		test:assert_true(math.abs(marble.ability.extra.xchips - 1.2) < 1e-9, "the {true} marker must not tick")
-	end)
-
-	BInt.register_test("riosodu/qol_bundle/econ_marble_joker_main_xchips", function(test)
-		T.apply_feature("marble_joker_xchips_enabled", "j_marble", F.get_ownership_joker_marble)
-		T.start_run(test, "QOL_ECON_MARBLE_3", 1)
-		test:select_blind():assert()
-		test:spawn_joker("j_marble"):assert()
-
-		local marble = G.jokers.cards[1]
-		marble.ability.extra.xchips = 1.3
-		local eval = T.calc(marble, { joker_main = true, cardarea = G.jokers })
-		test:assert_true(eval ~= nil and eval.x_chips ~= nil, "X Chips above 1 should be granted at scoring")
-		test:assert_true(math.abs(eval.x_chips - 1.3) < 1e-9, "X Chips contribution should match the accumulated value")
-
-		marble.ability.extra.xchips = 1
-		local eval_base = T.calc(marble, { joker_main = true, cardarea = G.jokers })
-		test:assert_true(eval_base ~= nil and next(eval_base) == nil, "at X1 the Joker should return an empty table")
+		-- A stale tally must never pay at round end.
+		extra.stones_played = 1
+		extra.round_number = old_round - 1
+		test:assert_true(marble:calculate_dollar_bonus() == nil, "a stale tally must not pay")
+		test:assert_eq(extra.stones_played, 0, "the stale tally should be cleared")
 	end)
 
 	BInt.register_test("riosodu/qol_bundle/econ_marble_blind_stone_preserved", function(test)
-		T.apply_feature("marble_joker_xchips_enabled", "j_marble", F.get_ownership_joker_marble)
-		T.start_run(test, "QOL_ECON_MARBLE_4", 1)
+		T.apply_feature("marble_joker_rework_enabled", "j_marble", F.get_ownership_joker_marble)
+		T.start_run(test, "QOL_ECON_MARBLE_5", 1)
 		local before = #G.playing_cards
 		test:spawn_joker("j_marble"):assert()
 		local marble = G.jokers.cards[1]
@@ -375,10 +442,41 @@ return function(T)
 		BInt._wait.stable_drain()
 
 		test:assert_eq(#G.playing_cards, before + 1, "exactly one Stone card should be added")
-		-- Empirical: the SMods-patched creation path fires playing_card_joker_effects
-		-- with the real Stone card, so the rework ticks exactly once (X1 -> X1.1).
-		test:log("marble xchips after blind stone: " .. tostring(marble.ability.extra.xchips))
-		test:assert_true(math.abs(marble.ability.extra.xchips - 1.1) < 1e-9, "the blind-created Stone should tick once (X0.1)")
+		test:assert_eq(marble.ability.extra.stones_played, 0,
+			"the blind-created Stone must not count as played")
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/econ_marble_round_dollars", function(test)
+		T.apply_feature("marble_joker_rework_enabled", "j_marble", F.get_ownership_joker_marble)
+		T.start_run(test, "QOL_ECON_MARBLE_6", 2)
+		test:select_blind():assert()
+		test:spawn_joker("j_marble"):assert()
+
+		local marble = G.jokers.cards[1]
+		marble.ability.extra.stones_played = 3
+		marble.ability.extra.round_number = G.GAME.round
+
+		T.win_round(test, 0)
+
+		test:assert_eq(T.round_dollars(test), 6, "the end-of-round row should pay $6 for three Stones")
+		test:assert_eq(marble.ability.extra.stones_played, 0, "the payout should reset the tally")
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/econ_marble_loc_vars", function(test)
+		local g = T.apply_feature("marble_joker_rework_enabled", "j_marble", F.get_ownership_joker_marble)
+		local lv = g.loc_vars(nil, {}, {
+			ability = { extra = {
+				dollars = 2,
+				stones_played = 3,
+				round_number = G.GAME and G.GAME.round,
+			} },
+		})
+		test:assert_eq(lv.vars[1], 2, "loc var #1 should be the dollars per Stone")
+		test:assert_eq(lv.vars[2], 6, "three played Stones should preview a $6 payout")
+
+		local legacy = g.loc_vars(nil, {}, { ability = { extra = 1 } })
+		test:assert_eq(legacy.vars[1], 2, "legacy saved Marbles should use the new dollars value")
+		test:assert_eq(legacy.vars[2], 0, "legacy saved Marbles should start at $0")
 	end)
 
 	-- === Stone ============================================================

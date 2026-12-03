@@ -148,6 +148,16 @@ return function(T)
 		}
 	end
 
+	local function fake_stone_card(opts)
+		opts = opts or {}
+		return {
+			config = { center = { key = "m_stone" } },
+			facing = opts.facing or "front",
+			destroyed = opts.destroyed,
+			shattered = opts.shattered,
+		}
+	end
+
 	local function fake_playing_card(suit, wild)
 		return {
 			base = { suit = suit },
@@ -432,19 +442,118 @@ return function(T)
 		test:assert_eq(legacy.joker_display_values.mult, 50)
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/jd_marble_formula", function(test)
-		apply("marble_joker_xchips_enabled", "j_marble", F.get_ownership_joker_marble)
+	BInt.register_test("riosodu/qol_bundle/jd_marble_payout_formula", function(test)
+		apply("marble_joker_rework_enabled", "j_marble", F.get_ownership_joker_marble)
 		local jd = new_stub()
 		INT.register(jd)
 		local calc = jd.Definitions.j_marble.calc_function
 
-		local card = joker_card({ xchips = 1.3 })
-		calc(card)
-		test:assert_eq(card.joker_display_values.xchips, 1.3)
+		with_game({ current_round = { hands_played = 0 } }, function()
+			with_selection({}, {}, function()
+				local card = joker_card({ dollars = 2, stones_played = 3 })
+				calc(card)
+				test:assert_eq(card.joker_display_values.dollars, 6)
+				test:assert_eq(card.joker_display_values.progress, "3")
 
-		local legacy = joker_card(1)
-		calc(legacy)
-		test:assert_eq(legacy.joker_display_values.xchips, 1)
+				local partial = joker_card({ dollars = 2, stones_played = 1 })
+				calc(partial)
+				test:assert_eq(partial.joker_display_values.dollars, 2)
+				test:assert_eq(partial.joker_display_values.progress, "1")
+
+				local full = joker_card({ dollars = 2, stones_played = 5 })
+				calc(full)
+				test:assert_eq(full.joker_display_values.dollars, 10)
+				test:assert_eq(full.joker_display_values.progress, "5")
+
+				local legacy = joker_card(1)
+				calc(legacy)
+				test:assert_eq(legacy.joker_display_values.dollars, 0)
+				test:assert_eq(legacy.joker_display_values.progress, "0")
+			end)
+		end)
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/jd_marble_preview", function(test)
+		apply("marble_joker_rework_enabled", "j_marble", F.get_ownership_joker_marble)
+		local jd = new_stub()
+		INT.register(jd)
+		local calc = jd.Definitions.j_marble.calc_function
+
+		local stone1 = fake_stone_card()
+		local stone2 = fake_stone_card()
+		local non_stone = fake_face_card(false)
+
+		with_game({ current_round = { hands_played = 0 } }, function()
+			with_state(G.STATES.SELECTING_HAND, function()
+				with_selection({}, { stone1, stone2, non_stone }, function()
+					local card = joker_card({ dollars = 2, stones_played = 3 })
+					calc(card)
+					test:assert_eq(card.joker_display_values.dollars, 10,
+						"two selected Stones should preview $4 more")
+					test:assert_eq(card.joker_display_values.progress, "5")
+				end)
+
+				with_selection({ stone1 }, { stone1, stone2 }, function()
+					local card = joker_card({ dollars = 2, stones_played = 1 })
+					calc(card)
+					test:assert_eq(card.joker_display_values.dollars, 6,
+						"a Stone present in both areas should only count once")
+					test:assert_eq(card.joker_display_values.progress, "3")
+				end)
+
+				with_selection({}, {
+					fake_stone_card({ destroyed = true }),
+					fake_stone_card({ shattered = true }),
+					non_stone,
+				}, function()
+					local card = joker_card({ dollars = 2, stones_played = 2 })
+					calc(card)
+					test:assert_eq(card.joker_display_values.dollars, 4,
+						"destroyed, shattered and non-Stone cards should be ignored")
+					test:assert_eq(card.joker_display_values.progress, "2")
+				end)
+			end)
+		end)
+
+		with_game({ current_round = { hands_played = 1 } }, function()
+			with_state(G.STATES.SELECTING_HAND, function()
+				with_selection({}, { stone2 }, function()
+					local card = joker_card({ dollars = 2, stones_played = 4 })
+					calc(card)
+					test:assert_eq(card.joker_display_values.dollars, 10,
+						"the next hand should preview its selected Stones")
+					test:assert_eq(card.joker_display_values.progress, "5")
+				end)
+			end)
+		end)
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/jd_marble_no_double_count_after_play", function(test)
+		apply("marble_joker_rework_enabled", "j_marble", F.get_ownership_joker_marble)
+		local jd = new_stub()
+		INT.register(jd)
+		local calc = jd.Definitions.j_marble.calc_function
+
+		local stone1 = fake_stone_card()
+		local stone2 = fake_stone_card()
+
+		-- Right after the hand is played, the tally includes these cards while
+		-- they are still being moved out of G.play. Selection-only previews
+		-- must not add them a second time.
+		with_game({ current_round = { hands_played = 1 } }, function()
+			with_state(G.STATES.HAND_PLAYED, function()
+				with_selection({ stone1, stone2 }, {}, function()
+					local card = joker_card({
+						dollars = 2,
+						stones_played = 2,
+					})
+					calc(card)
+					test:assert_eq(card.joker_display_values.dollars, 4,
+						"the counted hand must not be added again while it leaves G.play")
+					test:assert_eq(card.joker_display_values.progress, "2")
+				end)
+			end)
+		end)
 	end)
 
 	BInt.register_test("riosodu/qol_bundle/jd_loyalty_formula", function(test)
@@ -719,6 +828,35 @@ return function(T)
 		if not ok then
 			error(err)
 		end
+	end)
+
+	BInt.register_test("riosodu/jd/jd_marble_live_preview", function(test)
+		apply("marble_joker_rework_enabled", "j_marble", F.get_ownership_joker_marble)
+		INT.register(JokerDisplay)
+		T.start_run(test, "QOL_JD_MARBLE", 1)
+		test:select_blind():assert()
+		test:spawn_joker("j_marble"):assert()
+
+		local card = G.jokers.cards[1]
+		card.ability.extra.stones_played = 3
+		card.ability.extra.round_number = G.GAME.round
+		card:update_joker_display(true, true, "joker_display_test")
+		card:calculate_joker_display()
+		test:assert_eq(card.joker_display_values.dollars, 6,
+			"three played Stones should preview a $6 payout")
+		test:assert_eq(card.joker_display_values.progress, "3",
+			"the overlay should show the number of Stones played")
+
+		local stone_a = G.hand.cards[1]
+		local stone_b = G.hand.cards[2]
+		stone_a:set_ability(G.P_CENTERS.m_stone)
+		stone_b:set_ability(G.P_CENTERS.m_stone)
+		test:highlight({ 1, 2 }):assert()
+		card:calculate_joker_display()
+		test:assert_eq(card.joker_display_values.dollars, 10,
+			"two selected Stones should preview the increased $10 payout")
+		test:assert_eq(card.joker_display_values.progress, "5",
+			"the overlay should include the selected Stones")
 	end)
 
 	BInt.register_test("riosodu/jd/jd_caino_live_preview", function(test)

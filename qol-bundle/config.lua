@@ -25,8 +25,9 @@
 --- @field loyalty_card_scaling_enabled boolean Enable/disable Loyalty Card scaling mode instead of hands played
 --- @field splash_joker_retrigger_enabled boolean Enable/disable Splash Joker retriggering random scoring card
 --- @field ceremonial_dagger_common_enabled boolean Enable/disable making Ceremonial Dagger Common with cheaper price
---- @field mail_in_rebate_uncommon_enabled boolean Enable/disable making Mail-In Rebate joker Uncommon
+--- @field mail_in_rebate_uncommon_enabled boolean Enable/disable making Mail-In Rebate joker Uncommon with higher price
 --- @field fortune_teller_cheaper_enabled boolean Enable/disable making Fortune Teller cheaper
+--- @field cloud_9_common_enabled boolean Enable/disable making Cloud 9 Common while keeping its price
 --- @field erosion_xmult_enabled boolean Enable/disable Erosion giving X mult per card below starting amount
 --- @field interest_on_skip_enabled boolean Enable/disable gaining interest when skipping blinds
 --- @field enhanced_magic_trick_enabled boolean Enable/disable enhanced Magic Trick voucher (all upgrades + seals)
@@ -36,7 +37,7 @@
 --- @field yorick_multiplier_value number Multiplier value per 23 cards discarded (default 1.23)
 --- @field dna_uncommon_enabled boolean Enable/disable making DNA Uncommon with cheaper price
 --- @field pareidolia_common_enabled boolean Enable/disable making Pareidolia Common with cheaper price
---- @field marble_joker_xchips_enabled boolean Enable/disable Marble Joker gaining X Chips per Stone card added to deck
+--- @field marble_joker_rework_enabled boolean Enable/disable Marble Joker earning $2 at end of round per Stone card played (beta)
 --- @field stone_joker_mult_enabled boolean Enable/disable Stone Joker giving Mult per Stone card in deck
 --- @field seance_rework_enabled boolean Enable/disable Seance triggering on secret hands and being Rare
 --- @field caino_rework_enabled boolean Enable/disable Canio destroying played face cards and scaling per destroyed face card
@@ -84,6 +85,8 @@ return {
   dna_uncommon_enabled = false,   -- Enable/disable making DNA joker Uncommon with cheaper price (beta)
   pareidolia_common_enabled = false, -- Enable/disable making Pareidolia joker Common with cheaper price (beta)
 
+  cloud_9_common_enabled = true, -- Enable/disable making Cloud 9 joker Common while keeping its price
+
   nerf_hanging_chad_enabled = true, -- Enable/disable Nerf Hanging Chad (Hanging Chad is uncommon and more expensive)
 
   satellite_joker_enabled = true, -- Enable/disable Satellite Joker poker hand level modification
@@ -99,7 +102,7 @@ return {
 
   ceremonial_dagger_common_enabled = true, -- Enable/disable making Ceremonial Dagger Common with cheaper price
 
-  mail_in_rebate_uncommon_enabled = true, -- Enable/disable making Mail-In Rebate joker Uncommon
+  mail_in_rebate_uncommon_enabled = true, -- Enable/disable making Mail-In Rebate joker Uncommon with higher price
 
   fortune_teller_cheaper_enabled = true, -- Enable/disable making Fortune Teller cheaper
 
@@ -113,10 +116,10 @@ return {
 
   castle_checkered_enabled = true, -- Enable/disable Castle joker checkered deck enhancement
 
-  marble_joker_xchips_enabled = true, -- Enable/disable Marble Joker gaining X Chips per Stone card added to deck
   stone_joker_mult_enabled = true, -- Enable/disable Stone Joker giving Mult per Stone card in deck
 
   -- Beta features (disabled by default, marked in the config menu)
+  marble_joker_rework_enabled = false, -- Enable/disable Marble Joker earning $2 at end of round per Stone card played (beta)
   seance_rework_enabled = false, -- Enable/disable Seance triggering on secret hands and being Rare (beta)
   caino_rework_enabled = false,  -- Enable/disable Canio destroying played face cards and scaling per destroyed face card (beta)
   onyx_agate_enabled = false,    -- Enable/disable Onyx Agate making Club cards permanently gain Mult when scored (beta)

@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Config options now show a warning when another mod has taken over one of the cards or vouchers controlled by that option.
 
 ### Changed
+- Marble Joker rework (beta): replaces the X Chips scaling with $2 earned at the end of the round for each Stone card played. Only cards in the played hand count, once per hand (scoring events, retriggers and Stone cards added to the deck are ignored); the tally starts when the Joker is acquired and resets each round. The config option was renamed to Marble Joker Rework and now defaults to off.
+- Satellite Joker rework now also makes Satellite Common rarity and reduces its cost to $5 (was Uncommon, $6).
+- Cloud 9 is now Common rarity while keeping its $7 cost.
 - Reorganized the config menu into five tabs matching the README categories: Jokers, Tarot Cards, Spectral Cards, Vouchers and Misc.
 - Added subsection filters to the Jokers tab for Chances & Scaling, Rarity & Cost and Reworks & Buffs.
 - Added the missing Satellite Joker, Enhanced Magic Trick and New Illusion options to the config menu.

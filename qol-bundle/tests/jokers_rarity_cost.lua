@@ -30,6 +30,18 @@ return function(T)
 		test:assert_eq(g.cost, 8, "Mail-In Rebate should cost $8")
 	end)
 
+	BInt.register_test("riosodu/qol_bundle/rarity_cloud_9", function(test)
+		local g = T.apply_feature("cloud_9_common_enabled", "j_cloud_9", F.get_ownership_joker_cloud_9)
+		test:assert_eq(g.rarity, 1, "Cloud 9 should become Common")
+		test:assert_eq(g.cost, 7, "Cloud 9 should keep its $7 cost")
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/rarity_satellite", function(test)
+		local g = T.apply_feature("satellite_joker_enabled", "j_satellite", F.get_ownership_joker_satellite)
+		test:assert_eq(g.rarity, 1, "Satellite should become Common")
+		test:assert_eq(g.cost, 5, "Satellite should cost $5")
+	end)
+
 	BInt.register_test("riosodu/qol_bundle/rarity_fortune_teller", function(test)
 		local g = T.apply_feature("fortune_teller_cheaper_enabled", "j_fortune_teller", F.get_ownership_joker_fortune_teller)
 		test:assert_eq(g.cost, 4, "Fortune Teller should become cheaper")

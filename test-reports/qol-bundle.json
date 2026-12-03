@@ -5,23 +5,27 @@
     "main": {
       "mode": "main",
       "pattern": "riosodu/qol_bundle",
-      "generated_at": "2026-12-03T14:35:38Z",
-      "git_head": "ee04c14f1db62c3e6f54b410a98c93cf001873e8",
+      "generated_at": "2026-12-03T18:57:15Z",
+      "git_head": "b2dc9d78b486af009bc6cc772f42a1c3c47ef3a2",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "qol-bundle": "acca04c171c0c0c44582040702158d7b9c3318efd84dcc04db996988e58ba632"
+          "qol-bundle": "ae690e53bf21f33aea495bb8f6249d5206b28de5cdc2400a7635328369fd2c2e"
         },
         "harness": "ba07a543f1685f4950db0ced4c3fceb487bc30aab50df564675d00f5c167340b"
       },
       "totals": {
-        "total": 212,
-        "passed": 212,
+        "total": 221,
+        "passed": 221,
         "failed": 0
       },
       "tests": [
         {
           "name": "riosodu/qol_bundle/shop_size_restart_required",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/rarity_cloud_9",
           "passed": true
         },
         {
@@ -57,11 +61,11 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/rarity_hanging_chad",
+          "name": "riosodu/qol_bundle/beta_onyx_config",
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_onyx_config",
+          "name": "riosodu/qol_bundle/rarity_hanging_chad",
           "passed": true
         },
         {
@@ -81,11 +85,11 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_flower_pot_vanilla_fallback",
+          "name": "riosodu/qol_bundle/beta_caino_joker_main",
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_caino_joker_main",
+          "name": "riosodu/qol_bundle/beta_flower_pot_vanilla_fallback",
           "passed": true
         },
         {
@@ -105,10 +109,6 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/econ_marble_added_stone_ticks",
-          "passed": true
-        },
-        {
           "name": "riosodu/qol_bundle/beta_planet_tycoon_half_odds",
           "passed": true
         },
@@ -118,6 +118,10 @@
         },
         {
           "name": "riosodu/qol_bundle/loader_gfuncs",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/econ_marble_round_reset",
           "passed": true
         },
         {
@@ -165,6 +169,10 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/econ_marble_loc_vars",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/econ_steel_config_extra",
           "passed": true
         },
@@ -201,6 +209,10 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/econ_marble_counts_played_stones",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/beta_planet_merchant_context_and_planet_lookup",
           "passed": true
         },
@@ -229,15 +241,15 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/jd_marble_no_double_count_after_play",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/jd_mr_bones_is_always_active",
           "passed": true
         },
         {
           "name": "riosodu/qol_bundle/square_config",
-          "passed": true
-        },
-        {
-          "name": "riosodu/qol_bundle/econ_marble_joker_main_xchips",
           "passed": true
         },
         {
@@ -286,6 +298,10 @@
         },
         {
           "name": "riosodu/qol_bundle/interest_basic_rate",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/econ_marble_ignores_scored_and_added",
           "passed": true
         },
         {
@@ -361,6 +377,10 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/loader_marble_beta_when_enabled",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/jd_satellite_formula",
           "passed": true
         },
@@ -433,10 +453,6 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/jd_marble_formula",
-          "passed": true
-        },
-        {
           "name": "riosodu/qol_bundle/interest_cap_25",
           "passed": true
         },
@@ -474,6 +490,10 @@
         },
         {
           "name": "riosodu/qol_bundle/scoring_splash_no_globals",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/jd_marble_preview",
           "passed": true
         },
         {
@@ -557,11 +577,11 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/square_four_cards_all_bonus",
+          "name": "riosodu/qol_bundle/beta_caino_integration_destroy_scored_face",
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_caino_integration_destroy_scored_face",
+          "name": "riosodu/qol_bundle/square_four_cards_all_bonus",
           "passed": true
         },
         {
@@ -637,6 +657,10 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/rarity_satellite",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/regr_wildcard_fix_runtime_toggle",
           "passed": true
         },
@@ -654,6 +678,10 @@
         },
         {
           "name": "riosodu/qol_bundle/jd_register_is_idempotent",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/jd_marble_payout_formula",
           "passed": true
         },
         {
@@ -733,11 +761,11 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/econ_steel_edition_does_not_change_math",
+          "name": "riosodu/qol_bundle/beta_matador_pays_per_boss_hand",
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_matador_pays_per_boss_hand",
+          "name": "riosodu/qol_bundle/econ_steel_edition_does_not_change_math",
           "passed": true
         },
         {
@@ -797,6 +825,10 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/econ_marble_round_dollars",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/beta_wraith_accelerates_perishable_timer",
           "passed": true
         },
@@ -841,10 +873,6 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/econ_marble_non_stone_adds_no_tick",
-          "passed": true
-        },
-        {
           "name": "riosodu/qol_bundle/beta_ankh_single_expired_perishable_becomes_eternal",
           "passed": true
         },
@@ -865,6 +893,14 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/jd_seance_null_hand_does_not_crash",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/econ_marble_payout_per_stone",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/scoring_splash_single_card_reset",
           "passed": true
         }
@@ -873,12 +909,12 @@
     "pb": {
       "mode": "pb",
       "pattern": "riosodu/pb",
-      "generated_at": "2026-12-03T14:36:35Z",
-      "git_head": "ee04c14f1db62c3e6f54b410a98c93cf001873e8",
+      "generated_at": "2026-12-03T18:57:43Z",
+      "git_head": "b2dc9d78b486af009bc6cc772f42a1c3c47ef3a2",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "qol-bundle": "acca04c171c0c0c44582040702158d7b9c3318efd84dcc04db996988e58ba632"
+          "qol-bundle": "ae690e53bf21f33aea495bb8f6249d5206b28de5cdc2400a7635328369fd2c2e"
         },
         "harness": "ba07a543f1685f4950db0ced4c3fceb487bc30aab50df564675d00f5c167340b"
       },
@@ -945,12 +981,12 @@
     "sf": {
       "mode": "sf",
       "pattern": "riosodu/sf",
-      "generated_at": "2026-12-03T14:37:07Z",
-      "git_head": "ee04c14f1db62c3e6f54b410a98c93cf001873e8",
+      "generated_at": "2026-12-03T18:58:07Z",
+      "git_head": "b2dc9d78b486af009bc6cc772f42a1c3c47ef3a2",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "qol-bundle": "acca04c171c0c0c44582040702158d7b9c3318efd84dcc04db996988e58ba632"
+          "qol-bundle": "ae690e53bf21f33aea495bb8f6249d5206b28de5cdc2400a7635328369fd2c2e"
         },
         "harness": "ba07a543f1685f4950db0ced4c3fceb487bc30aab50df564675d00f5c167340b"
       },
@@ -977,18 +1013,18 @@
     "jd": {
       "mode": "jd",
       "pattern": "riosodu/jd",
-      "generated_at": "2026-12-03T14:36:03Z",
-      "git_head": "ee04c14f1db62c3e6f54b410a98c93cf001873e8",
+      "generated_at": "2026-12-03T18:58:32Z",
+      "git_head": "b2dc9d78b486af009bc6cc772f42a1c3c47ef3a2",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "qol-bundle": "acca04c171c0c0c44582040702158d7b9c3318efd84dcc04db996988e58ba632"
+          "qol-bundle": "ae690e53bf21f33aea495bb8f6249d5206b28de5cdc2400a7635328369fd2c2e"
         },
         "harness": "ba07a543f1685f4950db0ced4c3fceb487bc30aab50df564675d00f5c167340b"
       },
       "totals": {
-        "total": 7,
-        "passed": 7,
+        "total": 8,
+        "passed": 8,
         "failed": 0
       },
       "tests": [
@@ -1010,6 +1046,10 @@
         },
         {
           "name": "riosodu/jd/jd_square_live_preview",
+          "passed": true
+        },
+        {
+          "name": "riosodu/jd/jd_marble_live_preview",
           "passed": true
         },
         {

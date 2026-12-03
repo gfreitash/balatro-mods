@@ -190,6 +190,21 @@ local function selected_face_count()
     return count
 end
 
+-- Marble: preview the Stone cards in the current selection. Enhancement status
+-- is visible on both sides of a card, so facing does not need special handling.
+local function selected_stone_count()
+    local count = 0
+    for _, played in ipairs(selected_cards()) do
+        if played and played.config and played.config.center
+            and SMODS.has_enhancement(played, 'm_stone')
+            and not played.destroyed
+            and not played.shattered then
+            count = count + 1
+        end
+    end
+    return count
+end
+
 -- ---------------------------------------------------------------------------
 -- Definition builders
 -- ---------------------------------------------------------------------------
@@ -312,25 +327,45 @@ add_spec("j_stone", "stone_joker_mult_enabled", "j_stone", function()
     }
 end)
 
-add_spec("j_marble", "marble_joker_xchips_enabled", "j_marble", function()
+add_spec("j_marble", "marble_joker_rework_enabled", "j_marble", function()
     return {
         text = {
+            { text = "+$" },
             {
-                border_nodes = {
-                    { text = "X" },
-                    {
-                        ref_table = "card.joker_display_values",
-                        ref_value = "xchips",
-                        retrigger_type = "exp",
-                    },
-                },
-                border_colour = G.C.CHIPS,
+                ref_table = "card.joker_display_values",
+                ref_value = "dollars",
             },
+        },
+        text_config = { colour = G.C.GOLD },
+        reminder_text = {
+            { text = "(" },
+            {
+                ref_table = "card.joker_display_values",
+                ref_value = "progress",
+                colour = G.C.UI.TEXT_INACTIVE,
+            },
+            { text = ")" },
         },
         calc_function = function(card)
             local extra = card.ability.extra
-            local xchips = type(extra) == "table" and table_number(extra, "xchips", 1) or 1
-            card.joker_display_values.xchips = xchips
+            local dollars = type(extra) == "table" and table_number(extra, "dollars", 2) or 2
+            local count = type(extra) == "table" and table_number(extra, "stones_played", 0) or 0
+
+            local round = G.GAME and G.GAME.round
+            if type(extra) == "table" and extra.round_number ~= nil
+                and round ~= nil and extra.round_number ~= round then
+                count = 0
+            end
+
+            -- Marble adds the played hand to the tally before scoring, while
+            -- its cards are still in G.play. Previewing only during hand
+            -- selection avoids counting that hand again as it leaves play.
+            if G.STATES and G.STATE == G.STATES.SELECTING_HAND then
+                count = count + selected_stone_count()
+            end
+
+            card.joker_display_values.dollars = count * dollars
+            card.joker_display_values.progress = tostring(count)
         end,
     }
 end)

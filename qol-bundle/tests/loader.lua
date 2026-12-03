@@ -43,6 +43,10 @@ return function(T)
 		test:assert_eq(g.rarity, 2)
 		test:assert_eq(g.cost, 8)
 
+		g = T.apply_feature("cloud_9_common_enabled", "j_cloud_9", F.get_ownership_joker_cloud_9)
+		test:assert_eq(g.rarity, 1)
+		test:assert_eq(g.cost, 7)
+
 		g = T.apply_feature("fortune_teller_cheaper_enabled", "j_fortune_teller", F.get_ownership_joker_fortune_teller)
 		test:assert_eq(g.cost, 4)
 
@@ -67,13 +71,12 @@ return function(T)
 		g = T.apply_feature("erosion_xmult_enabled", "j_erosion", F.get_ownership_joker_erosion)
 		test:assert_eq(g.config.extra, 0.175)
 
-		g = T.apply_feature("marble_joker_xchips_enabled", "j_marble", F.get_ownership_joker_marble)
-		test:assert_eq(g.config.extra.xchips, 1)
-
 		g = T.apply_feature("stone_joker_mult_enabled", "j_stone", F.get_ownership_joker_stone)
 		test:assert_eq(g.config.extra, 4)
 
 		g = T.apply_feature("satellite_joker_enabled", "j_satellite", F.get_ownership_joker_satellite)
+		test:assert_eq(g.rarity, 1, "satellite should become Common")
+		test:assert_eq(g.cost, 5, "satellite should cost $5")
 		test:assert_true(type(g.calc_dollar_bonus) == "function", "satellite should gain calc_dollar_bonus")
 
 		g = T.apply_feature("castle_checkered_enabled", "j_castle", F.get_ownership_joker_castle)
@@ -98,6 +101,7 @@ return function(T)
 			"dna_uncommon_enabled",
 			"pareidolia_common_enabled",
 			"loyalty_card_scaling_enabled",
+			"marble_joker_rework_enabled",
 			"seance_rework_enabled",
 			"caino_rework_enabled",
 			"onyx_agate_enabled",
@@ -123,6 +127,7 @@ return function(T)
 			{ "dna_uncommon_enabled", "j_dna", QOL_BUNDLE.funcs.get_ownership_joker_dna },
 			{ "pareidolia_common_enabled", "j_pareidolia", QOL_BUNDLE.funcs.get_ownership_joker_pareidolia },
 			{ "loyalty_card_scaling_enabled", "j_loyalty_card", QOL_BUNDLE.funcs.get_ownership_loyalty_card },
+			{ "marble_joker_rework_enabled", "j_marble", QOL_BUNDLE.funcs.get_ownership_joker_marble },
 			{ "seance_rework_enabled", "j_seance", QOL_BUNDLE.funcs.get_ownership_joker_seance },
 			{ "caino_rework_enabled", "j_caino", QOL_BUNDLE.funcs.get_ownership_joker_caino },
 			{ "onyx_agate_enabled", "j_onyx_agate", QOL_BUNDLE.funcs.get_ownership_joker_onyx_agate },
@@ -146,6 +151,7 @@ return function(T)
 				cost = center.cost,
 				config = center.config,
 				calculate = center.calculate,
+				calc_dollar_bonus = center.calc_dollar_bonus,
 				enhancement_gate = center.enhancement_gate,
 			}
 			getter()
@@ -153,8 +159,23 @@ return function(T)
 			test:assert_eq(center.cost, before.cost, center_key .. ": cost untouched while disabled")
 			test:assert_true(center.config == before.config, center_key .. ": config untouched while disabled")
 			test:assert_true(center.calculate == before.calculate, center_key .. ": calculate untouched while disabled")
+			test:assert_true(center.calc_dollar_bonus == before.calc_dollar_bonus,
+				center_key .. ": calc_dollar_bonus untouched while disabled")
 			test:assert_eq(center.enhancement_gate, before.enhancement_gate, center_key .. ": gate untouched while disabled")
 		end
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/loader_marble_beta_when_enabled", function(test)
+		test:assert_false(QOL_BUNDLE.config.marble_joker_rework_enabled,
+			"Marble rework should default to off")
+		local g = T.apply_feature("marble_joker_rework_enabled", "j_marble",
+			QOL_BUNDLE.funcs.get_ownership_joker_marble)
+		test:assert_eq(g.config.extra.dollars, 2, "Marble should pay $2 per Stone")
+		test:assert_eq(g.config.extra.stones_played, 0, "a new Marble should start at 0 played Stones")
+		test:assert_true(g.config.extra.required == nil, "the pair threshold should be gone")
+		test:assert_true(type(g.calculate) == "function", "Marble should gain a calculate")
+		test:assert_true(type(g.calc_dollar_bonus) == "function",
+			"Marble should gain calc_dollar_bonus")
 	end)
 
 	BInt.register_test("riosodu/qol_bundle/loader_gfuncs", function(test)

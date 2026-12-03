@@ -14,16 +14,17 @@ Balance and gameplay changes that feels good, configurable per feature. Bad mod 
 - **Mime Rare**: Makes Mime joker Rare rarity with increased cost ($6 instead of $5).
 - **DNA Uncommon** (beta): Makes DNA joker Uncommon rarity with reduced cost ($6 instead of $8).
 - **Pareidolia Common** (beta): Makes Pareidolia joker Common rarity with reduced cost ($4 instead of $5).
-- **Satellite Joker Rework**: Satellite now gives gold equal to half the highest poker hand level (rounded up).
+- **Satellite Joker Rework**: Satellite is now Common ($5 instead of Uncommon $6) and gives gold equal to half the highest poker hand level (rounded up).
 - **Loyalty Card Scaling Mode** (beta): Loyalty Card starts at X1 Mult, gains X0.5 Mult after finishing a blind, and redeems back to X2 after finishing a blind at X4.
 - **Splash Joker Retrigger**: Splash Joker additionally retriggers two random scoring cards.
 - **Ceremonial Dagger Common**: Makes Ceremonial Dagger joker Common rarity with reduced cost ($3 instead of $6).
-- **Mail-In Rebate Uncommon**: Makes Mail-In Rebate joker Uncommon rarity (was Common rarity - makes it rarer).
+- **Mail-In Rebate Uncommon**: Makes Mail-In Rebate joker Uncommon rarity and more expensive ($8 instead of $4).
+- **Cloud 9 Common**: Makes Cloud 9 joker Common rarity while keeping its $7 cost.
 - **Fortune Teller Cheaper**: Makes Fortune Teller joker cheaper (cost $4 instead of $6).
 - **Erosion X Mult Rework**: Changes Erosion from +4 Mult per card to X0.175 Mult per card below starting amount.
 - **Nerf Hanging Chad**: Makes Hanging Chad joker Uncommon rarity and more expensive (cost $7 instead of $6).
 - **Castle Checkered Reliability**: Castle now counts either Clubs and Spades or Hearts and Diamonds. The suit group follows your deck composition, so suit fixing makes Castle more reliable and the checkered deck always counts the same group. If Paperback mod is installed, light suits or dark suits will be used instead.
-- **Marble Joker X Chips**: Marble Joker keeps its original effect and also gains X0.1 Chips for every Stone card added to the deck (from any source, but not from in-place transformations).
+- **Marble Joker Rework** (beta): Marble Joker keeps its original effect and earns $2 at the end of the round for each Stone card played while it is held. Each played Stone counts once (scoring/retriggers and Stone cards added to the deck are ignored), only Stones played after acquiring the Joker count, and the counter resets each round.
 - **Stone Joker Mult**: Stone Joker gives +4 Mult for each Stone Card in your full deck instead of +25 Chips.
 - **Seance Rework** (beta): Seance triggers on Straight Flush or any secret hand (including modded ones) and is Rare ($8 instead of $6).
 - **Canio Rework** (beta): Canio destroys played face cards and gains X0.5 Mult per destroyed face card.

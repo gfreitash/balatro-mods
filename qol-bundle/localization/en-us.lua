@@ -59,7 +59,9 @@ return {
             qolb_ceremonial_dagger_common_label = 'Enable Ceremonial Dagger Common',
             qolb_ceremonial_dagger_common_info = 'Makes Ceremonial Dagger joker Common rarity (cost $3 instead of $6)',
             qolb_mail_in_rebate_uncommon_label = 'Nerf Mail-In Rebate to Uncommon',
-            qolb_mail_in_rebate_uncommon_info = 'Nerfs Mail-In Rebate joker to Uncommon rarity (was Common rarity - makes it rarer)',
+            qolb_mail_in_rebate_uncommon_info = 'Nerfs Mail-In Rebate joker to Uncommon rarity and increases its cost to $8 (was Common, $4)',
+            qolb_cloud_9_common_label = 'Enable Cloud 9 Common',
+            qolb_cloud_9_common_info = 'Makes Cloud 9 joker Common rarity while keeping its $7 cost',
             qolb_fortune_teller_cheaper_label = 'Buff Fortune Teller Cost',
             qolb_fortune_teller_cheaper_info = 'Makes Fortune Teller joker cheaper (cost $4 instead of $6)',
             qolb_erosion_xmult_label = 'Rework Erosion to X Mult',
@@ -204,10 +206,10 @@ return {
             },
             j_marble_modified = {
                 "Adds one {C:attention}Stone{} card to deck when",
-                "{C:attention}Blind{} is selected, and gains",
-                "{X:chips,C:white}X0.1{} Chips for each {C:attention}Stone{} card",
-                "added to deck",
-                "{C:inactive}(Currently {X:chips,C:white}X#1#{C:inactive} Chips)",
+                "{C:attention}Blind{} is selected",
+                "Earn {C:money}$#1#{} at end of round for each",
+                "{C:attention}Stone{} card played",
+                "{C:inactive}(Currently {C:money}$#2#{C:inactive})",
             },
 
             -- Stone joker texts (from base game)
@@ -476,8 +478,8 @@ return {
                 'Castle now counts either Clubs and Spades or Hearts and Diamonds.',
                 'The group follows the suits in your deck'
             },
-            qolb_marble_joker_xchips_label = 'Enable Marble Joker X Chips',
-            qolb_marble_joker_xchips_info = 'Marble Joker gains X0.1 Chips for every Stone card added to the deck, on top of its original effect',
+            qolb_marble_joker_rework_label = 'Enable Marble Joker Rework',
+            qolb_marble_joker_rework_info = 'Marble Joker also earns $2 at the end of the round for each Stone card played while held (the counter resets each round)',
             qolb_stone_joker_mult_label = 'Enable Stone Joker Mult',
             qolb_stone_joker_mult_info = 'Stone Joker gives +4 Mult for each Stone Card in your full deck instead of +25 Chips',
             qolb_seance_rework_label = 'Enable Seance Rework',

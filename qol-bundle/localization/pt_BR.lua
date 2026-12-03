@@ -59,7 +59,9 @@ return {
             qolb_ceremonial_dagger_common_label = 'Ativar Adaga Cerimonial Comum',
             qolb_ceremonial_dagger_common_info = 'Torna a Adaga Cerimonial de raridade Comum (custa $3 ao invés de $6)',
             qolb_mail_in_rebate_uncommon_label = 'Nerfar Desconto de Correio para Incomum',
-            qolb_mail_in_rebate_uncommon_info = 'Nerfa o curinga Desconto de Correio para raridade Incomum (era raridade Comum - torna mais raro)',
+            qolb_mail_in_rebate_uncommon_info = 'Nerfa o curinga Desconto de Correio para raridade Incomum e aumenta seu custo para $8 (era Comum, $4)',
+            qolb_cloud_9_common_label = 'Ativar 9dades Comum',
+            qolb_cloud_9_common_info = 'Torna o curinga 9dades de raridade Comum mantendo seu custo de $7',
             qolb_fortune_teller_cheaper_label = 'Bufar custo do Vidente',
             qolb_fortune_teller_cheaper_info = 'Torna o curinga Vidente mais barato (custa $4 ao invés de $6)',
             qolb_erosion_xmult_label = 'Reformular Erosão para X Multi',
@@ -208,11 +210,11 @@ return {
                 "o {C:attention}Blind{} é selecionado",
             },
             j_marble_modified = {
-                "Adiciona uma carta de {C:attention}Pedra{} ao seu",
-                "baralho quando o {C:attention}Blind{} é selecionado,",
-                "e ganha {X:chips,C:white}X0.1{} Fichas por cada carta",
-                "de {C:attention}Pedra{} adicionada ao baralho",
-                "{C:inactive}(No momento {X:chips,C:white}X#1#{C:inactive} Fichas)",
+                "Adiciona uma carta de {C:attention}Pedra{} ao",
+                "seu baralho quando o {C:attention}Blind{} é selecionado",
+                "Ganhe {C:money}$#1#{} no fim da rodada por cada",
+                "carta de {C:attention}Pedra{} jogada",
+                "{C:inactive}(No momento {C:money}$#2#{C:inactive})",
             },
 
             -- Textos do Curinga de Pedra (do jogo base)
@@ -482,10 +484,10 @@ return {
                 'Castelo agora conta ou Paus e Espadas ou Copas e Ouros.',
                 'O grupo acompanha os naipes do seu baralho'
             },
-            qolb_marble_joker_xchips_label = 'Ativar X Fichas do Curinga de Mármore',
-            qolb_marble_joker_xchips_info = {
-                'Curinga de Mármore ganha X0.1 Fichas por cada carta de Pedra adicionada ao baralho,',
-                'além do seu efeito original',
+            qolb_marble_joker_rework_label = 'Ativar reformulação do Curinga de Mármore',
+            qolb_marble_joker_rework_info = {
+                'Curinga de Mármore também ganha $2 no fim da rodada por cada carta de Pedra jogada',
+                'enquanto estiver com ele (o contador reinicia a cada rodada)',
             },
             qolb_stone_joker_mult_label = 'Ativar Multi do Curinga de Pedra',
             qolb_stone_joker_mult_info = 'Curinga de Pedra dá +4 de Multi por cada Carta de Pedra no baralho completo ao invés de +25 Fichas',
@@ -569,11 +571,6 @@ return {
 
             requires_restart = "Requer reinicialização",
             beta = "Beta",
-        },
-        v_dictionary = {
-            -- Fallback for keys Steamodded does not ship in pt_BR (used by the Marble Joker float)
-            a_xchips = "X#1# Fichas",
-            a_xchips_minus = "-X#1# Fichas",
         },
     },
     descriptions = {

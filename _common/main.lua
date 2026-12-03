@@ -240,16 +240,29 @@ function riosodu_shared_init()
         end
     end
 
-    -- Set up event to run hooks when game reaches main menu
+    -- Run the on_game_start hooks exactly once. Game:main_menu calls this
+    -- directly (see overrides.lua), so skipping the intro splash or clearing
+    -- the EventManager queue cannot drop boot-time work such as the
+    -- config-dependent tooltip swaps.
+    function RIOSODU_SHARED.run_game_start_hooks()
+        if RIOSODU_SHARED.hooks.game_start_ran then
+            return
+        end
+        RIOSODU_SHARED.hooks.game_start_ran = true
+        for _, hook in ipairs(RIOSODU_SHARED.hooks.on_game_start) do
+            hook()
+            print("Running hook on_game_start")
+        end
+    end
+
+    -- Fallback for the rare case where the main menu is reached without
+    -- Game:main_menu being called.
     G.E_MANAGER:add_event(Event({
         blocking = false,
         blockable = false,
         func = function()
             if G.STAGE == G.STAGES.MAIN_MENU then
-                for _, hook in ipairs(RIOSODU_SHARED.hooks.on_game_start) do
-                    hook()
-                    print("Running hook on_game_start")
-                end
+                RIOSODU_SHARED.run_game_start_hooks()
                 return true
             end
             return false

@@ -11,6 +11,16 @@ function init_localization()
     return ret
 end
 
+-- Run on_game_start hooks as soon as the main menu opens. The EventManager
+-- fallback in main.lua can be cleared by the intro-splash skip or by test
+-- harness cleanup before it fires.
+RIOSODU_SHARED.original.Game_main_menu = Game.main_menu
+function Game:main_menu(change_context)
+    local ret = RIOSODU_SHARED.original.Game_main_menu(self, change_context)
+    RIOSODU_SHARED.run_game_start_hooks()
+    return ret
+end
+
 
 RIOSODU_SHARED._game_obj_callbacks = {}
 ---Register a callback to be called when the game object is initialized

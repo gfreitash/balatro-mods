@@ -64,7 +64,7 @@ function RIOSODU_SHARED.UIDEF.create_option_toggle(args)
                 config = { align = "cm", minh = 0.005 },
                 nodes = {{
                     n = G.UIT.T,
-                    config = { text = beta_text, scale = 0.25, colour = HEX("ff9f43") }, -- Orange color for beta features
+                    config = { text = beta_text, scale = 0.25, colour = HEX("ffd93d") }, -- Yellow color for beta features
                 }},
             })
         end

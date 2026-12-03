@@ -574,6 +574,29 @@ return function(T)
 		end)
 	end)
 
+	BInt.register_test("riosodu/qol_bundle/jd_seance_null_hand_does_not_crash", function(test)
+		apply("seance_rework_enabled", "j_seance", F.get_ownership_joker_seance)
+		local jd = new_stub()
+		INT.register(jd)
+		local calc = jd.Definitions.j_seance.calc_function
+
+		with_hands({ ["Five of a Kind"] = 1 }, function()
+			-- JokerDisplay exposes get_poker_hand_info's "NULL" sentinel when
+			-- nothing is highlighted; every registered hand is listed empty.
+			jd.evaluate_hand = function()
+				return "NULL", { ["Five of a Kind"] = {}, top = { {} } }, {}
+			end
+			local card = joker_card({ poker_hand = "Straight Flush" })
+			local ok, err = pcall(calc, card)
+			test:assert_true(ok,
+				"the 'NULL' no-hand sentinel must not reach SMODS.is_poker_hand_visible: " .. tostring(err))
+			test:assert_eq(card.joker_display_values.count, 0,
+				"an empty selection must not trigger the reworked Seance")
+			test:assert_true(card.joker_display_values.localized_text ~= "ERROR",
+				"the no-hand label should localize")
+		end)
+	end)
+
 	BInt.register_test("riosodu/qol_bundle/jd_matador_payout", function(test)
 		apply("matador_rework_enabled", "j_matador", F.get_ownership_joker_matador)
 		local jd = new_stub()

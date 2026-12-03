@@ -476,19 +476,26 @@ add_spec("j_flower_pot", "flower_pot_wildcard_enabled", "j_flower_pot", function
 end)
 
 add_spec("j_seance", "seance_rework_enabled", "j_seance", function(jd)
+    local function is_registered_hand(hand)
+        return (SMODS and SMODS.PokerHands and SMODS.PokerHands[hand] ~= nil)
+            or (G.GAME and G.GAME.hands and G.GAME.hands[hand] ~= nil)
+    end
+
     local function is_secret_hand(hand)
         if hand == "Straight Flush" then
             return true
+        end
+        -- JokerDisplay can return sentinels such as "NULL" (no highlighted
+        -- cards) or internal markers such as "top". SMODS.is_poker_hand_visible
+        -- asserts that the name exists in G.GAME.hands, so only registered
+        -- poker hands may reach it.
+        if not is_registered_hand(hand) then
+            return false
         end
         if not (SMODS and SMODS.is_poker_hand_visible) then
             return false
         end
         return not SMODS.is_poker_hand_visible(hand)
-    end
-
-    local function is_registered_hand(hand)
-        return (SMODS.PokerHands and SMODS.PokerHands[hand] ~= nil)
-            or (G.GAME and G.GAME.hands and G.GAME.hands[hand] ~= nil)
     end
 
     return {
@@ -515,7 +522,7 @@ add_spec("j_seance", "seance_rework_enabled", "j_seance", function(jd)
             local triggered = false
             local label = nil
 
-            if text ~= "Unknown" then
+            if text ~= "Unknown" and text ~= "NULL" then
                 for hand, matches in pairs(poker_hands or {}) do
                     if is_registered_hand(hand)
                         and type(matches) == "table"

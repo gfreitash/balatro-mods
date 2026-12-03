@@ -51,9 +51,12 @@
 --- @field red_card_rework_enabled boolean Enable/disable Red Card gaining Mult from opened and skipped Booster Packs
 --- @field bull_buff_enabled boolean Enable/disable Bull giving +3 Chips per dollar
 --- @field mr_bones_rework_enabled boolean Enable/disable Mr. Bones always saving and crippling the run
+--- @field joker_display_support_enabled boolean Enable/disable Joker Display compatibility
 return {
   joker_max_enabled = true,         -- Enable/disable increased joker slots
   joker_max_value = 3,              -- Number of joker slots when enabled
+
+  joker_display_support_enabled = true, -- Enable/disable Joker Display compatibility
 
   hit_the_road_joker_enabled = true, -- Enable/disable reworked Hit the Road Joker
   square_joker_enabled = true,      -- Enable/disable Square Joker modification

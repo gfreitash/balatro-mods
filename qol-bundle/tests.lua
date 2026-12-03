@@ -82,6 +82,7 @@ T.DEFAULTS = {
 	mr_bones_rework_enabled = false,
 	yorick_multiplier_enabled = true,
 	yorick_multiplier_value = 1.23,
+	joker_display_support_enabled = true,
 }
 
 T.CONFIG_KEYS = {}
@@ -233,6 +234,7 @@ local function is_qol_test(name)
 	return name:find("riosodu/qol_bundle", 1, true) ~= nil
 		or name:find("riosodu/pb", 1, true) ~= nil
 		or name:find("riosodu/sf", 1, true) ~= nil
+		or name:find("riosodu/jd", 1, true) ~= nil
 end
 
 BInt.on("test_start", function(name)
@@ -413,6 +415,7 @@ end
 
 T.PB = PB_UTIL ~= nil and PB_UTIL.light_suits ~= nil
 T.SF = next(SMODS.find_mod('eramdam.sticky-fingers')) ~= nil
+T.JD = JokerDisplay ~= nil
 
 -- ---------------------------------------------------------------------------
 -- Load the per-group test files
@@ -421,6 +424,7 @@ T.SF = next(SMODS.find_mod('eramdam.sticky-fingers')) ~= nil
 local FILES = {
 	"tests/ownership.lua",
 	"tests/ownership_fixture.lua", -- self-skips unless the higher-priority fixture is installed
+	"tests/joker_display.lua",
 	"tests/loader.lua",
 	"tests/interest_skip.lua",
 	"tests/shop_size.lua",

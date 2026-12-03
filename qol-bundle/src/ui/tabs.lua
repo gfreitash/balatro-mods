@@ -295,6 +295,7 @@ QOL_BUNDLE.UI.config_tabs = {
                     toggle("interest_on_skip_enabled", {
                         toggle_callback = QOL_BUNDLE.funcs.apply_interest_on_skip_override,
                     }),
+                    toggle("joker_display_support_enabled"),
                 },
             },
         },

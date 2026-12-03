@@ -323,7 +323,7 @@ evidence_expected_tests() {
 #   MOD_DIR requires. Returns 1 for unknown mod dirs.
 evidence_required_evidence() {
     case "${1%/}" in
-        qol-bundle)        printf 'main\triosodu/qol_bundle\npb\triosodu/pb\nsf\triosodu/sf\n' ;;
+        qol-bundle)        printf 'main\triosodu/qol_bundle\npb\triosodu/pb\nsf\triosodu/sf\njd\triosodu/jd\n' ;;
         black-seal)        printf 'main\triosodu/black_seal\n' ;;
         rebalanced-stakes) printf 'main\triosodu/rebalanced_stakes\n' ;;
         *) return 1 ;;
@@ -333,7 +333,7 @@ evidence_required_evidence() {
 # evidence_known_suites
 #   All known suite prefixes (one per line).
 evidence_known_suites() {
-    printf '%s\n' riosodu/qol_bundle riosodu/black_seal riosodu/rebalanced_stakes riosodu/pb riosodu/sf
+    printf '%s\n' riosodu/qol_bundle riosodu/black_seal riosodu/rebalanced_stakes riosodu/pb riosodu/sf riosodu/jd
 }
 
 # evidence_pattern_covers_suite MOD_DIR PATTERN SUITE_PREFIX

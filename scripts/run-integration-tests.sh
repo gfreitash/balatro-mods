@@ -15,6 +15,8 @@
 #                      patterns are given, runs the reduced PB scope.
 #   --sf               Adds the pinned test-only Sticky Fingers GitHub mod and,
 #                      unless patterns are given, runs the reduced SF scope.
+#   --jd               Adds the pinned Joker Display mod and, unless patterns
+#                      are given, runs the reduced JD scope.
 #
 # Usage:
 #   scripts/run-integration-tests.sh [options] [pattern]
@@ -39,6 +41,9 @@
 #   --sf               Adds github:eramdam/sticky-fingers@<pin>
 #                      (STICKY_FINGERS_VERSION, default 1.4.0) and switches the
 #                      default pattern to riosodu/sf.
+#   --jd               Adds thunderstore:nh6574-JokerDisplay@<pin>
+#                      (JOKERDISPLAY_VERSION, default 2.0.9) and switches the
+#                      default pattern to riosodu/jd.
 #   --refresh-mods     Re-resolve / re-download instead of using the cache.
 #   --offline          Resolve from the cache only (no network).
 #   --dry-run          Print the setup plan and lock state (no writes/launch).
@@ -107,6 +112,7 @@ TEARDOWN=1
 FORCE=0
 PB_MODE=0
 SF_MODE=0
+JD_MODE=0
 DRY_RUN=0
 MODS_SET=0
 MODS_REFRESH=0
@@ -161,6 +167,7 @@ while [ $# -gt 0 ]; do
         --no-sync)      DO_SYNC=0; NO_SYNC=1; shift ;;
         --pb)           PB_MODE=1; shift ;;
         --sf)           SF_MODE=1; shift ;;
+        --jd)           JD_MODE=1; shift ;;
         --mods)
             IFS=',' read -r -a _mods_split <<< "${2:?--mods requires a value}"
             MODS_SPECS+=("${_mods_split[@]}")
@@ -190,8 +197,8 @@ while [ $# -gt 0 ]; do
     esac
 done
 
-if [ "$PB_MODE" = 1 ] && [ "$SF_MODE" = 1 ]; then
-    log_error "--pb and --sf are separate test modes; run them in separate sessions."
+if [ $((PB_MODE + SF_MODE + JD_MODE)) -gt 1 ]; then
+    log_error "--pb, --sf and --jd are separate test modes; run them in separate sessions."
     exit 2
 fi
 case "$TIMEOUT" in
@@ -208,6 +215,9 @@ fi
 if [ "$SF_MODE" = 1 ]; then
     MODS_SPECS+=("github:eramdam/sticky-fingers@${STICKY_FINGERS_VERSION:-1.4.0}")
 fi
+if [ "$JD_MODE" = 1 ]; then
+    MODS_SPECS+=("thunderstore:nh6574-JokerDisplay@${JOKERDISPLAY_VERSION:-2.0.9}")
+fi
 
 if [ "$MODS_SET" = 1 ]; then
     _filtered=()
@@ -222,6 +232,8 @@ if [ "$PATTERN_SET" = 0 ]; then
         PATTERNS=("riosodu/pb")
     elif [ "$SF_MODE" = 1 ]; then
         PATTERNS=("riosodu/sf")
+    elif [ "$JD_MODE" = 1 ]; then
+        PATTERNS=("riosodu/jd")
     else
         PATTERNS=("riosodu")
     fi
@@ -233,11 +245,11 @@ if [ "${#PATTERNS[@]}" -eq 0 ]; then
 fi
 
 MODS_TOUCHING=0
-if [ "$PB_MODE" = 1 ] || [ "$SF_MODE" = 1 ] || [ "$MODS_SET" = 1 ] || [ "$MODS_REFRESH" = 1 ] || [ "$MODS_OFFLINE" = 1 ]; then
+if [ "$PB_MODE" = 1 ] || [ "$SF_MODE" = 1 ] || [ "$JD_MODE" = 1 ] || [ "$MODS_SET" = 1 ] || [ "$MODS_REFRESH" = 1 ] || [ "$MODS_OFFLINE" = 1 ]; then
     MODS_TOUCHING=1
 fi
 if [ "$NO_SYNC" = 1 ] && [ "$MODS_TOUCHING" = 1 ]; then
-    log_error "--no-sync cannot be combined with --mods, --pb, --sf, --refresh-mods or --offline."
+    log_error "--no-sync cannot be combined with --mods, --pb, --sf, --jd, --refresh-mods or --offline."
     exit 2
 fi
 if [ "$NO_SYNC" = 1 ] && [ "$TEARDOWN" = 1 ]; then
@@ -732,6 +744,8 @@ main() {
         [ "$PB_MODE" = 1 ] && MODS_PB_FLAG=1
         MODS_SF_FLAG=0
         [ "$SF_MODE" = 1 ] && MODS_SF_FLAG=1
+        MODS_JD_FLAG=0
+        [ "$JD_MODE" = 1 ] && MODS_JD_FLAG=1
         log_info "Building a clean Mods folder (${#MODS_SPECS[@]} mod spec(s) + infra)..."
         if ! mods_setup "$MODS_DIR" "$SAVE_DIR" "${MODS_SPECS[@]}"; then
             log_error "Mod setup failed."
@@ -747,6 +761,11 @@ main() {
             [ -d "$MODS_DIR/Sticky_Fingers" ] || { log_error "SF mode requested but Mods/Sticky_Fingers is missing after setup."; exit 1; }
         else
             [ ! -e "$MODS_DIR/Sticky_Fingers" ] || { log_error "Main/SF-free run must not include Mods/Sticky_Fingers."; exit 1; }
+        fi
+        if [ "$JD_MODE" = 1 ]; then
+            [ -d "$MODS_DIR/JokerDisplay" ] || { log_error "JD mode requested but Mods/JokerDisplay is missing after setup."; exit 1; }
+        else
+            [ ! -e "$MODS_DIR/JokerDisplay" ] || { log_error "Main/JD-free run must not include Mods/JokerDisplay."; exit 1; }
         fi
         if ! record_launch_fingerprints "$MODS_DIR"; then
             log_warn "Could not record launch fingerprints; this session will not produce test evidence."
@@ -817,10 +836,17 @@ main() {
         elif ! session_fingerprints_match "$MODS_DIR"; then
             log_warn "Test evidence not recorded: the working tree changed during the run."
         else
-            local ev_mode="main" stamp_pb stamp_sf
+            local ev_mode="main" stamp_pb stamp_sf stamp_jd
             stamp_pb="$(awk -F= '$1 == "pb" { print $2; exit }' "$MODS_DIR/integration_runner/session.txt" 2>/dev/null || true)"
             stamp_sf="$(awk -F= '$1 == "sf" { print $2; exit }' "$MODS_DIR/integration_runner/session.txt" 2>/dev/null || true)"
-            if [ "$stamp_pb" = "1" ]; then ev_mode="pb"; elif [ "$stamp_sf" = "1" ]; then ev_mode="sf"; fi
+            stamp_jd="$(awk -F= '$1 == "jd" { print $2; exit }' "$MODS_DIR/integration_runner/session.txt" 2>/dev/null || true)"
+            if [ "$stamp_pb" = "1" ]; then
+                ev_mode="pb"
+            elif [ "$stamp_sf" = "1" ]; then
+                ev_mode="sf"
+            elif [ "$stamp_jd" = "1" ]; then
+                ev_mode="jd"
+            fi
             local pattern_label
             pattern_label="$(printf '%s,' "${PATTERNS[@]}" | sed 's/,$//')"
             local ev_mod ev_out recorded=0

@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Added
+- Joker Display compatibility: when Joker Display is installed, its overlays show QoL Bundle's reworked Joker values for Erosion, Stone Joker, Marble Joker, Loyalty Card, Satellite, Castle, Flower Pot, Séance, Matador and Mr. Bones. Onyx Agate's stale flat-Mult display is suppressed because the rework no longer adds immediate Mult. The integration can be disabled in the config and falls back to the vanilla display for Jokers no longer owned by QoL Bundle.
 - Config options now show a warning when another mod has taken over one of the cards or vouchers controlled by that option.
 
 ### Changed

@@ -14,6 +14,7 @@
         "weakUnionCheck": true
     },
     "diagnostics.globals": [
-        "PB_UTIL"
+        "PB_UTIL",
+        "JokerDisplay"
     ]
 }

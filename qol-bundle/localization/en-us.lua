@@ -96,6 +96,11 @@ return {
                 'Gain interest when skipping blinds.',
                 'Interest is calculated and awarded before obtaining the tag'
             },
+            qolb_joker_display_support_label = 'Enable Joker Display Compatibility',
+            qolb_joker_display_support_info = 'Show QoL Bundle reworked Joker values in Joker Display overlays. Requires Joker Display.',
+
+            -- Joker Display definition text
+            qolb_jd_per_blind = 'Per Blind',
 
             -- Original spectral texts (from base game)
             sigil_loc_text_original = {

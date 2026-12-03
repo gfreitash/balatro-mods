@@ -104,6 +104,10 @@ RIOSODU_SHARED.utils.sendDebugMessage(
     string.format("Loaded %d content files from src/content/", content_files_loaded)
 )
 
+-- Optional Joker Display integration. Loaded after content so ownership
+-- tracking is populated before definitions are reconciled.
+RIOSODU_SHARED.include_mod_file(QOL_BUNDLE.mod_id, "src/integrations/joker_display.lua")
+
 -- SMODS Hooks
 SMODS.current_mod.config_tab = function()
   return QOL_BUNDLE.UI.createConfigTab()

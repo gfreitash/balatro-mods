@@ -101,6 +101,11 @@ return {
                 'Ganhe juros quando pular blinds.',
                 'Juros são calculados e concedidos antes de obter a marca'
             },
+            qolb_joker_display_support_label = 'Ativar compatibilidade com o Joker Display',
+            qolb_joker_display_support_info = 'Mostra os valores reformulados dos Curingas do QoL Bundle nas sobreposições do Joker Display. Requer o Joker Display.',
+
+            -- Texto das definições do Joker Display
+            qolb_jd_per_blind = 'Por Blind',
 
             -- Textos espectrais originais (do jogo base)
             sigil_loc_text_original = {

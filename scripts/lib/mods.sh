@@ -989,9 +989,9 @@ mods_migrate_legacy_state() { # MODS_DIR
     return 0
 }
 
-mods_session_stamp_write() { # MODS_DIR SAVE_DIR BACKUP PB_FLAG SF_FLAG SPECS...
-    local mods_dir="$1" save_dir="$2" backup="$3" pb="$4" sf="$5"
-    shift 5
+mods_session_stamp_write() { # MODS_DIR SAVE_DIR BACKUP PB_FLAG SF_FLAG JD_FLAG SPECS...
+    local mods_dir="$1" save_dir="$2" backup="$3" pb="$4" sf="$5" jd="$6"
+    shift 6
     local joined="" s
     for s in "$@"; do
         joined="${joined:+$joined,}$s"
@@ -1004,6 +1004,7 @@ mods_session_stamp_write() { # MODS_DIR SAVE_DIR BACKUP PB_FLAG SF_FLAG SPECS...
         echo "backup=$backup"
         echo "pb=$pb"
         echo "sf=$sf"
+        echo "jd=$jd"
         echo "mods=$joined"
         echo "worktree=$(harness_current_worktree)"
         echo "run_id=${HARNESS_RUN_ID:-}"
@@ -1158,7 +1159,7 @@ mods_setup() {
         log_info "Installed ${specs[$i]} -> Mods/${dests[$i]}"
     done
 
-    mods_session_stamp_write "$mods_dir" "$save_dir" "$backup" "${MODS_PB_FLAG:-0}" "${MODS_SF_FLAG:-0}" "${specs[@]}" || {
+    mods_session_stamp_write "$mods_dir" "$save_dir" "$backup" "${MODS_PB_FLAG:-0}" "${MODS_SF_FLAG:-0}" "${MODS_JD_FLAG:-0}" "${specs[@]}" || {
         log_error "Could not write the session stamp"
         mods_setup_rollback
         return 1

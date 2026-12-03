@@ -5,29 +5,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [1.14.0] - 2026-12-03
 ### Added
 - Joker Display compatibility: when Joker Display is installed, its overlays show QoL Bundle's reworked Joker values for Erosion, Stone Joker, Marble Joker, Loyalty Card, Satellite, Castle, Flower Pot, Séance, Canio, Matador and Mr. Bones. Canio previews the X Mult it will gain from the currently selected face-up face cards and keeps that preview stable while the hand is played; face-down cards are ignored unless Pareidolia makes their face status public, so the preview cannot reveal hidden card identities. Onyx Agate's stale flat-Mult display is suppressed because the rework no longer adds immediate Mult. The integration can be disabled in the config and falls back to the vanilla display for Jokers no longer owned by QoL Bundle.
 - Config options now show a warning when another mod has taken over one of the cards or vouchers controlled by that option.
 
 ### Changed
+- Redesigned the config screen into five tabs matching the README categories — Jokers, Tarot Cards, Spectral Cards, Vouchers and Misc — with subsection filters for Chances & Scaling, Rarity & Cost and Reworks & Buffs in the Jokers tab.
 - Promoted to stable: Easier Space Joker, DNA Uncommon, Pareidolia Common, Matador Rework, Red Card Rework, Bull Buff, Mr. Bones Rework, The Lovers two-card enhancement, Strength two-card rework, spectral created cards having seals, the Planet Merchant/Tycoon rework and the Wraith rework. These now default to on and no longer show the Beta badge. Existing saves keep the value they already stored, so anyone who disabled one of them must re-enable it in the config.
 - Flower Pot wildcard rework is documented as stable. It already defaulted to on and never showed a Beta badge.
+- The Beta badge on config options is now yellow, so it is no longer confused with the orange "requires restart" badge.
 - Marble Joker rework (beta): replaces the X Chips scaling with $2 earned at the end of the round for each Stone card played. Only cards in the played hand count, once per hand (scoring events, retriggers and Stone cards added to the deck are ignored); the tally starts when the Joker is acquired and resets each round. The config option was renamed to Marble Joker Rework and now defaults to off.
 - Satellite Joker rework now also makes Satellite Common rarity and reduces its cost to $5 (was Uncommon, $6).
 - Cloud 9 is now Common rarity while keeping its $7 cost.
-- Reorganized the config menu into five tabs matching the README categories: Jokers, Tarot Cards, Spectral Cards, Vouchers and Misc.
-- Added subsection filters to the Jokers tab for Chances & Scaling, Rarity & Cost and Reworks & Buffs.
 - Added the missing Satellite Joker, Enhanced Magic Trick and New Illusion options to the config menu.
-- Config descriptions use the available width, so most sentences fit on one line in English and Brazilian Portuguese. Paperback-specific text only appears when Paperback is installed.
 - Dynamic tooltips are now applied only while QoL Bundle still owns the reworked content. When another mod takes over, its tooltip is left untouched instead of being replaced by QoL Bundle's text.
 - QoL Bundle now loads at priority 50 (previously 10), so content mods such as Pokermon-Maelmc (priority 20) no longer replace its enabled reworks.
 
 ### Fixed
 - Brazilian Portuguese: Canio now uses its official spelling (the base translation spells it "Caino"), Hit the Road uses the base game name "Cai Fora" in the config menu, and the Strength and Erosion options now consistently use "Reformulação" instead of "Reforma"/"Reformular".
-- Boot-time localization hooks now run even when the intro splash is skipped or an integration test clears the event queue, and the QoL test suite restores tooltip text after playing with forced config values. Running a test pattern no longer leaves reworked Jokers showing their vanilla tooltips in the UI session.
-- Joker Display compatibility: Séance's overlay no longer crashes with `handname 'NULL' not found!` when no hand is highlighted. The `"NULL"` no-hand sentinel and unregistered markers such as `top` are no longer passed to `SMODS.is_poker_hand_visible`.
 - Corrected the Nerf Hanging Chad description to show $7.
-- Hex rework (beta): no longer reverts to vanilla Hex (destroying the other Jokers and applying no Eternal, Perishable or Rental) when Pokermon-Maelmc loads after QoL Bundle.
 - Square Joker: the guaranteed +2 Chips now applies before the per-card +4 bonuses, each bonus is added when its juice event fires and is counted in the current hand's score, debuffed scoring cards no longer roll, and the Joker pulses while exactly four cards are selected.
 
 ## [1.13.2] - 2026-11-28

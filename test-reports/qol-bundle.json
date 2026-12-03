@@ -5,12 +5,12 @@
     "main": {
       "mode": "main",
       "pattern": "riosodu",
-      "generated_at": "2026-12-03T20:00:49Z",
-      "git_head": "1ae19eaa038329af4eadd779f2f4b4d56d6c57bb",
+      "generated_at": "2026-12-03T20:40:31Z",
+      "git_head": "014fb781ad0a5fdf2ad38a049998b5ed45786b4e",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "qol-bundle": "1ea167b7543d89c2b72388e8b700b925540ce1a126ceed54952efc4452922ecd"
+          "qol-bundle": "bd112b62f6fdfb08cb3346b854c29648a3745f107581f87197844975b631e9d0"
         },
         "harness": "ba07a543f1685f4950db0ced4c3fceb487bc30aab50df564675d00f5c167340b"
       },
@@ -57,10 +57,6 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_matador_suppresses_vanilla_payout",
-          "passed": true
-        },
-        {
           "name": "riosodu/qol_bundle/beta_onyx_config",
           "passed": true
         },
@@ -85,11 +81,11 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_caino_joker_main",
+          "name": "riosodu/qol_bundle/strength_raises_lower_rank",
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_flower_pot_vanilla_fallback",
+          "name": "riosodu/qol_bundle/beta_caino_joker_main",
           "passed": true
         },
         {
@@ -105,15 +101,19 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/planet_merchant_context_and_planet_lookup",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/lovers_enhances_two_cards",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/beta_onyx_blueprint_claims",
           "passed": true
         },
         {
           "name": "riosodu/qol_bundle/loader_globals",
-          "passed": true
-        },
-        {
-          "name": "riosodu/qol_bundle/beta_planet_tycoon_half_odds",
           "passed": true
         },
         {
@@ -141,10 +141,6 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_planet_merchant_redeem_replaces_shop_rate",
-          "passed": true
-        },
-        {
           "name": "riosodu/qol_bundle/beta_caino_blueprint_no_op",
           "passed": true
         },
@@ -153,15 +149,15 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_strength_ace_is_highest",
-          "passed": true
-        },
-        {
           "name": "riosodu/qol_bundle/econ_stone_config_and_loc_vars",
           "passed": true
         },
         {
           "name": "riosodu/qol_bundle/econ_htr_return_identity_and_debuff_tick",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/wraith_duplicates_and_perishables",
           "passed": true
         },
         {
@@ -185,6 +181,10 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/strength_requires_two_selected",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/scoring_space_config_when_enabled",
           "passed": true
         },
@@ -201,10 +201,6 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_lovers_enhances_two_cards",
-          "passed": true
-        },
-        {
           "name": "riosodu/qol_bundle/satellite_round_dollars",
           "passed": true
         },
@@ -213,19 +209,11 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_mr_bones_always_saves_and_cripples",
-          "passed": true
-        },
-        {
           "name": "riosodu/qol_bundle/econ_marble_counts_played_stones",
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_planet_merchant_context_and_planet_lookup",
-          "passed": true
-        },
-        {
-          "name": "riosodu/qol_bundle/beta_flower_pot_wild_scoring",
+          "name": "riosodu/qol_bundle/strength_two_cards_config",
           "passed": true
         },
         {
@@ -237,11 +225,23 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/planet_tycoon_replaces_merchant",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/hex_tooltip_names_each_sticker",
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/flower_pot_no_wild_inert",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/rarity_ceremonial_dagger",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/strength_ace_is_highest",
           "passed": true
         },
         {
@@ -269,10 +269,6 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_lovers_two_cards_config",
-          "passed": true
-        },
-        {
           "name": "riosodu/qol_bundle/beta_hex_polychrome_and_sticker_on_one_joker",
           "passed": true
         },
@@ -289,7 +285,7 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_strength_requires_two_selected",
+          "name": "riosodu/qol_bundle/matador_pays_per_boss_hand",
           "passed": true
         },
         {
@@ -313,6 +309,10 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/wraith_accelerates_perishable_timer",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/spec_control_ouija_disabled_vanilla_random",
           "passed": true
         },
@@ -333,6 +333,10 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/planet_merchant_needs_space",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/ownership_matches_boot_state",
           "passed": true
         },
@@ -342,10 +346,6 @@
         },
         {
           "name": "riosodu/qol_bundle/spec_control_ouija_config_and_gate",
-          "passed": true
-        },
-        {
-          "name": "riosodu/qol_bundle/beta_flower_pot_no_wild_inert",
           "passed": true
         },
         {
@@ -361,11 +361,11 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/jd_localization_keys",
+          "name": "riosodu/qol_bundle/planet_tycoon_half_odds",
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_planet_merchant_quarter_odds",
+          "name": "riosodu/qol_bundle/jd_localization_keys",
           "passed": true
         },
         {
@@ -385,6 +385,10 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/scoring_space_disabled_is_noop",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/loader_marble_beta_when_enabled",
           "passed": true
         },
@@ -394,6 +398,10 @@
         },
         {
           "name": "riosodu/qol_bundle/beta_ankh_controller_selects_joker",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/flower_pot_config",
           "passed": true
         },
         {
@@ -410,6 +418,14 @@
         },
         {
           "name": "riosodu/qol_bundle/config_ui_covers_all_toggles",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/bull_three_chips_per_dollar",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/matador_suppresses_vanilla_payout",
           "passed": true
         },
         {
@@ -430,10 +446,6 @@
         },
         {
           "name": "riosodu/qol_bundle/loyalty_integration_single_tick",
-          "passed": true
-        },
-        {
-          "name": "riosodu/qol_bundle/beta_planet_merchant_needs_space",
           "passed": true
         },
         {
@@ -473,23 +485,11 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_planet_merchant_config",
-          "passed": true
-        },
-        {
           "name": "riosodu/qol_bundle/scoring_space_level_up_roll",
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/scoring_space_default_off",
-          "passed": true
-        },
-        {
           "name": "riosodu/qol_bundle/jd_seance_secret_hands",
-          "passed": true
-        },
-        {
-          "name": "riosodu/qol_bundle/beta_bull_three_chips_per_dollar",
           "passed": true
         },
         {
@@ -505,7 +505,7 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_strength_two_cards_config",
+          "name": "riosodu/qol_bundle/flower_pot_wild_scoring",
           "passed": true
         },
         {
@@ -514,10 +514,6 @@
         },
         {
           "name": "riosodu/qol_bundle/regr_wheel_config_live_update",
-          "passed": true
-        },
-        {
-          "name": "riosodu/qol_bundle/beta_wraith_single_joker",
           "passed": true
         },
         {
@@ -545,18 +541,6 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_strength_raises_lower_rank",
-          "passed": true
-        },
-        {
-          "name": "riosodu/qol_bundle/beta_red_card_open_and_skip",
-          "passed": true
-        },
-        {
-          "name": "riosodu/qol_bundle/beta_spectrals_vanilla_adds_no_seals_or_editions",
-          "passed": true
-        },
-        {
           "name": "riosodu/qol_bundle/beta_seance_full_consumables_gate",
           "passed": true
         },
@@ -565,7 +549,15 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/planet_merchant_oops_modifier",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/beta_ankh_requires_selection",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/lovers_two_cards_config",
           "passed": true
         },
         {
@@ -582,6 +574,10 @@
         },
         {
           "name": "riosodu/qol_bundle/interest_below_5",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/lovers_single_card_still_works",
           "passed": true
         },
         {
@@ -602,6 +598,10 @@
         },
         {
           "name": "riosodu/qol_bundle/scoring_eight_ball_consumables_full",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/planet_merchant_config",
           "passed": true
         },
         {
@@ -645,15 +645,15 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/planet_merchant_quarter_odds",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/beta_seance_secret_hand_spawns_spectral",
           "passed": true
         },
         {
           "name": "riosodu/qol_bundle/rarity_mime",
-          "passed": true
-        },
-        {
-          "name": "riosodu/qol_bundle/beta_planet_tycoon_replaces_merchant",
           "passed": true
         },
         {
@@ -689,6 +689,14 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/mr_bones_always_saves_and_cripples",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/red_card_open_and_skip",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/jd_marble_payout_formula",
           "passed": true
         },
@@ -697,7 +705,7 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_wraith_duplicates_and_perishables",
+          "name": "riosodu/qol_bundle/wraith_single_joker",
           "passed": true
         },
         {
@@ -726,6 +734,10 @@
         },
         {
           "name": "riosodu/qol_bundle/interest_runtime_disable",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/planet_merchant_redeem_replaces_shop_rate",
           "passed": true
         },
         {
@@ -762,14 +774,6 @@
         },
         {
           "name": "riosodu/qol_bundle/ankh_tooltip_uses_sticker_colours",
-          "passed": true
-        },
-        {
-          "name": "riosodu/qol_bundle/beta_planet_merchant_oops_modifier",
-          "passed": true
-        },
-        {
-          "name": "riosodu/qol_bundle/beta_matador_pays_per_boss_hand",
           "passed": true
         },
         {
@@ -813,10 +817,6 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_lovers_single_card_still_works",
-          "passed": true
-        },
-        {
           "name": "riosodu/qol_bundle/beta_hex_survives_prototype_rebuild",
           "passed": true
         },
@@ -837,7 +837,7 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_wraith_accelerates_perishable_timer",
+          "name": "riosodu/qol_bundle/spectrals_vanilla_adds_no_seals_or_editions",
           "passed": true
         },
         {
@@ -861,15 +861,15 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_flower_pot_pool_gate",
-          "passed": true
-        },
-        {
-          "name": "riosodu/qol_bundle/beta_flower_pot_config",
+          "name": "riosodu/qol_bundle/flower_pot_pool_gate",
           "passed": true
         },
         {
           "name": "riosodu/qol_bundle/econ_marble_blind_stone_preserved",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/flower_pot_vanilla_fallback",
           "passed": true
         },
         {
@@ -917,12 +917,12 @@
     "pb": {
       "mode": "pb",
       "pattern": "riosodu/pb",
-      "generated_at": "2026-12-03T20:01:20Z",
-      "git_head": "1ae19eaa038329af4eadd779f2f4b4d56d6c57bb",
+      "generated_at": "2026-12-03T20:42:29Z",
+      "git_head": "014fb781ad0a5fdf2ad38a049998b5ed45786b4e",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "qol-bundle": "1ea167b7543d89c2b72388e8b700b925540ce1a126ceed54952efc4452922ecd"
+          "qol-bundle": "bd112b62f6fdfb08cb3346b854c29648a3745f107581f87197844975b631e9d0"
         },
         "harness": "ba07a543f1685f4950db0ced4c3fceb487bc30aab50df564675d00f5c167340b"
       },
@@ -989,12 +989,12 @@
     "sf": {
       "mode": "sf",
       "pattern": "riosodu/sf",
-      "generated_at": "2026-12-03T20:01:42Z",
-      "git_head": "1ae19eaa038329af4eadd779f2f4b4d56d6c57bb",
+      "generated_at": "2026-12-03T20:41:35Z",
+      "git_head": "014fb781ad0a5fdf2ad38a049998b5ed45786b4e",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "qol-bundle": "1ea167b7543d89c2b72388e8b700b925540ce1a126ceed54952efc4452922ecd"
+          "qol-bundle": "bd112b62f6fdfb08cb3346b854c29648a3745f107581f87197844975b631e9d0"
         },
         "harness": "ba07a543f1685f4950db0ced4c3fceb487bc30aab50df564675d00f5c167340b"
       },
@@ -1021,12 +1021,12 @@
     "jd": {
       "mode": "jd",
       "pattern": "riosodu/jd",
-      "generated_at": "2026-12-03T20:02:01Z",
-      "git_head": "1ae19eaa038329af4eadd779f2f4b4d56d6c57bb",
+      "generated_at": "2026-12-03T20:41:56Z",
+      "git_head": "014fb781ad0a5fdf2ad38a049998b5ed45786b4e",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "qol-bundle": "1ea167b7543d89c2b72388e8b700b925540ce1a126ceed54952efc4452922ecd"
+          "qol-bundle": "bd112b62f6fdfb08cb3346b854c29648a3745f107581f87197844975b631e9d0"
         },
         "harness": "ba07a543f1685f4950db0ced4c3fceb487bc30aab50df564675d00f5c167340b"
       },

@@ -24,7 +24,7 @@ Balance and gameplay changes that feels good, configurable per feature. Bad mod 
 - **Erosion X Mult Rework**: Changes Erosion from +4 Mult per card to X0.175 Mult per card below starting amount.
 - **Nerf Hanging Chad**: Makes Hanging Chad joker Uncommon rarity and more expensive (cost $7 instead of $6).
 - **Castle Checkered Reliability**: Castle now counts either Clubs and Spades or Hearts and Diamonds. The suit group follows your deck composition, so suit fixing makes Castle more reliable and the checkered deck always counts the same group. If Paperback mod is installed, light suits or dark suits will be used instead.
-- **Marble Joker Rework** (beta): Marble Joker keeps its original effect and earns $2 at the end of the round for each Stone card played while it is held. Each played Stone counts once (scoring/retriggers and Stone cards added to the deck are ignored), only Stones played after acquiring the Joker count, and the counter resets each round.
+- **Marble Joker Rework** (beta): Marble Joker keeps its original effect and earns $2 at the end of the round for each Stone card played while it is held. Each played Stone counts once (scoring/retriggers and Stone cards added to the deck are ignored).
 - **Stone Joker Mult**: Stone Joker gives +4 Mult for each Stone Card in your full deck instead of +25 Chips.
 - **Seance Rework** (beta): Seance triggers on Straight Flush or any secret hand (including modded ones) and is Rare ($8 instead of $6).
 - **Canio Rework** (beta): Canio destroys played face cards and gains X0.5 Mult per destroyed face card.
@@ -66,8 +66,7 @@ Balance and gameplay changes that feels good, configurable per feature. Bad mod 
 - **Unweighted Base Editions**: Makes Foil, Holo, and Polychrome editions equally likely when rolled, while preserving the original probability of Negative editions.
 - **Interest on Skip**: Gain interest when skipping blinds, calculated and awarded before obtaining the tag.
 - **Paperback Compatibility**: Added compatibility for Paperback mod's Jester of Nihil joker and suit considerations for Smeared Joker.
-- **Joker Display Compatibility**: When [Joker Display](https://github.com/nh6574/JokerDisplay) is installed, its overlays show QoL Bundle's reworked Joker values, including Canio's projected X Mult from the selected face-up face cards (face-down cards are ignored unless Pareidolia makes their face status public; Onyx Agate's stale flat-Mult display is suppressed). The integration can be disabled in the config and automatically falls back to the vanilla display when another mod takes over one of the affected Jokers.
-- **Conflict-aware Tooltips**: Reworked tooltips are only shown while QoL Bundle still controls the card. If another mod takes over the same content, the affected option shows a warning instead of displaying a misleading description.
+- **Joker Display Compatibility**: When [Joker Display](https://github.com/nh6574/JokerDisplay) is installed, its overlays show QoL Bundle's reworked Joker values.
 
 ## Installation
 

@@ -1,7 +1,6 @@
 -- qol-bundle/tests/jokers_beta.lua
--- Beta take_ownership features (mostly default-off): Flower Pot wildcard
--- rework, Seance secret-hand rework, Canio destruction rework, Onyx Agate
--- permanent-Mult rework.
+-- Joker take_ownership overrides: Flower Pot (stable, default on), plus the
+-- beta Seance, Canio and Onyx Agate reworks (default off).
 -- Unit probes run through T.calc; destructive/shop flows get real integration
 -- checks (played-card destruction, shop pool gating, perma_mult persistence).
 
@@ -19,13 +18,13 @@ return function(T)
 
 	-- === Flower Pot (wildcard rework, default on) =========================
 
-	BInt.register_test("riosodu/qol_bundle/beta_flower_pot_config", function(test)
+	BInt.register_test("riosodu/qol_bundle/flower_pot_config", function(test)
 		local g = T.apply_feature("flower_pot_wildcard_enabled", "j_flower_pot", F.get_ownership_joker_flower_pot)
 		test:assert_eq(g.enhancement_gate, "m_wild", "Flower Pot should be shop-gated on Wild Cards")
 		test:assert_eq(g.config.extra, 3, "the X mult should stay at the vanilla X3")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_flower_pot_wild_scoring", function(test)
+	BInt.register_test("riosodu/qol_bundle/flower_pot_wild_scoring", function(test)
 		T.apply_feature("flower_pot_wildcard_enabled", "j_flower_pot", F.get_ownership_joker_flower_pot)
 		T.start_run(test, "QOL_BETA_FP_1", 1)
 		test:select_blind():assert()
@@ -41,7 +40,7 @@ return function(T)
 		test:assert_true(math.abs(eval.Xmult_mod - 3) < 1e-9, "the wildcard trigger should give X3")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_flower_pot_no_wild_inert", function(test)
+	BInt.register_test("riosodu/qol_bundle/flower_pot_no_wild_inert", function(test)
 		T.apply_feature("flower_pot_wildcard_enabled", "j_flower_pot", F.get_ownership_joker_flower_pot)
 		T.start_run(test, "QOL_BETA_FP_2", 1)
 		test:select_blind():assert()
@@ -54,7 +53,7 @@ return function(T)
 		test:assert_true(eval == nil, "two suits with no Wild Card should stay inert")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_flower_pot_vanilla_fallback", function(test)
+	BInt.register_test("riosodu/qol_bundle/flower_pot_vanilla_fallback", function(test)
 		T.apply_feature("flower_pot_wildcard_enabled", "j_flower_pot", F.get_ownership_joker_flower_pot)
 		T.start_run(test, "QOL_BETA_FP_3", 1)
 		test:select_blind():assert()
@@ -72,7 +71,7 @@ return function(T)
 		test:assert_true(math.abs(eval.Xmult_mod - 3) < 1e-9, "the vanilla fallback should give X3")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_flower_pot_pool_gate", function(test)
+	BInt.register_test("riosodu/qol_bundle/flower_pot_pool_gate", function(test)
 		T.apply_feature("flower_pot_wildcard_enabled", "j_flower_pot", F.get_ownership_joker_flower_pot)
 		T.start_run(test, "QOL_BETA_FP_4", 1)
 
@@ -387,7 +386,7 @@ return function(T)
 		return G.jokers.cards[1]
 	end
 
-	BInt.register_test("riosodu/qol_bundle/beta_matador_pays_per_boss_hand", function(test)
+	BInt.register_test("riosodu/qol_bundle/matador_pays_per_boss_hand", function(test)
 		local matador = matador_setup(test, "QOL_BETA_MATADOR_1")
 
 		local was_boss = G.GAME.blind.boss
@@ -404,7 +403,7 @@ return function(T)
 		test:assert_true(non_boss_bonus == nil, "non-Boss blinds must not pay")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_matador_suppresses_vanilla_payout", function(test)
+	BInt.register_test("riosodu/qol_bundle/matador_suppresses_vanilla_payout", function(test)
 		local matador = matador_setup(test, "QOL_BETA_MATADOR_2")
 		local eval = T.calc(matador, { debuffed_hand = true })
 		test:assert_true(eval ~= nil and next(eval) == nil,
@@ -421,7 +420,7 @@ return function(T)
 		return G.jokers.cards[1]
 	end
 
-	BInt.register_test("riosodu/qol_bundle/beta_red_card_open_and_skip", function(test)
+	BInt.register_test("riosodu/qol_bundle/red_card_open_and_skip", function(test)
 		local red = red_card_setup(test, "QOL_BETA_RED_1")
 		test:assert_eq(red.ability.mult, 0, "precondition: no Mult yet")
 
@@ -442,7 +441,7 @@ return function(T)
 
 	-- === Bull (beta): +3 Chips per $ ======================================
 
-	BInt.register_test("riosodu/qol_bundle/beta_bull_three_chips_per_dollar", function(test)
+	BInt.register_test("riosodu/qol_bundle/bull_three_chips_per_dollar", function(test)
 		T.apply_feature("bull_buff_enabled", "j_bull", F.get_ownership_joker_bull)
 		T.start_run(test, "QOL_BETA_BULL_1", 1)
 		test:select_blind():assert()
@@ -458,7 +457,7 @@ return function(T)
 
 	-- === Mr. Bones (beta): always saves, then cripples the run ============
 
-	BInt.register_test("riosodu/qol_bundle/beta_mr_bones_always_saves_and_cripples", function(test)
+	BInt.register_test("riosodu/qol_bundle/mr_bones_always_saves_and_cripples", function(test)
 		T.apply_feature("mr_bones_rework_enabled", "j_mr_bones", F.get_ownership_joker_mr_bones)
 		T.start_run(test, "QOL_BETA_BONES_1", 1)
 		test:select_blind():assert()

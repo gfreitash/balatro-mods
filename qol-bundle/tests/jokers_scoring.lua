@@ -226,8 +226,10 @@ return function(T)
 
 	-- === Space Joker ======================================================
 
-	BInt.register_test("riosodu/qol_bundle/scoring_space_default_off", function(test)
-		test:assert_false(QOL_BUNDLE.config.space_joker_enabled, "Space Joker should default to off")
+	BInt.register_test("riosodu/qol_bundle/scoring_space_disabled_is_noop", function(test)
+		test:assert_true(QOL_BUNDLE.config.space_joker_enabled, "Space Joker should default to on")
+		-- The feature is on by default now, so pin it off for the no-op check.
+		T.set_config({ space_joker_enabled = false })
 		local center = G.P_CENTERS.j_space
 		local before = center.config
 		F.get_ownership_joker_space()

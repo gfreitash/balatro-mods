@@ -53,17 +53,17 @@ return function(T)
 		test:assert_eq(g.cost, 7, "Hanging Chad should cost $7")
 	end)
 
-	-- Same take_ownership, but beta (default-off) features: the gating is
-	-- covered by loader_default_off_gating; here they are explicitly enabled.
+	-- Same take_ownership, now stable (default-on) features: the disabled path
+	-- is covered by loader_default_off_gating; here they are explicitly enabled.
 	BInt.register_test("riosodu/qol_bundle/rarity_dna_when_enabled", function(test)
-		test:assert_false(QOL_BUNDLE.config.dna_uncommon_enabled, "DNA should default to off")
+		test:assert_true(QOL_BUNDLE.config.dna_uncommon_enabled, "DNA should default to on")
 		local g = T.apply_feature("dna_uncommon_enabled", "j_dna", F.get_ownership_joker_dna)
 		test:assert_eq(g.rarity, 2, "DNA should become Uncommon")
 		test:assert_eq(g.cost, 6, "DNA should become cheaper")
 	end)
 
 	BInt.register_test("riosodu/qol_bundle/rarity_pareidolia_when_enabled", function(test)
-		test:assert_false(QOL_BUNDLE.config.pareidolia_common_enabled, "Pareidolia should default to off")
+		test:assert_true(QOL_BUNDLE.config.pareidolia_common_enabled, "Pareidolia should default to on")
 		local g = T.apply_feature("pareidolia_common_enabled", "j_pareidolia", F.get_ownership_joker_pareidolia)
 		test:assert_eq(g.rarity, 1, "Pareidolia should become Common")
 		test:assert_eq(g.cost, 4, "Pareidolia should become cheaper")

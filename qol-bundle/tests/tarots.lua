@@ -1,5 +1,5 @@
 -- qol-bundle/tests/tarots.lua
--- Tarot reworks (beta, default off): The Lovers enhances up to two selected
+-- Tarot reworks (default on): The Lovers enhances up to two selected
 -- cards, and Strength requires two cards and equalizes their ranks.
 
 return function(T)
@@ -12,13 +12,13 @@ return function(T)
 		test:spawn_consumable("c_lovers"):assert()
 	end
 
-	BInt.register_test("riosodu/qol_bundle/beta_lovers_two_cards_config", function(test)
+	BInt.register_test("riosodu/qol_bundle/lovers_two_cards_config", function(test)
 		lovers_setup(test, "QOL_BETA_LOVERS_1")
 		test:assert_eq(G.P_CENTERS.c_lovers.config.max_highlighted, 2,
 			"The Lovers should allow two highlighted cards")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_lovers_enhances_two_cards", function(test)
+	BInt.register_test("riosodu/qol_bundle/lovers_enhances_two_cards", function(test)
 		lovers_setup(test, "QOL_BETA_LOVERS_2")
 		local first = T.force_card(1, "S_7")
 		local second = T.force_card(2, "H_2")
@@ -30,7 +30,7 @@ return function(T)
 		end, 10, "both selected cards should become Wild Cards")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_lovers_single_card_still_works", function(test)
+	BInt.register_test("riosodu/qol_bundle/lovers_single_card_still_works", function(test)
 		lovers_setup(test, "QOL_BETA_LOVERS_3")
 		local first = T.force_card(1, "S_7")
 
@@ -50,9 +50,9 @@ return function(T)
 		test:spawn_consumable("c_strength"):assert()
 	end
 
-	BInt.register_test("riosodu/qol_bundle/beta_strength_two_cards_config", function(test)
-		test:assert_false(QOL_BUNDLE.config.strength_two_cards_enabled,
-			"the Strength rework should default to off")
+	BInt.register_test("riosodu/qol_bundle/strength_two_cards_config", function(test)
+		test:assert_true(QOL_BUNDLE.config.strength_two_cards_enabled,
+			"the Strength rework should default to on")
 		strength_setup(test, "QOL_BETA_STR_0")
 		test:assert_eq(G.P_CENTERS.c_strength.config.max_highlighted, 2,
 			"Strength should allow exactly two highlighted cards")
@@ -60,7 +60,7 @@ return function(T)
 			"Strength should require two highlighted cards")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_strength_raises_lower_rank", function(test)
+	BInt.register_test("riosodu/qol_bundle/strength_raises_lower_rank", function(test)
 		strength_setup(test, "QOL_BETA_STR_1")
 		local low = T.force_card(1, "S_7")
 		local high = T.force_card(2, "H_K")
@@ -75,7 +75,7 @@ return function(T)
 		test:assert_eq(high.base.value, high_value, "the higher card should not change")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_strength_ace_is_highest", function(test)
+	BInt.register_test("riosodu/qol_bundle/strength_ace_is_highest", function(test)
 		strength_setup(test, "QOL_BETA_STR_2")
 		local low = T.force_card(1, "S_2")
 		local high = T.force_card(2, "H_A")
@@ -88,7 +88,7 @@ return function(T)
 		test:assert_eq(high.base.value, "Ace", "the Ace should not change")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_strength_requires_two_selected", function(test)
+	BInt.register_test("riosodu/qol_bundle/strength_requires_two_selected", function(test)
 		strength_setup(test, "QOL_BETA_STR_3")
 		local strength = G.consumeables.cards[1]
 		T.force_card(1, "S_7")

@@ -51,9 +51,9 @@ return function(T)
 		return seal, edition, enhanced
 	end
 
-	BInt.register_test("riosodu/qol_bundle/beta_spectrals_vanilla_adds_no_seals_or_editions", function(test)
-		test:assert_false(QOL_BUNDLE.config.spectral_seal_clip_enabled,
-			"the seal/clip feature must be off for this baseline check")
+	BInt.register_test("riosodu/qol_bundle/spectrals_vanilla_adds_no_seals_or_editions", function(test)
+		-- Vanilla baseline: pin the feature off so the intent stays explicit.
+		T.set_config({ spectral_seal_clip_enabled = false })
 		T.start_run(test, "QOL_SPECTRAL_BASELINE_1", 1)
 		test:select_blind():assert()
 

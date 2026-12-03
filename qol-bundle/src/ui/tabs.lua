@@ -150,7 +150,6 @@ local JOKER_OPTIONS = {
                 }),
             }),
             toggle("space_joker_enabled", {
-                beta = true,
                 cycle = option_cycle({
                     options = { 1, 2, 3, 4 },
                     callback = "qol_bundle_space_joker_callback",
@@ -180,8 +179,8 @@ local JOKER_OPTIONS = {
         options = {
             toggle("baron_uncommon_enabled"),
             toggle("mime_rare_enabled"),
-            toggle("dna_uncommon_enabled", { beta = true }),
-            toggle("pareidolia_common_enabled", { beta = true }),
+            toggle("dna_uncommon_enabled"),
+            toggle("pareidolia_common_enabled"),
             toggle("ceremonial_dagger_common_enabled"),
             toggle("mail_in_rebate_uncommon_enabled"),
             toggle("cloud_9_common_enabled"),
@@ -205,10 +204,10 @@ local JOKER_OPTIONS = {
             toggle("seance_rework_enabled", { beta = true }),
             toggle("caino_rework_enabled", { beta = true }),
             toggle("onyx_agate_enabled", { beta = true }),
-            toggle("matador_rework_enabled", { beta = true }),
-            toggle("red_card_rework_enabled", { beta = true }),
-            toggle("bull_buff_enabled", { beta = true }),
-            toggle("mr_bones_rework_enabled", { beta = true }),
+            toggle("matador_rework_enabled"),
+            toggle("red_card_rework_enabled"),
+            toggle("bull_buff_enabled"),
+            toggle("mr_bones_rework_enabled"),
         },
     },
 }
@@ -237,8 +236,8 @@ QOL_BUNDLE.UI.config_tabs = {
                             colour = G.C.RED,
                         }),
                     }),
-                    toggle("lovers_two_cards_enabled", { beta = true }),
-                    toggle("strength_two_cards_enabled", { beta = true }),
+                    toggle("lovers_two_cards_enabled"),
+                    toggle("strength_two_cards_enabled"),
                 },
             },
         },
@@ -252,10 +251,9 @@ QOL_BUNDLE.UI.config_tabs = {
                     toggle("sigil_control_enabled"),
                     toggle("ouija_control_enabled"),
                     toggle("spectral_seal_clip_enabled", {
-                        beta = true,
                         info_paperback = "qolb_spectral_seal_clip_info_paperback",
                     }),
-                    toggle("wraith_rework_enabled", { beta = true }),
+                    toggle("wraith_rework_enabled"),
                     toggle("ankh_rework_enabled", { beta = true }),
                     toggle("hex_rework_enabled", { beta = true }),
                 },
@@ -268,7 +266,7 @@ QOL_BUNDLE.UI.config_tabs = {
         sections = {
             {
                 options = {
-                    toggle("planet_merchant_rework_enabled", { beta = true }),
+                    toggle("planet_merchant_rework_enabled"),
                     toggle("enhanced_magic_trick_enabled", {
                         info_paperback = "qolb_enhanced_magic_trick_info_paperback",
                     }),

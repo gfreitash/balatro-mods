@@ -70,7 +70,7 @@ return {
   eight_ball_joker_enabled = true,  -- Enable/disable 8 Ball Joker chance modification
   eight_ball_joker_value = 3,       -- 8 Ball Joker extra value (1-4)
 
-  space_joker_enabled = false,      -- Enable/disable Space Joker chance modification (beta)
+  space_joker_enabled = true,       -- Enable/disable Space Joker chance modification
   space_joker_value = 3,            -- Space Joker extra value (1-4)
 
   steel_joker_enabled = false,      -- Enable/disable Steel Joker buff (beta)
@@ -82,8 +82,8 @@ return {
   baron_uncommon_enabled = true, -- Enable/disable making Baron joker Uncommon with cheaper price
   mime_rare_enabled = true,      -- Enable/disable making Mime joker Rare with higher price
 
-  dna_uncommon_enabled = false,   -- Enable/disable making DNA joker Uncommon with cheaper price (beta)
-  pareidolia_common_enabled = false, -- Enable/disable making Pareidolia joker Common with cheaper price (beta)
+  dna_uncommon_enabled = true,    -- Enable/disable making DNA joker Uncommon with cheaper price
+  pareidolia_common_enabled = true, -- Enable/disable making Pareidolia joker Common with cheaper price
 
   cloud_9_common_enabled = true, -- Enable/disable making Cloud 9 joker Common while keeping its price
 
@@ -94,7 +94,7 @@ return {
   sigil_control_enabled = true,   -- Enable/disable controlled Sigil spectral card using selected card's suit
   ouija_control_enabled = true,    -- Enable/disable controlled Ouija spectral card using selected card's rank
 
-  spectral_seal_clip_enabled = false, -- Enable/disable Familiar/Grim/Incantation created cards having seals and paper clips (beta)
+  spectral_seal_clip_enabled = true, -- Enable/disable Familiar/Grim/Incantation created cards having seals and paper clips
 
   loyalty_card_scaling_enabled = false, -- Enable/disable Loyalty Card scaling mode (beta)
 
@@ -118,21 +118,23 @@ return {
 
   stone_joker_mult_enabled = true, -- Enable/disable Stone Joker giving Mult per Stone card in deck
 
-  -- Beta features (disabled by default, marked in the config menu)
+  -- Recently promoted from beta (on by default)
+  planet_merchant_rework_enabled = true, -- Enable/disable Planet Merchant/Tycoon creating the played hand's Planet card
+  wraith_rework_enabled = true, -- Enable/disable Wraith duplicating a Joker and making the others Perishable
+  lovers_two_cards_enabled = true, -- Enable/disable The Lovers enhancing up to two cards
+  strength_two_cards_enabled = true, -- Enable/disable Strength requiring two cards and equalizing their ranks
+  matador_rework_enabled = true, -- Enable/disable Matador paying $5 per hand during a Boss Blind
+  red_card_rework_enabled = true, -- Enable/disable Red Card gaining Mult from opened and skipped Booster Packs
+  bull_buff_enabled = true, -- Enable/disable Bull giving +3 Chips per dollar
+  mr_bones_rework_enabled = true, -- Enable/disable Mr. Bones always saving and crippling the run
+
+  -- Beta reworks (disabled by default, marked in the config menu)
   marble_joker_rework_enabled = false, -- Enable/disable Marble Joker earning $2 at end of round per Stone card played (beta)
   seance_rework_enabled = false, -- Enable/disable Seance triggering on secret hands and being Rare (beta)
   caino_rework_enabled = false,  -- Enable/disable Canio destroying played face cards and scaling per destroyed face card (beta)
   onyx_agate_enabled = false,    -- Enable/disable Onyx Agate making Club cards permanently gain Mult when scored (beta)
-  planet_merchant_rework_enabled = false, -- Enable/disable Planet Merchant/Tycoon creating the played hand's Planet card (beta)
-  wraith_rework_enabled = false, -- Enable/disable Wraith duplicating a Joker and making the others Perishable (beta)
   ankh_rework_enabled = false, -- Enable/disable Ankh removing Eternal, Perishable and Rental stickers from the selected Joker and making two random Jokers Eternal (beta)
-  lovers_two_cards_enabled = false, -- Enable/disable The Lovers enhancing up to two cards (beta)
-  strength_two_cards_enabled = false, -- Enable/disable Strength requiring two cards and equalizing their ranks (beta)
   hex_rework_enabled = false, -- Enable/disable Hex adding Polychrome and an Eternal, Perishable or Rental to one Joker (beta)
-  matador_rework_enabled = false, -- Enable/disable Matador paying $5 per hand during a Boss Blind (beta)
-  red_card_rework_enabled = false, -- Enable/disable Red Card gaining Mult from opened and skipped Booster Packs (beta)
-  bull_buff_enabled = false, -- Enable/disable Bull giving +3 Chips per dollar (beta)
-  mr_bones_rework_enabled = false, -- Enable/disable Mr. Bones always saving and crippling the run (beta)
 
   yorick_multiplier_enabled = true, -- Enable/disable Yorick multiplier modification
   yorick_multiplier_value = 1.23,   -- Multiplier value per 23 cards discarded (default 1.23)

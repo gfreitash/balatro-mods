@@ -1,5 +1,5 @@
 -- qol-bundle/tests/vouchers.lua
--- Voucher rework tests: Planet Merchant / Planet Tycoon (beta, default off).
+-- Voucher rework tests: Planet Merchant / Planet Tycoon (default on).
 --
 -- The rework replaces the vouchers' vanilla shop-rate bonus with a chance to
 -- create the played hand's equivalent Planet card (Merchant 1 in 4, Tycoon
@@ -45,9 +45,9 @@ return function(T)
 		end
 	end
 
-	BInt.register_test("riosodu/qol_bundle/beta_planet_merchant_config", function(test)
-		test:assert_false(QOL_BUNDLE.config.planet_merchant_rework_enabled,
-			"the Planet Merchant rework should default to off")
+	BInt.register_test("riosodu/qol_bundle/planet_merchant_config", function(test)
+		test:assert_true(QOL_BUNDLE.config.planet_merchant_rework_enabled,
+			"the Planet Merchant rework should default to on")
 		test:assert_true(localize('v_planet_merchant_modified') ~= 'ERROR',
 			"the reworked tooltip localization must exist")
 
@@ -65,7 +65,7 @@ return function(T)
 		test:assert_eq(tycoon.config.extra_disp, 2, "Planet Tycoon's tooltip should show 1 in 2")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_planet_merchant_redeem_replaces_shop_rate", function(test)
+	BInt.register_test("riosodu/qol_bundle/planet_merchant_redeem_replaces_shop_rate", function(test)
 		T.apply_feature("planet_merchant_rework_enabled", "v_planet_merchant",
 			F.get_ownership_voucher_planet_merchant)
 		T.start_run(test, "QOL_BETA_PLANET_REDEEM_1", 1)
@@ -78,7 +78,7 @@ return function(T)
 			"the vanilla 'planets appear more often' effect must be replaced")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_planet_merchant_quarter_odds", function(test)
+	BInt.register_test("riosodu/qol_bundle/planet_merchant_quarter_odds", function(test)
 		planet_setup(test, "QOL_BETA_PLANET_1")
 		local merchant = add_voucher("v_planet_merchant")
 		local before = #G.consumeables.cards
@@ -99,7 +99,7 @@ return function(T)
 		test:assert_eq(last_planet_key(), "c_mars", "Four of a Kind should create Mars")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_planet_tycoon_half_odds", function(test)
+	BInt.register_test("riosodu/qol_bundle/planet_tycoon_half_odds", function(test)
 		planet_setup(test, "QOL_BETA_PLANET_2")
 		add_voucher("v_planet_merchant")
 		local tycoon = add_voucher("v_planet_tycoon")
@@ -115,7 +115,7 @@ return function(T)
 		test:assert_eq(last_planet_key(), "c_mercury", "Pair should create Mercury")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_planet_tycoon_replaces_merchant", function(test)
+	BInt.register_test("riosodu/qol_bundle/planet_tycoon_replaces_merchant", function(test)
 		planet_setup(test, "QOL_BETA_PLANET_3")
 		local merchant = add_voucher("v_planet_merchant")
 		local tycoon = add_voucher("v_planet_tycoon")
@@ -137,7 +137,7 @@ return function(T)
 		test:assert_eq(last_planet_key(), "c_jupiter", "Flush should create Jupiter")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_planet_merchant_oops_modifier", function(test)
+	BInt.register_test("riosodu/qol_bundle/planet_merchant_oops_modifier", function(test)
 		planet_setup(test, "QOL_BETA_PLANET_4")
 		local merchant = add_voucher("v_planet_merchant")
 		test:spawn_joker("j_oops"):assert()
@@ -153,7 +153,7 @@ return function(T)
 		test:assert_eq(last_planet_key(), "c_uranus", "Two Pair should create Uranus")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_planet_merchant_needs_space", function(test)
+	BInt.register_test("riosodu/qol_bundle/planet_merchant_needs_space", function(test)
 		planet_setup(test, "QOL_BETA_PLANET_5")
 		local merchant = add_voucher("v_planet_merchant")
 		while #G.consumeables.cards < G.consumeables.config.card_limit do
@@ -171,7 +171,7 @@ return function(T)
 		test:assert_eq(G.GAME.consumeable_buffer, 0, "the consumable buffer must stay balanced")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_planet_merchant_context_and_planet_lookup", function(test)
+	BInt.register_test("riosodu/qol_bundle/planet_merchant_context_and_planet_lookup", function(test)
 		planet_setup(test, "QOL_BETA_PLANET_6")
 		local merchant = add_voucher("v_planet_merchant")
 		G.consumeables.config.card_limit = 10

@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Config options now show a warning when another mod has taken over one of the cards or vouchers controlled by that option.
 
 ### Changed
+- Promoted to stable: Easier Space Joker, DNA Uncommon, Pareidolia Common, Matador Rework, Red Card Rework, Bull Buff, Mr. Bones Rework, The Lovers two-card enhancement, Strength two-card rework, spectral created cards having seals, the Planet Merchant/Tycoon rework and the Wraith rework. These now default to on and no longer show the Beta badge. Existing saves keep the value they already stored, so anyone who disabled one of them must re-enable it in the config.
+- Flower Pot wildcard rework is documented as stable. It already defaulted to on and never showed a Beta badge.
 - Marble Joker rework (beta): replaces the X Chips scaling with $2 earned at the end of the round for each Stone card played. Only cards in the played hand count, once per hand (scoring events, retriggers and Stone cards added to the deck are ignored); the tally starts when the Joker is acquired and resets each round. The config option was renamed to Marble Joker Rework and now defaults to off.
 - Satellite Joker rework now also makes Satellite Common rarity and reduces its cost to $5 (was Uncommon, $6).
 - Cloud 9 is now Common rarity while keeping its $7 cost.

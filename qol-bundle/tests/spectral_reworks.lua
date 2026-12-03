@@ -1,5 +1,5 @@
 -- qol-bundle/tests/spectral_reworks.lua
--- Wraith / Ankh / Hex beta reworks (all default off).
+-- Wraith (default on) / Ankh and Hex (beta, default off) reworks.
 --
 -- Wraith: duplicates a random Joker and makes every other Joker Perishable
 --         (Eternal Jokers are skipped, money is untouched, no Rare Joker).
@@ -30,7 +30,7 @@ return function(T)
 
 	-- === Wraith ==========================================================
 
-	BInt.register_test("riosodu/qol_bundle/beta_wraith_duplicates_and_perishables", function(test)
+	BInt.register_test("riosodu/qol_bundle/wraith_duplicates_and_perishables", function(test)
 		setup(test, "QOL_BETA_WRAITH_1", "wraith_rework_enabled", "c_wraith",
 			F.get_ownership_spectral_wraith)
 		test:spawn_joker("j_joker"):assert()
@@ -67,7 +67,7 @@ return function(T)
 			"a newly Perishable Joker should get a fresh timer")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_wraith_single_joker", function(test)
+	BInt.register_test("riosodu/qol_bundle/wraith_single_joker", function(test)
 		setup(test, "QOL_BETA_WRAITH_2", "wraith_rework_enabled", "c_wraith",
 			F.get_ownership_spectral_wraith)
 		test:spawn_joker("j_joker"):assert()
@@ -85,7 +85,7 @@ return function(T)
 			"the copy must not become Perishable")
 	end)
 
-	BInt.register_test("riosodu/qol_bundle/beta_wraith_accelerates_perishable_timer", function(test)
+	BInt.register_test("riosodu/qol_bundle/wraith_accelerates_perishable_timer", function(test)
 		setup(test, "QOL_BETA_WRAITH_TIMER", "wraith_rework_enabled", "c_wraith",
 			F.get_ownership_spectral_wraith)
 		test:spawn_joker("j_joker"):assert()

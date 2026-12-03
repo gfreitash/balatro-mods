@@ -96,26 +96,14 @@ return function(T)
 	-- check is a before/after comparison of the center fields.
 	BInt.register_test("riosodu/qol_bundle/loader_default_off_gating", function(test)
 		for _, key in ipairs({
-			"space_joker_enabled",
 			"steel_joker_enabled",
-			"dna_uncommon_enabled",
-			"pareidolia_common_enabled",
 			"loyalty_card_scaling_enabled",
 			"marble_joker_rework_enabled",
 			"seance_rework_enabled",
 			"caino_rework_enabled",
 			"onyx_agate_enabled",
-			"planet_merchant_rework_enabled",
-			"wraith_rework_enabled",
 			"ankh_rework_enabled",
-			"lovers_two_cards_enabled",
-			"strength_two_cards_enabled",
 			"hex_rework_enabled",
-			"matador_rework_enabled",
-			"red_card_rework_enabled",
-			"bull_buff_enabled",
-			"mr_bones_rework_enabled",
-			"spectral_seal_clip_enabled",
 			"unweighted_editions_enabled",
 		}) do
 			test:assert_false(QOL_BUNDLE.config[key], key .. " should default to false")

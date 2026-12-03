@@ -141,6 +141,55 @@ local function flower_pot_suits(scoring_hand)
     return suits
 end
 
+-- Cards move from G.hand.highlighted to G.play one at a time. Definitions that
+-- need the current hand must read both areas, deduplicated by card identity, so
+-- they do not briefly see a partial hand during the transition.
+local function selected_cards()
+    local seen = {}
+    local cards = {}
+
+    local function add(list)
+        for _, card in ipairs(list or {}) do
+            if card and not seen[card] then
+                seen[card] = true
+                cards[#cards + 1] = card
+            end
+        end
+    end
+
+    if G.play then add(G.play.cards) end
+    if G.hand then add(G.hand.highlighted) end
+    return cards
+end
+
+-- Canio: the rework destroys every played face card after scoring. Preview the
+-- resulting X Mult while the hand is selected or being played. Face-down cards
+-- are ignored because Card:is_face() reads the hidden rank and counting them
+-- would reveal whether a hidden card is a face card. Pareidolia is the
+-- exception: every card is a face, so a face-down card carries no secret.
+local function pareidolia_active()
+    for _, joker in ipairs((G.jokers and G.jokers.cards) or {}) do
+        if joker and joker.ability and joker.ability.name == "Pareidolia" then
+            return true
+        end
+    end
+    return false
+end
+
+local function selected_face_count()
+    local pareidolia = pareidolia_active()
+    local count = 0
+    for _, played in ipairs(selected_cards()) do
+        if (played.facing ~= "back" or pareidolia)
+            and played:is_face()
+            and not played.destroyed
+            and not played.shattered then
+            count = count + 1
+        end
+    end
+    return count
+end
+
 -- ---------------------------------------------------------------------------
 -- Definition builders
 -- ---------------------------------------------------------------------------
@@ -175,6 +224,72 @@ add_spec("j_erosion", "erosion_xmult_enabled", "j_erosion", function()
             local deck_size = (G.playing_cards and #G.playing_cards) or starting
             local missing = math.max(0, starting - deck_size)
             card.joker_display_values.x_mult = 1 + number(card.ability.extra, 0.175) * missing
+        end,
+    }
+end)
+
+add_spec("j_caino", "caino_rework_enabled", "j_caino", function()
+    return {
+        text = {
+            {
+                border_nodes = {
+                    { text = "X" },
+                    {
+                        ref_table = "card.joker_display_values",
+                        ref_value = "x_mult",
+                        retrigger_type = "exp",
+                    },
+                },
+            },
+        },
+        calc_function = function(card)
+            local current = card.ability.caino_xmult or 1
+            local per_face = number(card.ability.extra, 0.5)
+            card.joker_display_values.x_mult = current + selected_face_count() * per_face
+        end,
+    }
+end)
+
+add_spec("j_square", "square_joker_enabled", "j_square", function()
+    return {
+        text = {
+            { text = "+" },
+            {
+                ref_table = "card.joker_display_values",
+                ref_value = "chips",
+                retrigger_type = "mult",
+            },
+        },
+        text_config = { colour = G.C.CHIPS },
+        reminder_text = {
+            { text = "(" },
+            {
+                ref_table = "card.joker_display_values",
+                ref_value = "active_text",
+            },
+            { text = ")" },
+        },
+        calc_function = function(card)
+            local current = table_number(card.ability.extra, "chips", 0)
+            local chip_mod = table_number(card.ability.extra, "chip_mod", 2)
+            local selected = #selected_cards()
+            local playing = (G.STATES and G.STATE == G.STATES.HAND_PLAYED)
+                or (G.play and next(G.play.cards or {}) ~= nil)
+            local active = selected == 4 and not card.debuff
+            local preview = active and not playing and chip_mod or 0
+
+            card.joker_display_values.chips = current + preview
+            card.joker_display_values.is_active = active
+            card.joker_display_values.active_text = localize(
+                active and "jdis_active" or "jdis_inactive"
+            )
+        end,
+        style_function = function(card, text, reminder_text, extra)
+            if reminder_text and reminder_text.children and reminder_text.children[2] then
+                reminder_text.children[2].config.colour = card.joker_display_values.is_active
+                    and G.C.GREEN
+                    or G.C.UI.TEXT_INACTIVE
+            end
         end,
     }
 end)

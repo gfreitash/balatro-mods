@@ -65,7 +65,7 @@ Balance and gameplay changes that feels good, configurable per feature. Bad mod 
 - **Unweighted Base Editions**: Makes Foil, Holo, and Polychrome editions equally likely when rolled, while preserving the original probability of Negative editions.
 - **Interest on Skip**: Gain interest when skipping blinds, calculated and awarded before obtaining the tag.
 - **Paperback Compatibility**: Added compatibility for Paperback mod's Jester of Nihil joker and suit considerations for Smeared Joker.
-- **Joker Display Compatibility**: When [Joker Display](https://github.com/nh6574/JokerDisplay) is installed, its overlays show QoL Bundle's reworked Joker values (and suppress Onyx Agate's stale flat-Mult display). The integration can be disabled in the config and automatically falls back to the vanilla display when another mod takes over one of the affected Jokers.
+- **Joker Display Compatibility**: When [Joker Display](https://github.com/nh6574/JokerDisplay) is installed, its overlays show QoL Bundle's reworked Joker values, including Canio's projected X Mult from the selected face-up face cards (face-down cards are ignored unless Pareidolia makes their face status public; Onyx Agate's stale flat-Mult display is suppressed). The integration can be disabled in the config and automatically falls back to the vanilla display when another mod takes over one of the affected Jokers.
 - **Conflict-aware Tooltips**: Reworked tooltips are only shown while QoL Bundle still controls the card. If another mod takes over the same content, the affected option shows a warning instead of displaying a misleading description.
 
 ## Installation

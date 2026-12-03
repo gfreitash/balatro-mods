@@ -45,6 +45,16 @@ return function(T)
 		end
 	end
 
+	local function with_state(state, fn)
+		local old_state = G.STATE
+		G.STATE = state
+		local ok, err = pcall(fn)
+		G.STATE = old_state
+		if not ok then
+			error(err)
+		end
+	end
+
 	local function with_deck(starting, deck_size, fn)
 		with_game({ starting_deck_size = starting }, function()
 			local old_deck = G.playing_cards
@@ -88,6 +98,54 @@ return function(T)
 			blind = { boss = boss },
 			current_round = { hands_played = hands_played },
 		}, fn)
+	end
+
+	local function with_selection(play_cards, highlighted, fn)
+		local old_play = G.play
+		local old_hand = G.hand
+		G.play = { cards = play_cards or {} }
+		G.hand = { highlighted = highlighted or {} }
+		local ok, err = pcall(fn)
+		G.play = old_play
+		G.hand = old_hand
+		if not ok then
+			error(err)
+		end
+	end
+
+	local function with_pareidolia(fn)
+		local old_jokers = G.jokers
+		G.jokers = { cards = { { ability = { name = "Pareidolia" } } } }
+		local ok, err = pcall(fn)
+		G.jokers = old_jokers
+		if not ok then
+			error(err)
+		end
+	end
+
+	local function with_facing(card, facing, fn)
+		local old_facing = card.facing
+		local old_sprite_facing = card.sprite_facing
+		card.facing = facing
+		card.sprite_facing = facing
+		local ok, err = pcall(fn)
+		card.facing = old_facing
+		card.sprite_facing = old_sprite_facing
+		if not ok then
+			error(err)
+		end
+	end
+
+	local function fake_face_card(is_face, opts)
+		opts = opts or {}
+		return {
+			is_face = function()
+				return is_face
+			end,
+			facing = opts.facing or "front",
+			destroyed = opts.destroyed,
+			shattered = opts.shattered,
+		}
 	end
 
 	local function fake_playing_card(suit, wild)
@@ -184,6 +242,178 @@ return function(T)
 			calc(legacy)
 			test:assert_true(math.abs(legacy.joker_display_values.x_mult - 29) < 1e-9,
 				"legacy Erosion cards should use their saved per-card value")
+		end)
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/jd_caino_preview", function(test)
+		apply("caino_rework_enabled", "j_caino", F.get_ownership_joker_caino)
+		local jd = new_stub()
+		INT.register(jd)
+		local calc = jd.Definitions.j_caino.calc_function
+
+		local face1 = fake_face_card(true)
+		local face2 = fake_face_card(true)
+		local non_face = fake_face_card(false)
+
+		with_selection({}, { face1, face2, non_face }, function()
+			local card = joker_card(0.5, { caino_xmult = 3 })
+			calc(card)
+			test:assert_true(math.abs(card.joker_display_values.x_mult - 4) < 1e-9,
+				"two selected face cards should preview X4")
+		end)
+
+		with_selection({}, {}, function()
+			local card = joker_card(0.5, { caino_xmult = 3 })
+			calc(card)
+			test:assert_true(math.abs(card.joker_display_values.x_mult - 3) < 1e-9,
+				"no selection should keep the current X")
+		end)
+
+		with_selection({}, { face1, fake_face_card(true, { destroyed = true }), non_face }, function()
+			local card = joker_card(0.5, { caino_xmult = 3 })
+			calc(card)
+			test:assert_true(math.abs(card.joker_display_values.x_mult - 3.5) < 1e-9,
+				"destroyed face cards should not be counted")
+		end)
+
+		with_selection({}, { face1, fake_face_card(true, { shattered = true }) }, function()
+			local card = joker_card(0.5, { caino_xmult = 3 })
+			calc(card)
+			test:assert_true(math.abs(card.joker_display_values.x_mult - 3.5) < 1e-9,
+				"shattered face cards should not be counted")
+		end)
+
+		with_selection({}, { fake_face_card(nil) }, function()
+			local card = joker_card(0.5, { caino_xmult = 3 })
+			calc(card)
+			test:assert_true(math.abs(card.joker_display_values.x_mult - 3) < 1e-9,
+				"debuffed face cards should not be counted")
+		end)
+
+		with_selection({ face1, face2 }, {}, function()
+			local card = joker_card(0.5, { caino_xmult = 3 })
+			calc(card)
+			test:assert_true(math.abs(card.joker_display_values.x_mult - 4) < 1e-9,
+				"played cards should be counted while the hand is in G.play")
+		end)
+
+		with_selection({ face1 }, { face2 }, function()
+			local card = joker_card(0.5, { caino_xmult = 3 })
+			calc(card)
+			test:assert_true(math.abs(card.joker_display_values.x_mult - 4) < 1e-9,
+				"cards split between G.play and the highlighted hand should both count")
+		end)
+
+		with_selection({ face1, face2 }, { face2 }, function()
+			local card = joker_card(0.5, { caino_xmult = 3 })
+			calc(card)
+			test:assert_true(math.abs(card.joker_display_values.x_mult - 4) < 1e-9,
+				"a card present in both areas should only count once")
+		end)
+
+		with_selection({}, { fake_face_card(true, { facing = "back" }) }, function()
+			local card = joker_card(0.5, { caino_xmult = 3 })
+			calc(card)
+			test:assert_true(math.abs(card.joker_display_values.x_mult - 3) < 1e-9,
+				"a face-down card in hand must not reveal whether it is a face")
+		end)
+
+		with_selection({ fake_face_card(true, { facing = "back" }) }, {}, function()
+			local card = joker_card(0.5, { caino_xmult = 3 })
+			calc(card)
+			test:assert_true(math.abs(card.joker_display_values.x_mult - 3) < 1e-9,
+				"a face-down card in play must not reveal whether it is a face")
+		end)
+
+		with_selection({}, { face1, fake_face_card(true, { facing = "back" }) }, function()
+			local card = joker_card(0.5, { caino_xmult = 3 })
+			calc(card)
+			test:assert_true(math.abs(card.joker_display_values.x_mult - 3.5) < 1e-9,
+				"only the visible face should count")
+		end)
+
+		with_pareidolia(function()
+			with_selection({}, { fake_face_card(true, { facing = "back" }) }, function()
+				local card = joker_card(0.5, { caino_xmult = 3 })
+				calc(card)
+				test:assert_true(math.abs(card.joker_display_values.x_mult - 3.5) < 1e-9,
+					"Pareidolia makes a face-down card's face status public")
+			end)
+		end)
+
+		with_selection({}, { face1, face2 }, function()
+			local card = joker_card(1, { caino_xmult = 3 })
+			calc(card)
+			test:assert_true(math.abs(card.joker_display_values.x_mult - 5) < 1e-9,
+				"legacy per-face values should be respected")
+		end)
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/jd_square_preview", function(test)
+		apply("square_joker_enabled", "j_square", F.get_ownership_joker_square)
+		local jd = new_stub()
+		INT.register(jd)
+		local calc = jd.Definitions.j_square.calc_function
+
+		local c1, c2, c3, c4, c5 = {}, {}, {}, {}, {}
+
+		with_state(G.STATES.SELECTING_HAND, function()
+			with_selection({}, { c1, c2, c3, c4 }, function()
+				local card = joker_card({ chips = 10, chip_mod = 2 })
+				calc(card)
+				test:assert_eq(card.joker_display_values.chips, 12,
+					"four selected cards should preview the guaranteed +2")
+				test:assert_true(card.joker_display_values.is_active)
+				test:assert_eq(card.joker_display_values.active_text, localize("jdis_active"))
+			end)
+
+			with_selection({}, { c1, c2, c3 }, function()
+				local card = joker_card({ chips = 10, chip_mod = 2 })
+				calc(card)
+				test:assert_eq(card.joker_display_values.chips, 10)
+				test:assert_false(card.joker_display_values.is_active)
+			end)
+
+			with_selection({}, { c1, c2, c3, c4, c5 }, function()
+				local card = joker_card({ chips = 10, chip_mod = 2 })
+				calc(card)
+				test:assert_eq(card.joker_display_values.chips, 10)
+				test:assert_false(card.joker_display_values.is_active)
+			end)
+
+			with_selection({}, {}, function()
+				local card = joker_card({ chips = 10, chip_mod = 2 })
+				calc(card)
+				test:assert_eq(card.joker_display_values.chips, 10)
+				test:assert_false(card.joker_display_values.is_active)
+			end)
+
+			with_selection({}, { c1, c2, c3, c4 }, function()
+				local card = joker_card({ chips = 10, chip_mod = 2 })
+				card.debuff = true
+				calc(card)
+				test:assert_eq(card.joker_display_values.chips, 10,
+					"a debuffed Square should not preview its gain")
+				test:assert_false(card.joker_display_values.is_active)
+			end)
+		end)
+
+		with_state(G.STATES.HAND_PLAYED, function()
+			with_selection({ c1 }, { c2, c3, c4 }, function()
+				local card = joker_card({ chips = 10, chip_mod = 2 })
+				calc(card)
+				test:assert_eq(card.joker_display_values.chips, 10,
+					"the play transition should show current chips, not the preview")
+				test:assert_true(card.joker_display_values.is_active)
+			end)
+
+			with_selection({ c1, c2, c3, c4 }, {}, function()
+				local card = joker_card({ chips = 12, chip_mod = 2 })
+				calc(card)
+				test:assert_eq(card.joker_display_values.chips, 12,
+					"the applied base gain should be shown during play")
+				test:assert_true(card.joker_display_values.is_active)
+			end)
 		end)
 	end)
 
@@ -466,6 +696,92 @@ return function(T)
 		if not ok then
 			error(err)
 		end
+	end)
+
+	BInt.register_test("riosodu/jd/jd_caino_live_preview", function(test)
+		apply("caino_rework_enabled", "j_caino", F.get_ownership_joker_caino)
+		INT.register(JokerDisplay)
+		T.start_run(test, "QOL_JD_CANIO", 1)
+		test:select_blind():assert()
+		test:spawn_joker("j_caino"):assert()
+
+		local card = G.jokers.cards[1]
+		card.ability.caino_xmult = 3
+		T.force_card(1, "S_K")
+		T.force_card(2, "H_Q")
+		test:highlight({ 1, 2 }):assert()
+		card:update_joker_display(true, true, "joker_display_test")
+		card:calculate_joker_display()
+		test:assert_true(math.abs(card.joker_display_values.x_mult - 4) < 1e-9,
+			"two selected face cards should preview X4")
+
+		with_facing(G.hand.highlighted[1], "back", function()
+			card:calculate_joker_display()
+			test:assert_true(math.abs(card.joker_display_values.x_mult - 3.5) < 1e-9,
+				"a face-down selected card must not count")
+		end)
+		card:calculate_joker_display()
+		test:assert_true(math.abs(card.joker_display_values.x_mult - 4) < 1e-9,
+			"restoring the card should restore the full preview")
+
+		G.hand:unhighlight_all()
+		card:calculate_joker_display()
+		test:assert_true(math.abs(card.joker_display_values.x_mult - 3) < 1e-9,
+			"clearing the selection should restore the current X")
+	end)
+
+	BInt.register_test("riosodu/jd/jd_caino_live_pareidolia", function(test)
+		apply("caino_rework_enabled", "j_caino", F.get_ownership_joker_caino)
+		INT.register(JokerDisplay)
+		T.start_run(test, "QOL_JD_CANIO_PAR", 1)
+		test:select_blind():assert()
+		test:spawn_joker("j_caino"):assert()
+		test:spawn_joker("j_pareidolia"):assert()
+
+		local card = G.jokers.cards[1]
+		card.ability.caino_xmult = 3
+		T.force_card(1, "S_2")
+		T.force_card(2, "H_3")
+		test:highlight({ 1, 2 }):assert()
+		test:assert_true(G.hand.highlighted[1]:is_face(),
+			"Pareidolia should make the hidden 2 a face")
+		test:assert_true(G.hand.highlighted[2]:is_face(),
+			"Pareidolia should make the hidden 3 a face")
+
+		with_facing(G.hand.highlighted[1], "back", function()
+			with_facing(G.hand.highlighted[2], "back", function()
+				card:update_joker_display(true, true, "joker_display_test")
+				card:calculate_joker_display()
+				test:assert_true(math.abs(card.joker_display_values.x_mult - 4) < 1e-9,
+					"Pareidolia should count face-down cards because their face status is public")
+			end)
+		end)
+	end)
+
+	BInt.register_test("riosodu/jd/jd_square_live_preview", function(test)
+		apply("square_joker_enabled", "j_square", F.get_ownership_joker_square)
+		INT.register(JokerDisplay)
+		T.start_run(test, "QOL_JD_SQUARE", 1)
+		test:select_blind():assert()
+		test:spawn_joker("j_square"):assert()
+
+		local card = G.jokers.cards[1]
+		card.ability.extra.chips = 10
+		test:highlight({ 1, 2, 3, 4 }):assert()
+		card:update_joker_display(true, true, "joker_display_test")
+		card:calculate_joker_display()
+		test:assert_eq(card.joker_display_values.chips, 12,
+			"four selected cards should preview the guaranteed +2")
+		test:assert_true(card.joker_display_values.is_active)
+
+		G.hand:unhighlight_all()
+		BInt._wait.for_condition(function()
+			return card.qolb_square_juicing ~= true
+		end, 5, "Timeout waiting for the Square Joker pulse to stop")
+		card:calculate_joker_display()
+		test:assert_eq(card.joker_display_values.chips, 10,
+			"clearing the selection should restore the current chips")
+		test:assert_false(card.joker_display_values.is_active)
 	end)
 
 	BInt.register_test("riosodu/jd/jd_onyx_live_is_empty", function(test)

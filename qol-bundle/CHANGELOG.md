@@ -6,7 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Added
-- Joker Display compatibility: when Joker Display is installed, its overlays show QoL Bundle's reworked Joker values for Erosion, Stone Joker, Marble Joker, Loyalty Card, Satellite, Castle, Flower Pot, Séance, Matador and Mr. Bones. Onyx Agate's stale flat-Mult display is suppressed because the rework no longer adds immediate Mult. The integration can be disabled in the config and falls back to the vanilla display for Jokers no longer owned by QoL Bundle.
+- Joker Display compatibility: when Joker Display is installed, its overlays show QoL Bundle's reworked Joker values for Erosion, Stone Joker, Marble Joker, Loyalty Card, Satellite, Castle, Flower Pot, Séance, Canio, Matador and Mr. Bones. Canio previews the X Mult it will gain from the currently selected face-up face cards and keeps that preview stable while the hand is played; face-down cards are ignored unless Pareidolia makes their face status public, so the preview cannot reveal hidden card identities. Onyx Agate's stale flat-Mult display is suppressed because the rework no longer adds immediate Mult. The integration can be disabled in the config and falls back to the vanilla display for Jokers no longer owned by QoL Bundle.
 - Config options now show a warning when another mod has taken over one of the cards or vouchers controlled by that option.
 
 ### Changed
@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Corrected the Nerf Hanging Chad description to show $7.
 - Hex rework (beta): no longer reverts to vanilla Hex (destroying the other Jokers and applying no Eternal, Perishable or Rental) when Pokermon-Maelmc loads after QoL Bundle.
+- Square Joker: the guaranteed +2 Chips now applies before the per-card +4 bonuses, each bonus is added when its juice event fires and is counted in the current hand's score, debuffed scoring cards no longer roll, and the Joker pulses while exactly four cards are selected.
 
 ## [1.13.2] - 2026-11-28
 ### Changed

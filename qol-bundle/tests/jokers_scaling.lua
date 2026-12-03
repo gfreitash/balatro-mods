@@ -32,8 +32,163 @@ return function(T)
 		T.calc(card, { before = true, cardarea = G.jokers, full_hand = hand, scoring_hand = hand })
 
 		G.GAME.probabilities.normal = prev_normal
+		test:assert_eq(card.ability.extra.chips, 2,
+			"only the guaranteed base gain should be applied immediately")
+		BInt._wait.stable_drain()
 		-- 2 base + 4 successful rolls * 4 bonus
 		test:assert_eq(card.ability.extra.chips, 18, "all four bonus rolls should land")
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/square_score_counts_juice_bonus", function(test)
+		T.apply_feature("square_joker_enabled", "j_square", F.get_ownership_joker_square)
+		T.start_run(test, "QOL_SQ_SCORE", 1)
+		test:select_blind():assert()
+		test:spawn_joker("j_square"):assert()
+
+		local card = G.jokers.cards[1]
+		local prev_normal = G.GAME.probabilities.normal
+		G.GAME.probabilities.normal = 100
+
+		T.force_card(1, "S_2")
+		T.force_card(2, "H_2")
+		T.force_card(3, "D_2")
+		T.force_card(4, "C_2")
+		test:highlight({ 1, 2, 3, 4 }):assert()
+
+		local hand = G.GAME.hands["Four of a Kind"]
+		local card_chips = 0
+		for i = 1, 4 do
+			card_chips = card_chips + G.hand.cards[i]:get_chip_bonus()
+		end
+		local expected_chips = math.floor((hand.chips + card_chips + 18) * hand.mult)
+
+		G.GAME.blind.chips = 1e9
+		test:play_hand():assert()
+		G.GAME.probabilities.normal = prev_normal
+
+		test:assert_eq(card.ability.extra.chips, 18,
+			"the four juice events should add their bonuses to the Joker")
+		test:assert_eq(G.GAME.chips, expected_chips,
+			"the current hand should score the bonuses added by the juice events")
+
+		local eval = T.calc(card, { joker_main = true, cardarea = G.jokers })
+		test:assert_eq(eval.chip_mod, 18,
+			"the pending bonus should not be counted again on the next hand")
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/square_blueprint_score_counts_bonus", function(test)
+		T.apply_feature("square_joker_enabled", "j_square", F.get_ownership_joker_square)
+		T.start_run(test, "QOL_SQ_BP", 1)
+		test:select_blind():assert()
+		test:spawn_joker("j_blueprint"):assert()
+		test:spawn_joker("j_square"):assert()
+
+		local square = G.jokers.cards[2]
+		local prev_normal = G.GAME.probabilities.normal
+		G.GAME.probabilities.normal = 100
+
+		T.force_card(1, "S_2")
+		T.force_card(2, "H_2")
+		T.force_card(3, "D_2")
+		T.force_card(4, "C_2")
+		test:highlight({ 1, 2, 3, 4 }):assert()
+
+		local hand = G.GAME.hands["Four of a Kind"]
+		local card_chips = 0
+		for i = 1, 4 do
+			card_chips = card_chips + G.hand.cards[i]:get_chip_bonus()
+		end
+		-- Blueprint copies the final Square contribution as well.
+		local expected_chips = math.floor((hand.chips + card_chips + 36) * hand.mult)
+
+		G.GAME.blind.chips = 1e9
+		test:play_hand():assert()
+		G.GAME.probabilities.normal = prev_normal
+
+		test:assert_eq(square.ability.extra.chips, 18,
+			"the juice events should add their bonuses to the original Square")
+		test:assert_eq(G.GAME.chips, expected_chips,
+			"Blueprint should copy the current hand's full Square contribution")
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/square_four_cards_non_contiguous_bonus", function(test)
+		T.apply_feature("square_joker_enabled", "j_square", F.get_ownership_joker_square)
+		T.start_run(test, "QOL_SQ_NC", 1)
+		test:select_blind():assert()
+		test:spawn_joker("j_square"):assert()
+
+		local card = G.jokers.cards[1]
+		local hand = { G.hand.cards[1], G.hand.cards[2], G.hand.cards[3], G.hand.cards[4] }
+		local original = SMODS.pseudorandom_probability
+		local calls = 0
+		SMODS.pseudorandom_probability = function()
+			calls = calls + 1
+			return calls == 1 or calls == 4
+		end
+		local ok, err = pcall(function()
+			T.calc(card, { before = true, cardarea = G.jokers, full_hand = hand, scoring_hand = hand })
+		end)
+		SMODS.pseudorandom_probability = original
+		if not ok then
+			error(err)
+		end
+
+		test:assert_eq(calls, 4, "every scoring card should roll")
+		test:assert_eq(card.ability.extra.chips, 2,
+			"the base gain should be applied before the delayed bonuses")
+		BInt._wait.stable_drain()
+		test:assert_eq(card.ability.extra.chips, 10,
+			"both non-contiguous bonuses should add to the current total")
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/square_debuffed_scoring_card_skips_roll", function(test)
+		T.apply_feature("square_joker_enabled", "j_square", F.get_ownership_joker_square)
+		T.start_run(test, "QOL_SQ_DB", 1)
+		test:select_blind():assert()
+		test:spawn_joker("j_square"):assert()
+
+		local card = G.jokers.cards[1]
+		local hand = { G.hand.cards[1], G.hand.cards[2], G.hand.cards[3], G.hand.cards[4] }
+		hand[2].debuff = true
+
+		local original = SMODS.pseudorandom_probability
+		local calls = 0
+		SMODS.pseudorandom_probability = function()
+			calls = calls + 1
+			return false
+		end
+		local ok, err = pcall(function()
+			T.calc(card, { before = true, cardarea = G.jokers, full_hand = hand, scoring_hand = hand })
+		end)
+		SMODS.pseudorandom_probability = original
+		hand[2].debuff = nil
+		if not ok then
+			error(err)
+		end
+
+		test:assert_eq(calls, 3, "a debuffed scoring card should not roll")
+		test:assert_eq(card.ability.extra.chips, 2, "the base gain still applies")
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/square_permanent_juice", function(test)
+		T.apply_feature("square_joker_enabled", "j_square", F.get_ownership_joker_square)
+		T.start_run(test, "QOL_SQ_JUICE", 1)
+		test:select_blind():assert()
+		test:spawn_joker("j_square"):assert()
+
+		local card = G.jokers.cards[1]
+		local center = card.config.center
+		test:highlight({ 1, 2, 3, 4 }):assert()
+		center.update(center, card, 0)
+		test:assert_true(card.qolb_square_juicing == true,
+			"four selected cards should start the permanent juice")
+
+		G.hand:unhighlight_all()
+		BInt._wait.for_condition(function()
+			return card.qolb_square_juicing ~= true
+		end, 5, "Timeout waiting for the Square Joker pulse to stop")
+		test:assert_false(card.qolb_square_juicing == true,
+			"clearing the selection should stop the permanent juice")
 	end)
 
 	BInt.register_test("riosodu/qol_bundle/square_four_cards_no_bonus", function(test)

@@ -563,6 +563,10 @@ return {
     },
     descriptions = {
         Joker = {
+            -- Keep the official name when a base translation misspells it.
+            j_caino = {
+                name = "Canio",
+            },
             j_loyalty_card_scaling = {
                 text = {
                     "Gains {X:red,C:white} X0.5 {} Mult after",

@@ -4,19 +4,19 @@
   "runs": {
     "main": {
       "mode": "main",
-      "pattern": "riosodu/qol_bundle",
-      "generated_at": "2026-12-03T18:57:15Z",
-      "git_head": "b2dc9d78b486af009bc6cc772f42a1c3c47ef3a2",
+      "pattern": "riosodu",
+      "generated_at": "2026-12-03T20:00:49Z",
+      "git_head": "1ae19eaa038329af4eadd779f2f4b4d56d6c57bb",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "qol-bundle": "ae690e53bf21f33aea495bb8f6249d5206b28de5cdc2400a7635328369fd2c2e"
+          "qol-bundle": "1ea167b7543d89c2b72388e8b700b925540ce1a126ceed54952efc4452922ecd"
         },
         "harness": "ba07a543f1685f4950db0ced4c3fceb487bc30aab50df564675d00f5c167340b"
       },
       "totals": {
-        "total": 221,
-        "passed": 221,
+        "total": 223,
+        "passed": 223,
         "failed": 0
       },
       "tests": [
@@ -37,6 +37,10 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/econ_castle_off_shade_no_gain",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/jd_loyalty_formula",
           "passed": true
         },
@@ -46,10 +50,6 @@
         },
         {
           "name": "riosodu/qol_bundle/jd_castle_group",
-          "passed": true
-        },
-        {
-          "name": "riosodu/qol_bundle/econ_castle_off_shade_no_gain",
           "passed": true
         },
         {
@@ -101,6 +101,10 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/game_start_hooks_run_before_tests",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/beta_onyx_blueprint_claims",
           "passed": true
         },
@@ -141,11 +145,11 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/interest_re_enable_idempotent",
+          "name": "riosodu/qol_bundle/beta_caino_blueprint_no_op",
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_caino_blueprint_no_op",
+          "name": "riosodu/qol_bundle/interest_re_enable_idempotent",
           "passed": true
         },
         {
@@ -181,11 +185,11 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/interest_debt_guard",
+          "name": "riosodu/qol_bundle/scoring_space_config_when_enabled",
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/scoring_space_config_when_enabled",
+          "name": "riosodu/qol_bundle/interest_debt_guard",
           "passed": true
         },
         {
@@ -202,6 +206,10 @@
         },
         {
           "name": "riosodu/qol_bundle/satellite_round_dollars",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/pt_br_uses_official_wording",
           "passed": true
         },
         {
@@ -293,15 +301,15 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/econ_marble_ignores_scored_and_added",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/rarity_fortune_teller",
           "passed": true
         },
         {
           "name": "riosodu/qol_bundle/interest_basic_rate",
-          "passed": true
-        },
-        {
-          "name": "riosodu/qol_bundle/econ_marble_ignores_scored_and_added",
           "passed": true
         },
         {
@@ -337,15 +345,15 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/beta_flower_pot_no_wild_inert",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/erosion_xmult_direct",
           "passed": true
         },
         {
           "name": "riosodu/qol_bundle/shop_size_default_is_3",
-          "passed": true
-        },
-        {
-          "name": "riosodu/qol_bundle/beta_flower_pot_no_wild_inert",
           "passed": true
         },
         {
@@ -409,6 +417,10 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/econ_stone_joker_main_mult",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/shop_size_custom_value",
           "passed": true
         },
@@ -418,10 +430,6 @@
         },
         {
           "name": "riosodu/qol_bundle/loyalty_integration_single_tick",
-          "passed": true
-        },
-        {
-          "name": "riosodu/qol_bundle/econ_stone_joker_main_mult",
           "passed": true
         },
         {
@@ -469,15 +477,15 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/scoring_space_level_up_roll",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/scoring_space_default_off",
           "passed": true
         },
         {
           "name": "riosodu/qol_bundle/jd_seance_secret_hands",
-          "passed": true
-        },
-        {
-          "name": "riosodu/qol_bundle/scoring_space_level_up_roll",
           "passed": true
         },
         {
@@ -565,15 +573,15 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/interest_below_5",
-          "passed": true
-        },
-        {
           "name": "riosodu/qol_bundle/scoring_eight_ball_two_eights",
           "passed": true
         },
         {
           "name": "riosodu/qol_bundle/econ_htr_second_discard_re_returns",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/interest_below_5",
           "passed": true
         },
         {
@@ -609,6 +617,10 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/scoring_space_callback_nil_state_safe",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/rarity_mail_in_rebate",
           "passed": true
         },
@@ -617,15 +629,7 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/scoring_space_callback_nil_state_safe",
-          "passed": true
-        },
-        {
           "name": "riosodu/qol_bundle/config_ui_subsections_are_well_formed",
-          "passed": true
-        },
-        {
-          "name": "riosodu/qol_bundle/interest_via_action_with_neutral_tag",
           "passed": true
         },
         {
@@ -633,11 +637,11 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/regr_smeared_shade_matching",
+          "name": "riosodu/qol_bundle/interest_via_action_with_neutral_tag",
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/rarity_mime",
+          "name": "riosodu/qol_bundle/regr_smeared_shade_matching",
           "passed": true
         },
         {
@@ -645,15 +649,19 @@
           "passed": true
         },
         {
+          "name": "riosodu/qol_bundle/rarity_mime",
+          "passed": true
+        },
+        {
           "name": "riosodu/qol_bundle/beta_planet_tycoon_replaces_merchant",
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/yorick_callback_and_respawn",
+          "name": "riosodu/qol_bundle/econ_steel_joker_main_xmult",
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/econ_steel_joker_main_xmult",
+          "name": "riosodu/qol_bundle/yorick_callback_and_respawn",
           "passed": true
         },
         {
@@ -693,11 +701,11 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/ownership_applies_own_tooltip",
+          "name": "riosodu/qol_bundle/econ_stone_no_stones_empty",
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/econ_stone_no_stones_empty",
+          "name": "riosodu/qol_bundle/ownership_applies_own_tooltip",
           "passed": true
         },
         {
@@ -721,7 +729,7 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/ownership_preserves_other_mod_tooltip",
+          "name": "riosodu/qol_bundle/beta_caino_remove_playing_cards_scaling",
           "passed": true
         },
         {
@@ -729,15 +737,15 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_caino_remove_playing_cards_scaling",
-          "passed": true
-        },
-        {
-          "name": "riosodu/qol_bundle/loyalty_config_when_enabled",
+          "name": "riosodu/qol_bundle/ownership_preserves_other_mod_tooltip",
           "passed": true
         },
         {
           "name": "riosodu/qol_bundle/econ_htr_xmult_resets_end_of_round",
+          "passed": true
+        },
+        {
+          "name": "riosodu/qol_bundle/loyalty_config_when_enabled",
           "passed": true
         },
         {
@@ -841,11 +849,11 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/econ_htr_debuffed_jack_no_tick",
+          "name": "riosodu/qol_bundle/scoring_eight_ball_config",
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/scoring_eight_ball_config",
+          "name": "riosodu/qol_bundle/econ_htr_debuffed_jack_no_tick",
           "passed": true
         },
         {
@@ -853,11 +861,11 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_flower_pot_config",
+          "name": "riosodu/qol_bundle/beta_flower_pot_pool_gate",
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_flower_pot_pool_gate",
+          "name": "riosodu/qol_bundle/beta_flower_pot_config",
           "passed": true
         },
         {
@@ -881,11 +889,11 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/ownership_tracks_live_takeover",
+          "name": "riosodu/qol_bundle/beta_seance_straight_flush_single_trigger",
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/beta_seance_straight_flush_single_trigger",
+          "name": "riosodu/qol_bundle/ownership_tracks_live_takeover",
           "passed": true
         },
         {
@@ -893,7 +901,7 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/jd_seance_null_hand_does_not_crash",
+          "name": "riosodu/qol_bundle/scoring_splash_single_card_reset",
           "passed": true
         },
         {
@@ -901,7 +909,7 @@
           "passed": true
         },
         {
-          "name": "riosodu/qol_bundle/scoring_splash_single_card_reset",
+          "name": "riosodu/qol_bundle/jd_seance_null_hand_does_not_crash",
           "passed": true
         }
       ]
@@ -909,12 +917,12 @@
     "pb": {
       "mode": "pb",
       "pattern": "riosodu/pb",
-      "generated_at": "2026-12-03T18:57:43Z",
-      "git_head": "b2dc9d78b486af009bc6cc772f42a1c3c47ef3a2",
+      "generated_at": "2026-12-03T20:01:20Z",
+      "git_head": "1ae19eaa038329af4eadd779f2f4b4d56d6c57bb",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "qol-bundle": "ae690e53bf21f33aea495bb8f6249d5206b28de5cdc2400a7635328369fd2c2e"
+          "qol-bundle": "1ea167b7543d89c2b72388e8b700b925540ce1a126ceed54952efc4452922ecd"
         },
         "harness": "ba07a543f1685f4950db0ced4c3fceb487bc30aab50df564675d00f5c167340b"
       },
@@ -981,12 +989,12 @@
     "sf": {
       "mode": "sf",
       "pattern": "riosodu/sf",
-      "generated_at": "2026-12-03T18:58:07Z",
-      "git_head": "b2dc9d78b486af009bc6cc772f42a1c3c47ef3a2",
+      "generated_at": "2026-12-03T20:01:42Z",
+      "git_head": "1ae19eaa038329af4eadd779f2f4b4d56d6c57bb",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "qol-bundle": "ae690e53bf21f33aea495bb8f6249d5206b28de5cdc2400a7635328369fd2c2e"
+          "qol-bundle": "1ea167b7543d89c2b72388e8b700b925540ce1a126ceed54952efc4452922ecd"
         },
         "harness": "ba07a543f1685f4950db0ced4c3fceb487bc30aab50df564675d00f5c167340b"
       },
@@ -1013,12 +1021,12 @@
     "jd": {
       "mode": "jd",
       "pattern": "riosodu/jd",
-      "generated_at": "2026-12-03T18:58:32Z",
-      "git_head": "b2dc9d78b486af009bc6cc772f42a1c3c47ef3a2",
+      "generated_at": "2026-12-03T20:02:01Z",
+      "git_head": "1ae19eaa038329af4eadd779f2f4b4d56d6c57bb",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "qol-bundle": "ae690e53bf21f33aea495bb8f6249d5206b28de5cdc2400a7635328369fd2c2e"
+          "qol-bundle": "1ea167b7543d89c2b72388e8b700b925540ce1a126ceed54952efc4452922ecd"
         },
         "harness": "ba07a543f1685f4950db0ced4c3fceb487bc30aab50df564675d00f5c167340b"
       },

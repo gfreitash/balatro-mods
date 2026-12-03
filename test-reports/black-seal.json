@@ -5,14 +5,14 @@
     "main": {
       "mode": "main",
       "pattern": "riosodu",
-      "generated_at": "2026-10-22T22:40:06Z",
-      "git_head": "907688f830cef984bac1a1f8129d1b964065cef2",
+      "generated_at": "2026-12-03T20:00:49Z",
+      "git_head": "1ae19eaa038329af4eadd779f2f4b4d56d6c57bb",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "black-seal": "37275959775de60c4fb4d2c31bb08c74746cf5cdb04bb2651f769254f2ee859e"
+          "black-seal": "ffa21e18d49a3af93f31b61b6f23d07376ebf2e6caad72dd1f0172edf579099a"
         },
-        "harness": "cf2a1fd25af2361b9ae0aa1ea077ee579d27b1134193504da07da2a42684f831"
+        "harness": "ba07a543f1685f4950db0ced4c3fceb487bc30aab50df564675d00f5c167340b"
       },
       "totals": {
         "total": 28,
@@ -21,31 +21,23 @@
       },
       "tests": [
         {
-          "name": "riosodu/black_seal/solo_proc_grants_negative",
+          "name": "riosodu/black_seal/ectoplasm_override_requires_single_highlight",
           "passed": true
         },
         {
-          "name": "riosodu/black_seal/no_proc_when_playing_multiple_cards",
+          "name": "riosodu/black_seal/weights_at_100",
           "passed": true
         },
         {
-          "name": "riosodu/black_seal/no_eligible_joker_preserves_seal",
+          "name": "riosodu/black_seal/runtime_config_change_applies_weights",
           "passed": true
         },
         {
-          "name": "riosodu/black_seal/editioned_joker_not_eligible",
+          "name": "riosodu/black_seal/ectoplasm_description_hand_line_toggles",
           "passed": true
         },
         {
-          "name": "riosodu/black_seal/solo_proc_targets_exactly_one_of_many_jokers",
-          "passed": true
-        },
-        {
-          "name": "riosodu/black_seal/proc_removes_deck_and_played_seals",
-          "passed": true
-        },
-        {
-          "name": "riosodu/black_seal/hand_seals_kept_when_keep_enabled",
+          "name": "riosodu/black_seal/weights_at_50",
           "passed": true
         },
         {
@@ -53,11 +45,71 @@
           "passed": true
         },
         {
-          "name": "riosodu/black_seal/debuffed_card_does_not_proc",
+          "name": "riosodu/black_seal/no_eligible_joker_preserves_seal",
+          "passed": true
+        },
+        {
+          "name": "riosodu/black_seal/weights_at_0",
+          "passed": true
+        },
+        {
+          "name": "riosodu/black_seal/ectoplasm_override_reduces_hand_when_disabled",
+          "passed": true
+        },
+        {
+          "name": "riosodu/black_seal/solo_proc_targets_exactly_one_of_many_jokers",
+          "passed": true
+        },
+        {
+          "name": "riosodu/black_seal/no_proc_when_playing_multiple_cards",
+          "passed": true
+        },
+        {
+          "name": "riosodu/black_seal/black_seal_description_matches_keep_config",
+          "passed": true
+        },
+        {
+          "name": "riosodu/black_seal/ectoplasm_override_applies_seal",
+          "passed": true
+        },
+        {
+          "name": "riosodu/black_seal/solo_proc_grants_negative",
+          "passed": true
+        },
+        {
+          "name": "riosodu/black_seal/ecto_minus_stacks_on_second_use",
           "passed": true
         },
         {
           "name": "riosodu/black_seal/solo_unsealed_card_no_proc",
+          "passed": true
+        },
+        {
+          "name": "riosodu/black_seal/retrigger_disabled_single_proc",
+          "passed": true
+        },
+        {
+          "name": "riosodu/black_seal/editioned_joker_not_eligible",
+          "passed": true
+        },
+        {
+          "name": "riosodu/black_seal/weights_scale_other_seals_proportionally",
+          "passed": true
+        },
+        {
+          "name": "riosodu/black_seal/ectoplasm_override_reduces_hand_when_enabled",
+          "passed": true
+        },
+        {
+          "name": "riosodu/black_seal/hand_seals_kept_when_keep_enabled",
+          "passed": true
+        },
+        {
+          "name": "riosodu/black_seal/proc_removes_deck_and_played_seals",
+          "passed": true
+        },
+        {
+          "name": "riosodu/black_seal/ectoplasm_survives_prototype_rebuild",
           "passed": true
         },
         {
@@ -69,67 +121,15 @@
           "passed": true
         },
         {
-          "name": "riosodu/black_seal/retrigger_disabled_single_proc",
-          "passed": true
-        },
-        {
-          "name": "riosodu/black_seal/retrigger_enabled_single_eligible_target",
-          "passed": true
-        },
-        {
-          "name": "riosodu/black_seal/weights_at_0",
-          "passed": true
-        },
-        {
-          "name": "riosodu/black_seal/weights_at_50",
-          "passed": true
-        },
-        {
-          "name": "riosodu/black_seal/weights_at_100",
-          "passed": true
-        },
-        {
-          "name": "riosodu/black_seal/weights_scale_other_seals_proportionally",
-          "passed": true
-        },
-        {
-          "name": "riosodu/black_seal/runtime_config_change_applies_weights",
-          "passed": true
-        },
-        {
-          "name": "riosodu/black_seal/ectoplasm_override_applies_seal",
-          "passed": true
-        },
-        {
-          "name": "riosodu/black_seal/ectoplasm_override_reduces_hand_when_enabled",
-          "passed": true
-        },
-        {
-          "name": "riosodu/black_seal/ectoplasm_override_reduces_hand_when_disabled",
-          "passed": true
-        },
-        {
           "name": "riosodu/black_seal/ectoplasm_vanilla_when_override_disabled",
           "passed": true
         },
         {
-          "name": "riosodu/black_seal/ectoplasm_override_requires_single_highlight",
+          "name": "riosodu/black_seal/debuffed_card_does_not_proc",
           "passed": true
         },
         {
-          "name": "riosodu/black_seal/ecto_minus_stacks_on_second_use",
-          "passed": true
-        },
-        {
-          "name": "riosodu/black_seal/ectoplasm_survives_prototype_rebuild",
-          "passed": true
-        },
-        {
-          "name": "riosodu/black_seal/black_seal_description_matches_keep_config",
-          "passed": true
-        },
-        {
-          "name": "riosodu/black_seal/ectoplasm_description_hand_line_toggles",
+          "name": "riosodu/black_seal/retrigger_enabled_single_eligible_target",
           "passed": true
         }
       ]

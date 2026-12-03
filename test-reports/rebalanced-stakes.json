@@ -5,14 +5,14 @@
     "main": {
       "mode": "main",
       "pattern": "riosodu",
-      "generated_at": "2026-10-22T22:40:07Z",
-      "git_head": "907688f830cef984bac1a1f8129d1b964065cef2",
+      "generated_at": "2026-12-03T20:00:50Z",
+      "git_head": "1ae19eaa038329af4eadd779f2f4b4d56d6c57bb",
       "worktree_dirty": true,
       "hashes": {
         "mods": {
-          "rebalanced-stakes": "3247191b1e0883ee0a5899b7ee1aaa09ea0ff0f9f26c3cc5f031546219f77fa1"
+          "rebalanced-stakes": "6a5626eb53634f84c6cdd93da091a387ff311f28c13f5ec8527f81ab7065d35e"
         },
-        "harness": "cf2a1fd25af2361b9ae0aa1ea077ee579d27b1134193504da07da2a42684f831"
+        "harness": "ba07a543f1685f4950db0ced4c3fceb487bc30aab50df564675d00f5c167340b"
       },
       "totals": {
         "total": 26,
@@ -20,6 +20,82 @@
         "failed": 0
       },
       "tests": [
+        {
+          "name": "riosodu/rebalanced_stakes/gold_seed_money_cap_60",
+          "passed": true
+        },
+        {
+          "name": "riosodu/rebalanced_stakes/shop_joker_perishable_at_blue",
+          "passed": true
+        },
+        {
+          "name": "riosodu/rebalanced_stakes/gold_interest_requires_6",
+          "passed": true
+        },
+        {
+          "name": "riosodu/rebalanced_stakes/shop_joker_plain_below_blue",
+          "passed": true
+        },
+        {
+          "name": "riosodu/rebalanced_stakes/gold_money_tree_cap_120",
+          "passed": true
+        },
+        {
+          "name": "riosodu/rebalanced_stakes/gold_interest_cap_5",
+          "passed": true
+        },
+        {
+          "name": "riosodu/rebalanced_stakes/vanilla_expiry_suppresses_final_bonus",
+          "passed": true
+        },
+        {
+          "name": "riosodu/rebalanced_stakes/perishable_countdown_decrements",
+          "passed": true
+        },
+        {
+          "name": "riosodu/rebalanced_stakes/black_eternals_only",
+          "passed": true
+        },
+        {
+          "name": "riosodu/rebalanced_stakes/gold_does_not_win_at_ante_8",
+          "passed": true
+        },
+        {
+          "name": "riosodu/rebalanced_stakes/base_stake_interest_matches_vanilla",
+          "passed": true
+        },
+        {
+          "name": "riosodu/rebalanced_stakes/expired_perishable_stays_debuffed_next_blind",
+          "passed": true
+        },
+        {
+          "name": "riosodu/rebalanced_stakes/shop_joker_rental_at_orange",
+          "passed": true
+        },
+        {
+          "name": "riosodu/rebalanced_stakes/gold_economy_and_inheritance",
+          "passed": true
+        },
+        {
+          "name": "riosodu/rebalanced_stakes/blue_perishables_no_discard_penalty",
+          "passed": true
+        },
+        {
+          "name": "riosodu/rebalanced_stakes/expired_perishable_pays_no_final_bonus",
+          "passed": true
+        },
+        {
+          "name": "riosodu/rebalanced_stakes/orange_rentals_inherits_perishables",
+          "passed": true
+        },
+        {
+          "name": "riosodu/rebalanced_stakes/expired_perishable_negative_and_debuffed",
+          "passed": true
+        },
+        {
+          "name": "riosodu/rebalanced_stakes/base_stake_wins_at_ante_8",
+          "passed": true
+        },
         {
           "name": "riosodu/rebalanced_stakes/white_baseline",
           "passed": true
@@ -29,87 +105,7 @@
           "passed": true
         },
         {
-          "name": "riosodu/rebalanced_stakes/black_eternals_only",
-          "passed": true
-        },
-        {
-          "name": "riosodu/rebalanced_stakes/blue_perishables_no_discard_penalty",
-          "passed": true
-        },
-        {
           "name": "riosodu/rebalanced_stakes/purple_scaling_inherits_perishables",
-          "passed": true
-        },
-        {
-          "name": "riosodu/rebalanced_stakes/orange_rentals_inherits_perishables",
-          "passed": true
-        },
-        {
-          "name": "riosodu/rebalanced_stakes/gold_economy_and_inheritance",
-          "passed": true
-        },
-        {
-          "name": "riosodu/rebalanced_stakes/base_stake_interest_matches_vanilla",
-          "passed": true
-        },
-        {
-          "name": "riosodu/rebalanced_stakes/gold_interest_requires_6",
-          "passed": true
-        },
-        {
-          "name": "riosodu/rebalanced_stakes/gold_interest_cap_5",
-          "passed": true
-        },
-        {
-          "name": "riosodu/rebalanced_stakes/gold_seed_money_cap_60",
-          "passed": true
-        },
-        {
-          "name": "riosodu/rebalanced_stakes/gold_money_tree_cap_120",
-          "passed": true
-        },
-        {
-          "name": "riosodu/rebalanced_stakes/perishable_countdown_decrements",
-          "passed": true
-        },
-        {
-          "name": "riosodu/rebalanced_stakes/expired_perishable_negative_and_debuffed",
-          "passed": true
-        },
-        {
-          "name": "riosodu/rebalanced_stakes/expired_perishable_pays_no_final_bonus",
-          "passed": true
-        },
-        {
-          "name": "riosodu/rebalanced_stakes/vanilla_expiry_suppresses_final_bonus",
-          "passed": true
-        },
-        {
-          "name": "riosodu/rebalanced_stakes/expired_perishable_stays_debuffed_next_blind",
-          "passed": true
-        },
-        {
-          "name": "riosodu/rebalanced_stakes/shop_joker_perishable_at_blue",
-          "passed": true
-        },
-        {
-          "name": "riosodu/rebalanced_stakes/shop_joker_rental_at_orange",
-          "passed": true
-        },
-        {
-          "name": "riosodu/rebalanced_stakes/shop_joker_plain_below_blue",
-          "passed": true
-        },
-        {
-          "name": "riosodu/rebalanced_stakes/gold_does_not_win_at_ante_8",
-          "passed": true
-        },
-        {
-          "name": "riosodu/rebalanced_stakes/gold_wins_at_ante_9",
-          "passed": true
-        },
-        {
-          "name": "riosodu/rebalanced_stakes/base_stake_wins_at_ante_8",
           "passed": true
         },
         {
@@ -122,6 +118,10 @@
         },
         {
           "name": "riosodu/rebalanced_stakes/gold_stake_description",
+          "passed": true
+        },
+        {
+          "name": "riosodu/rebalanced_stakes/gold_wins_at_ante_9",
           "passed": true
         }
       ]

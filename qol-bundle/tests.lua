@@ -215,16 +215,58 @@ function T.set_config(overrides)
 end
 
 -- ---------------------------------------------------------------------------
+-- Localization snapshot/restore
+-- ---------------------------------------------------------------------------
+-- Content files rewrite G.localization.descriptions[set][key].text while a
+-- feature is enabled. Tests force config values and replay those hooks, so the
+-- rewritten tooltips must be restored between tests and after the suite.
+-- Otherwise a test-only config state leaks into the running UI session.
+
+local localization_snapshot = nil
+
+local function snapshot_localization()
+	localization_snapshot = {}
+	for set, descriptions in pairs(G.localization.descriptions or {}) do
+		local entries = {}
+		for key, entry in pairs(descriptions) do
+			if type(entry) == 'table' then
+				entries[key] = entry.text
+			end
+		end
+		localization_snapshot[set] = entries
+	end
+end
+
+function T.restore_localization()
+	if not localization_snapshot then
+		return
+	end
+	for set, entries in pairs(localization_snapshot) do
+		local descriptions = G.localization.descriptions and G.localization.descriptions[set]
+		if descriptions then
+			for key, text in pairs(entries) do
+				if descriptions[key] then
+					descriptions[key].text = text
+				end
+			end
+		end
+	end
+	init_localization()
+end
+
+-- ---------------------------------------------------------------------------
 -- Per-test baseline / failure recovery
 -- ---------------------------------------------------------------------------
 
 function T.begin_case()
 	T.restore_active_centers()
+	T.restore_localization()
 	T.reset_config()
 end
 
 function T.recover_case()
 	T.restore_active_centers()
+	T.restore_localization()
 	T.reset_config()
 end
 
@@ -251,6 +293,7 @@ BInt.on("test_fail", function(name)
 end)
 
 BInt.on("suite_start", function()
+	snapshot_localization()
 	live_config_snapshot = {}
 	local differs = {}
 	for _, key in ipairs(T.CONFIG_KEYS) do
@@ -282,6 +325,11 @@ BInt.on("suite_complete", function()
 		T.restore_center(key)
 	end
 	active_centers = {}
+	-- Replay the boot-time tooltip swaps against the restored live config:
+	-- the integration runner may have started the suite before the shared
+	-- on_game_start hooks ran, and tests may have left their own text behind.
+	T.restore_localization()
+	T.refresh_loc()
 end)
 
 -- ---------------------------------------------------------------------------

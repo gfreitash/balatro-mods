@@ -33,7 +33,7 @@ return {
             qolb_space_joker_info = 'Ajustar chance do Curinga Espacial de aprimorar a mão de pôquer jogada (1=100%, 4=25%).',
             qolb_steel_joker_label = 'Ativar melhoria do Curinga de Aço',
             qolb_steel_joker_info = 'Curinga de Aço dá X0.25 de Multi por Carta de Aço (era X0.2).',
-            qolb_hit_the_road_joker_label = 'Ativar reformulação do Pé na Estrada',
+            qolb_hit_the_road_joker_label = 'Ativar reformulação do Cai Fora',
             qolb_hit_the_road_joker_info = {
                 'Quando ativado, Valetes descartados retornam ao baralho.',
                 'O novo efeito é adicionado em conjunto com o efeito original'
@@ -64,7 +64,7 @@ return {
             qolb_cloud_9_common_info = 'Torna o curinga 9dades de raridade Comum mantendo seu custo de $7',
             qolb_fortune_teller_cheaper_label = 'Bufar custo do Vidente',
             qolb_fortune_teller_cheaper_info = 'Torna o curinga Vidente mais barato (custa $4 ao invés de $6)',
-            qolb_erosion_xmult_label = 'Reformular Erosão para X Multi',
+            qolb_erosion_xmult_label = 'Ativar reformulação da Erosão para X Multi',
             qolb_erosion_xmult_info = 'Muda Erosão de +4 Multi por carta para X0.175 Multi por carta abaixo da quantidade inicial',
             qolb_nerf_hanging_chad_label = 'Ativar nerf do Comprovante',
             qolb_nerf_hanging_chad_info = 'Torna o curinga Comprovante de raridade Incomum e mais caro (custa $7 ao invés de $6).',
@@ -245,7 +245,7 @@ return {
                 "{C:inactive}(Deve ter espaço)",
             },
 
-            -- Textos do Caino (do jogo base)
+            -- Textos do Canio (do jogo base)
             j_caino_original = {
                 "Este Curinga ganha {X:mult,C:white} X#1# {} Multi",
                 "quando uma carta de {C:attention}realeza{}",
@@ -496,8 +496,8 @@ return {
                 'Sessão Mediúnica ativa em Straight Flush ou qualquer mão secreta,',
                 'e vira Rara (custa $8 ao invés de $6)',
             },
-            qolb_caino_rework_label = 'Ativar reformulação do Caino',
-            qolb_caino_rework_info = 'Caino destrói cartas de realeza jogadas e ganha X0.5 de Multi por carta destruída',
+            qolb_caino_rework_label = 'Ativar reformulação do Canio',
+            qolb_caino_rework_info = 'Canio destrói cartas de realeza jogadas e ganha X0.5 de Multi por carta destruída',
             qolb_onyx_agate_label = 'Ativar reformulação da Ágata Ônix',
             qolb_onyx_agate_info = 'Cartas de Paus jogadas ganham permanentemente +3 de Multi ao pontuar',
             qolb_planet_merchant_rework_label = 'Ativar reformulação do Comerciante de Planetas',
@@ -514,7 +514,7 @@ return {
             },
             qolb_lovers_two_cards_label = 'Ativar melhoria de 2 cartas dos Amantes',
             qolb_lovers_two_cards_info = 'Os Amantes podem aprimorar até 2 cartas selecionadas',
-            qolb_strength_two_cards_label = 'Ativar Reforma da Força de 2 Cartas',
+            qolb_strength_two_cards_label = 'Ativar Reformulação da Força de 2 Cartas',
             qolb_strength_two_cards_info = 'Força exige selecionar 2 cartas: a de menor classe sobe para a maior',
             qolb_hex_rework_label = 'Ativar reformulação do Feitiço',
             qolb_hex_rework_info = 'O Feitiço adiciona Poli e um Eterno, Perecível ou Aluguel a um Curinga sem destruir os outros',
@@ -575,6 +575,10 @@ return {
     },
     descriptions = {
         Joker = {
+            -- The base pt_BR translation misspells Canio as "Caino".
+            j_caino = {
+                name = "Canio",
+            },
             j_loyalty_card_scaling = {
                 text = {
                     "Ganha {X:red,C:white} X0.5 {} de Multi ao terminar",

@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - QoL Bundle now loads at priority 50 (previously 10), so content mods such as Pokermon-Maelmc (priority 20) no longer replace its enabled reworks.
 
 ### Fixed
+- Brazilian Portuguese: Canio now uses its official spelling (the base translation spells it "Caino"), Hit the Road uses the base game name "Cai Fora" in the config menu, and the Strength and Erosion options now consistently use "Reformulação" instead of "Reforma"/"Reformular".
+- Boot-time localization hooks now run even when the intro splash is skipped or an integration test clears the event queue, and the QoL test suite restores tooltip text after playing with forced config values. Running a test pattern no longer leaves reworked Jokers showing their vanilla tooltips in the UI session.
 - Joker Display compatibility: Séance's overlay no longer crashes with `handname 'NULL' not found!` when no hand is highlighted. The `"NULL"` no-hand sentinel and unregistered markers such as `top` are no longer passed to `SMODS.is_poker_hand_visible`.
 - Corrected the Nerf Hanging Chad description to show $7.
 - Hex rework (beta): no longer reverts to vanilla Hex (destroying the other Jokers and applying no Eternal, Perishable or Rental) when Pokermon-Maelmc loads after QoL Bundle.

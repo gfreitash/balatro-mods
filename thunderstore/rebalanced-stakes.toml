@@ -25,4 +25,4 @@ repository = "https://thunderstore.io"
 communities = ["balatro"]
 
 [publish.categories]
-balatro = ["gameplay-tweaks", "misc"]
+balatro = ["gameplay-tweaks", "misc", "ai-generated"]

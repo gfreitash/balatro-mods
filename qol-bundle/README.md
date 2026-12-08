@@ -1,5 +1,7 @@
 Balance and gameplay changes that feels good, configurable per feature. Bad mod name, too late now.
 
+> **Disclaimer:** AI generated code. Full disclosure after the features description
+
 ## Features
 
 ### Jokers
@@ -67,6 +69,12 @@ Balance and gameplay changes that feels good, configurable per feature. Bad mod 
 - **Interest on Skip**: Gain interest when skipping blinds, calculated and awarded before obtaining the tag.
 - **Paperback Compatibility**: Added compatibility for Paperback mod's Jester of Nihil joker and suit considerations for Smeared Joker.
 - **Joker Display Compatibility**: When [Joker Display](https://github.com/nh6574/JokerDisplay) is installed, its overlays show QoL Bundle's reworked Joker values.
+
+## AI Disclosure
+
+This mod uses AI generated code. I respect people that position themselves against AI usage due to all issues it ensues and I don't want anyone feeling deceived. Now on why I use it, it is mostly so I can alocate my free time to other more important stuff in my life.
+
+That said, I still strive for a minimum of code quality. I still drive the implementation details, review the generated content, manually test the changes and from time to time redo some of the sloppy work that survived.
 
 ## Installation
 

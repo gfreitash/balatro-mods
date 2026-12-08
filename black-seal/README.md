@@ -2,6 +2,8 @@ Adds a rare single use seal that adds negative to a random joker.
 
 A port of the original Black Seal mod to newer versions of Steamodded.
 
+> **Disclaimer:** AI generated code. Full disclosure after the features description
+
 ## How It Works
 
 When a card with black seal is used, it will apply **negative edition** to a random eligible joker.
@@ -18,6 +20,12 @@ When a card with black seal is used, it will apply **negative edition** to a ran
 - **Rare Spawn**: Can be found anywhere a random seal may appear, most commonly in booster packs (around 2% if no other seals)
 - **Configurable Spawn Rate**: The spawn chance relative to all other seals can be configured (defaults to 10%)
   - The spawn chance is absolute. For the remaining pool, the weights are normalized to remain proportional
+
+## AI Disclosure
+
+This mod uses AI generated code. I respect people that position themselves against AI usage due to all issues it ensues and I don't want anyone feeling deceived. Now on why I use it, it is mostly so I can alocate my free time to other more important stuff in my life.
+
+That said, I still strive for a minimum of code quality. I still drive the implementation details, review the generated content, manually test the changes and from time to time redo some of the sloppy work that survived.
 
 ## Installation
 

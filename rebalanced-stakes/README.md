@@ -2,6 +2,8 @@
 
 This mod aims to provide a more engaging and balanced difficulty curve for Balatro's higher Stakes, particularly addressing the often-criticized `-1 Discard` penalty of the vanilla Blue Stake. As acknowledged by LocalThunk, that modifier could feel overly punishing and have limited the viability of bigger size poker hands; this mod offers an alternative approach while that change is pending in the vanilla game.
 
+> **Disclaimer:** AI generated code. Full disclosure after the features description
+
 ## How It Works
 Instead of introducing entirely new harsh mechanics early on, this mod shifts existing shop Joker limitations (Perishable, Rental) to earlier Stakes (Blue and Orange, respectively). The Gold Stake is then redesigned to offer a distinct economic and endurance challenge.
 
@@ -23,6 +25,12 @@ from there on.
         - **Increased Interest Threshold:** You now need **_$6_** (up from **_$5_**) to earn each dollar of interest.
         The interest cap scales accordingly (_$30_ -> _$60_ -> _$120_) so you can still gain up to _$5_, _$10_ _(Seed Money)_ and _$20_ _(Money Tree)_
         - **Increased Run Length:** The Final Ante required to win is increased to **Ante 9** _(up from Ante 8)_
+
+## AI Disclosure
+
+This mod uses AI generated code. I respect people that position themselves against AI usage due to all issues it ensues and I don't want anyone feeling deceived. Now on why I use it, it is mostly so I can alocate my free time to other more important stuff in my life.
+
+That said, I still strive for a minimum of code quality. I still drive the implementation details, review the generated content, manually test the changes and from time to time redo some of the sloppy work that survived.
 
 ## Installation
 1. **Requirements**: [Steamodded](https://github.com/Steamodded/smods) and [Lovely](https://github.com/ethangreen-dev/lovely-injector) (mod managers install both automatically)

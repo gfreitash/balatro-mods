@@ -764,6 +764,27 @@ return function(T)
 			"disabling the rework should restore the vanilla display")
 	end)
 
+	BInt.register_test("riosodu/qol_bundle/jd_scholar_shows_xmult", function(test)
+		apply("scholar_rework_enabled", "j_scholar", F.get_ownership_joker_scholar)
+		local jd = new_stub()
+		local vanilla = { text = { { text = "+20 Chips" }, { text = "+4 Mult" } } }
+		jd.Definitions.j_scholar = vanilla
+
+		INT.register(jd)
+		local definition = jd.Definitions.j_scholar
+		test:assert_true(definition.qolb == true, "Scholar should be marked as a QoL override")
+
+		local card = joker_card(1.5)
+		definition.calc_function(card)
+		test:assert_eq(card.joker_display_values.x_mult, 1.5,
+			"Scholar should display its X Mult value")
+
+		QOL_BUNDLE.config.scholar_rework_enabled = false
+		INT.register(jd)
+		test:assert_true(jd.Definitions.j_scholar == vanilla,
+			"disabling the rework should restore the vanilla display")
+	end)
+
 	BInt.register_test("riosodu/qol_bundle/jd_localization_keys", function(test)
 		test:assert_true(localize("qolb_jd_per_blind") ~= "ERROR",
 			"the per-blind reminder should localize")

@@ -81,6 +81,7 @@ T.DEFAULTS = {
 	red_card_rework_enabled = true,
 	bull_buff_enabled = true,
 	mr_bones_rework_enabled = true,
+	scholar_rework_enabled = false,
 	yorick_multiplier_enabled = true,
 	yorick_multiplier_value = 1.23,
 	joker_display_support_enabled = true,

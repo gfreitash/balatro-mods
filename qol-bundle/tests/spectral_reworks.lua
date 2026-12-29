@@ -131,6 +131,51 @@ return function(T)
 		test:assert_true(expired.debuff, "an already expired Joker should stay disabled")
 	end)
 
+	BInt.register_test("riosodu/qol_bundle/wraith_copies_without_free_slot", function(test)
+		setup(test, "QOL_BETA_WRAITH_FULL", "wraith_rework_enabled", "c_wraith",
+			F.get_ownership_spectral_wraith)
+		local limit = G.jokers.config.card_limit
+		for _ = 1, limit do
+			test:spawn_joker("j_joker"):assert()
+		end
+		test:spawn_consumable("c_wraith"):assert()
+		test:assert_eq(#G.jokers.cards, limit, "precondition: every Joker slot is full")
+
+		local wraith = G.consumeables.cards[#G.consumeables.cards]
+		test:assert_true(wraith:can_use_consumeable(),
+			"reworked Wraith should be usable with no free Joker slot")
+		test:assert_eq(G.jokers.config.card_limit, limit,
+			"the usability check must restore the Joker limit")
+
+		test:mock("pseudorandom_element", 1)
+		test:use_consumable("c_wraith"):assert()
+		test:clear_all_mocks()
+		BInt._wait.stable_drain()
+
+		test:assert_eq(#G.jokers.cards, limit + 1,
+			"Wraith should add its copy even when the Joker row is full")
+		local chosen = G.jokers.cards[1]
+		local copy = G.jokers.cards[#G.jokers.cards]
+		test:assert_eq(copy.config.center.key, chosen.config.center.key,
+			"the new Joker should be a copy of the chosen Joker")
+		test:assert_true(not chosen.ability.perishable, "the chosen Joker must not become Perishable")
+		test:assert_true(not copy.ability.perishable, "the copy must not become Perishable")
+		for i = 2, limit do
+			test:assert_true(G.jokers.cards[i].ability.perishable,
+				"every other pre-existing Joker should become Perishable")
+		end
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/wraith_requires_a_joker", function(test)
+		setup(test, "QOL_BETA_WRAITH_EMPTY", "wraith_rework_enabled", "c_wraith",
+			F.get_ownership_spectral_wraith)
+		test:spawn_consumable("c_wraith"):assert()
+
+		local wraith = G.consumeables.cards[#G.consumeables.cards]
+		test:assert_false(wraith:can_use_consumeable(),
+			"reworked Wraith needs at least one Joker to copy")
+	end)
+
 	-- === Ankh ============================================================
 
 	BInt.register_test("riosodu/qol_bundle/beta_ankh_strips_selected_and_eternalizes_two", function(test)

@@ -52,6 +52,7 @@
 --- @field red_card_rework_enabled boolean Enable/disable Red Card gaining Mult from opened and skipped Booster Packs
 --- @field bull_buff_enabled boolean Enable/disable Bull giving +3 Chips per dollar
 --- @field mr_bones_rework_enabled boolean Enable/disable Mr. Bones always saving and crippling the run
+--- @field scholar_rework_enabled boolean Enable/disable Scholar giving X1.5 Mult on scored enhanced Aces (beta)
 --- @field joker_display_support_enabled boolean Enable/disable Joker Display compatibility
 return {
   joker_max_enabled = true,         -- Enable/disable increased joker slots
@@ -133,6 +134,7 @@ return {
   seance_rework_enabled = false, -- Enable/disable Seance triggering on secret hands and being Rare (beta)
   caino_rework_enabled = false,  -- Enable/disable Canio destroying played face cards and scaling per destroyed face card (beta)
   onyx_agate_enabled = false,    -- Enable/disable Onyx Agate making Club cards permanently gain Mult when scored (beta)
+  scholar_rework_enabled = false, -- Enable/disable Scholar giving X1.5 Mult on scored enhanced Aces and becoming Uncommon with cost $6 (beta)
   ankh_rework_enabled = false, -- Enable/disable Ankh removing Eternal, Perishable and Rental stickers from the selected Joker and making two random Jokers Eternal (beta)
   hex_rework_enabled = false, -- Enable/disable Hex adding Polychrome and an Eternal, Perishable or Rental to one Joker (beta)
 

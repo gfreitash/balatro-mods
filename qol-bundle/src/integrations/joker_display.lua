@@ -653,6 +653,27 @@ add_spec("j_onyx_agate", "onyx_agate_enabled", "j_onyx_agate", function()
     return {}
 end)
 
+-- Scholar's rework replaces the flat Chips/Mult with X Mult on enhanced Aces.
+add_spec("j_scholar", "scholar_rework_enabled", "j_scholar", function()
+    return {
+        text = {
+            {
+                border_nodes = {
+                    { text = "X" },
+                    {
+                        ref_table = "card.joker_display_values",
+                        ref_value = "x_mult",
+                        retrigger_type = "exp",
+                    },
+                },
+            },
+        },
+        calc_function = function(card)
+            card.joker_display_values.x_mult = number(card.ability.extra, 1.5)
+        end,
+    }
+end)
+
 -- ---------------------------------------------------------------------------
 -- Reconciliation
 -- ---------------------------------------------------------------------------

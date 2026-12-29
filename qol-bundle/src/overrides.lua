@@ -182,6 +182,40 @@ function Blind:debuff_card(card, from_blind)
 end
 
 function Card:can_use_consumeable(any_state, skip_check)
+    -- The reworked Wraith can exceed the Joker limit, so its vanilla capacity
+    -- clause must not disable the card. Require a Joker to copy, then let the
+    -- original check handle every other usability rule.
+    if self.ability and self.ability.name == 'Wraith'
+        and QOL_BUNDLE.config.wraith_rework_enabled then
+        if not G.jokers or not G.jokers.cards or #G.jokers.cards == 0 then
+            return false
+        end
+        -- SMODS stores the effective limit in card_limits.total_slots, so
+        -- changing config.card_limit alone does not raise what the vanilla
+        -- check reads. Temporarily make room for one more copy instead.
+        local jokers_config = G.jokers.config
+        local limit = jokers_config.card_limit
+        local limits = jokers_config.card_limits
+        local old_total = limits and limits.total_slots
+        if limits then
+            limits.total_slots = math.max(old_total or 0,
+                #G.jokers.cards + 1 + (limits.extra_slots_used or 0))
+        else
+            jokers_config.card_limit = math.max(limit, #G.jokers.cards + 1)
+        end
+        local ok, can_use = pcall(
+            QOL_BUNDLE.original.Card_can_use_consumeable, self, any_state, skip_check)
+        if limits then
+            limits.total_slots = old_total
+        else
+            jokers_config.card_limit = limit
+        end
+        if not ok then
+            error(can_use)
+        end
+        return can_use
+    end
+
     -- Ankh selection: exactly one highlighted Joker is required.
     if self.ability and self.ability.name == 'Ankh'
         and QOL_BUNDLE.config.ankh_rework_enabled then

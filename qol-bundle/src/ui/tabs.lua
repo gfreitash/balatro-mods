@@ -204,6 +204,7 @@ local JOKER_OPTIONS = {
             toggle("seance_rework_enabled", { beta = true }),
             toggle("caino_rework_enabled", { beta = true }),
             toggle("onyx_agate_enabled", { beta = true }),
+            toggle("scholar_rework_enabled", { beta = true }),
             toggle("matador_rework_enabled"),
             toggle("red_card_rework_enabled"),
             toggle("bull_buff_enabled"),

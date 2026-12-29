@@ -31,6 +31,7 @@ Balance and gameplay changes that feels good, configurable per feature. Bad mod 
 - **Seance Rework** (beta): Seance triggers on Straight Flush or any secret hand (including modded ones) and is Rare ($8 instead of $6).
 - **Canio Rework** (beta): Canio destroys played face cards and gains X0.5 Mult per destroyed face card.
 - **Onyx Agate Rework** (beta): Played Club cards permanently gain +3 Mult when scored.
+- **Scholar Rework** (beta): Played enhanced Aces give X1.5 Mult when scored; other Aces give nothing. Scholar becomes Uncommon and costs $6.
 - **Matador Rework**: Matador earns $5 for each hand played during a Boss Blind, paid at the end of the round.
 - **Red Card Rework**: Red Card gains +1 Mult per Booster Pack opened and +2 Mult per Booster Pack skipped.
 - **Bull Buff**: Bull gives +3 Chips for each $1 (was +2).
@@ -48,7 +49,7 @@ Balance and gameplay changes that feels good, configurable per feature. Bad mod 
 - **Controlled Sigil**: Sigil now requires selecting a card first and converts all cards to selected card's suit instead of random suit.
 - **Controlled Ouija**: Ouija now requires selecting a card first and converts all cards to selected card's rank instead of random rank.
 - **Spectral Created Cards Can Have Seals**: Cards created by Familiar, Grim and Incantation have a chance to come with a Seal (or a paper clip when Paperback is installed).
-- **Wraith Rework**: Wraith creates a copy of a random Joker and makes every other Joker Perishable.
+- **Wraith Rework**: Wraith creates a copy of a random Joker and makes every other Joker Perishable, even when your Joker slots are full.
 - **Ankh Rework** (beta): Ankh removes Eternal, Perishable and Rental stickers from the selected Joker, then up to two random Jokers become Eternal. Selection works with mouse, controller and touch.
 - **Hex Rework** (beta): Hex adds Polychrome and a random Eternal, Perishable or Rental to a random Joker instead of destroying the other Jokers.
 

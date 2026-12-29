@@ -7,7 +7,7 @@ function QOL_BUNDLE.funcs.get_ownership_spectral_wraith()
     QOL_BUNDLE.state.wraith = QOL_BUNDLE.utils.take_ownership(SMODS.Consumable, 'c_wraith', "wraith_rework_enabled", {
         use = function(self, card, area, copier)
             local used_tarot = copier or card
-            if #G.jokers.cards == 0 or #G.jokers.cards >= G.jokers.config.card_limit then
+            if #G.jokers.cards == 0 then
                 return
             end
 

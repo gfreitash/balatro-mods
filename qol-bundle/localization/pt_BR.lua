@@ -463,6 +463,17 @@ return {
                 "{C:red}+#2#{} Multi quando um é ignorado",
                 "{C:inactive}(No momento, {C:red}+#3#{C:inactive} Multi)",
             },
+            j_scholar_original = {
+                "{C:attention}Ases{} jogados",
+                "dão {C:chips}+#2#{} Fichas",
+                "e {C:mult}+#1#{} Multi",
+                "quando pontuados",
+            },
+            j_scholar_modified = {
+                "Ases {C:enhanced}aprimorados{} jogados",
+                "dão {X:mult,C:white} X#1# {} de Multi",
+                "quando pontuados",
+            },
             j_mr_bones_original = {
                 "Evita a Morte",
                 "se as fichas pontuadas",
@@ -500,13 +511,15 @@ return {
             qolb_caino_rework_info = 'Canio destrói cartas de realeza jogadas e ganha X0.5 de Multi por carta destruída',
             qolb_onyx_agate_label = 'Ativar reformulação da Ágata Ônix',
             qolb_onyx_agate_info = 'Cartas de Paus jogadas ganham permanentemente +3 de Multi ao pontuar',
+            qolb_scholar_rework_label = 'Ativar reformulação do Estudioso',
+            qolb_scholar_rework_info = 'Ases aprimorados jogados dão X1.5 de Multi ao pontuar; os outros Ases não dão nada. O Estudioso vira Incomum e custa $6',
             qolb_planet_merchant_rework_label = 'Ativar reformulação do Comerciante de Planetas',
             qolb_planet_merchant_rework_info = {
                 'Comerciante e Magnata dos Planetas criam a carta de Planeta',
                 'da mão jogada (chance de 1 em 4 / 1 em 2)',
             },
             qolb_wraith_rework_label = 'Ativar reformulação do Espectro',
-            qolb_wraith_rework_info = 'O Espectro duplica um Curinga aleatório e torna os outros Curingas Perecíveis',
+            qolb_wraith_rework_info = 'O Espectro duplica um Curinga aleatório e torna os outros Curingas Perecíveis (funciona sem espaço livre para Curingas)',
             qolb_ankh_rework_label = 'Ativar reformulação do Ankh',
             qolb_ankh_rework_info = {
                 'O Ankh remove os adesivos Eterna, Perecível e Aluguel',

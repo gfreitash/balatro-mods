@@ -5,8 +5,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- Scholar rework (beta): played enhanced Aces give X1.5 Mult when scored, while other Aces give nothing. Scholar becomes Uncommon and costs $6 instead of $4.
+
 ### Changed
 - README now includes an AI-generated code disclosure, with a short notice near the top and the full text before the installation instructions.
+
+### Fixed
+- Wraith rework now creates its Joker copy even when there is no free Joker slot, allowing the Joker row to exceed its limit without selling or destroying another Joker.
 
 ## [1.14.0] - 2026-12-03
 ### Added

@@ -376,6 +376,88 @@ return function(T)
 		test:assert_eq(club.ability.perma_mult, 3, "the permanent Mult should persist across rounds")
 	end)
 
+	-- === Scholar (beta): X1.5 Mult on enhanced Aces ========================
+
+	local function scholar_setup(test, seed)
+		local center = T.apply_feature(
+			"scholar_rework_enabled", "j_scholar", F.get_ownership_joker_scholar)
+		T.start_run(test, seed, 1)
+		test:select_blind():assert()
+		test:spawn_joker("j_scholar"):assert()
+		return G.jokers.cards[1], center
+	end
+
+	BInt.register_test("riosodu/qol_bundle/scholar_config_and_rarity", function(test)
+		test:assert_false(QOL_BUNDLE.config.scholar_rework_enabled,
+			"the Scholar rework should default to off")
+		T.apply_feature("scholar_rework_enabled", "j_scholar", F.get_ownership_joker_scholar)
+		local center = G.P_CENTERS.j_scholar
+
+		test:assert_eq(center.rarity, 2, "Scholar should become Uncommon")
+		test:assert_eq(center.cost, 6, "Scholar should cost $6")
+		test:assert_eq(center.config.extra, 1.5, "Scholar should give X1.5 Mult")
+		test:assert_true(type(center.calculate) == "function",
+			"Scholar should gain a scoring calculate")
+
+		local lv = center.loc_vars(nil, {}, { ability = { extra = 1.5 } })
+		test:assert_eq(lv.vars[1], 1.5, "tooltip #1# should be the X Mult value")
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/scholar_enhanced_ace_xmult", function(test)
+		local scholar = scholar_setup(test, "QOL_SCHOLAR_1")
+		local ace = T.force_card(1, "S_A")
+		ace:set_ability(G.P_CENTERS.m_bonus)
+
+		local eval = T.calc(scholar, {
+			individual = true,
+			cardarea = G.play,
+			other_card = ace,
+		})
+		test:assert_true(eval ~= nil, "a scored enhanced Ace should trigger Scholar")
+		test:assert_eq(eval.x_mult, 1.5, "an enhanced Ace should give X1.5 Mult")
+		test:assert_true(eval.card == scholar, "the effect should credit Scholar")
+
+		local held = T.calc(scholar, {
+			individual = true,
+			cardarea = G.hand,
+			other_card = ace,
+		})
+		test:assert_true(held == nil, "a card held in hand should not trigger Scholar")
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/scholar_requires_enhanced_ace", function(test)
+		local scholar = scholar_setup(test, "QOL_SCHOLAR_2")
+		local plain_ace = T.force_card(1, "H_A")
+		local enhanced_king = T.force_card(2, "S_K")
+		enhanced_king:set_ability(G.P_CENTERS.m_mult)
+
+		local plain_eval = T.calc(scholar, {
+			individual = true,
+			cardarea = G.play,
+			other_card = plain_ace,
+		})
+		test:assert_true(plain_eval ~= nil and next(plain_eval) == nil,
+			"an unenhanced Ace should claim the context but give nothing")
+
+		local king_eval = T.calc(scholar, {
+			individual = true,
+			cardarea = G.play,
+			other_card = enhanced_king,
+		})
+		test:assert_true(king_eval == nil, "an enhanced non-Ace should give nothing")
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/scholar_tooltip_switches", function(test)
+		T.apply_feature("scholar_rework_enabled", "j_scholar", F.get_ownership_joker_scholar)
+		T.refresh_loc()
+
+		local text = T.loc_text("Joker", "j_scholar")
+		test:assert_true(text == localize("j_scholar_modified"),
+			"the modified Scholar tooltip should be applied")
+		test:assert_true(T.loc_contains(text, "X#1#"),
+			"the modified tooltip should show the X Mult value")
+	end)
+
 	-- === Matador (beta): $5 per hand in a Boss Blind ======================
 
 	local function matador_setup(test, seed)

@@ -457,6 +457,17 @@ return {
                 "{C:red}+#2#{} Mult when one is skipped",
                 "{C:inactive}(Currently {C:red}+#3#{C:inactive} Mult)",
             },
+            j_scholar_original = {
+                "Played {C:attention}Aces{}",
+                "give {C:chips}+#2#{} Chips",
+                "and {C:mult}+#1#{} Mult",
+                "when scored",
+            },
+            j_scholar_modified = {
+                "Played {C:enhanced}enhanced{} {C:attention}Aces{}",
+                "give {X:mult,C:white} X#1# {} Mult",
+                "when scored",
+            },
             j_mr_bones_original = {
                 "Prevents Death",
                 "if chips scored",
@@ -488,10 +499,12 @@ return {
             qolb_caino_rework_info = 'Canio destroys played face cards and gains X0.5 Mult per destroyed face card',
             qolb_onyx_agate_label = 'Enable Onyx Agate Rework',
             qolb_onyx_agate_info = 'Played Club cards permanently gain +3 Mult when scored',
+            qolb_scholar_rework_label = 'Enable Scholar Rework',
+            qolb_scholar_rework_info = 'Played enhanced Aces give X1.5 Mult when scored; other Aces give nothing. Scholar becomes Uncommon and costs $6',
             qolb_planet_merchant_rework_label = 'Enable Planet Merchant Rework',
             qolb_planet_merchant_rework_info = 'Planet Merchant and Planet Tycoon create the played hand\'s Planet card (1 in 4 / 1 in 2 chance)',
             qolb_wraith_rework_label = 'Enable Wraith Rework',
-            qolb_wraith_rework_info = 'Wraith duplicates a random Joker and makes the other Jokers Perishable',
+            qolb_wraith_rework_info = 'Wraith duplicates a random Joker and makes the other Jokers Perishable (works with no free Joker slot)',
             qolb_ankh_rework_label = 'Enable Ankh Rework',
             qolb_ankh_rework_info = {
                 'Ankh removes Eternal, Perishable and Rental stickers',

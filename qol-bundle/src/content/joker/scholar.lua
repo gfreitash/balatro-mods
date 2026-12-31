@@ -6,13 +6,20 @@ function QOL_BUNDLE.funcs.get_ownership_joker_scholar()
     end
 
     QOL_BUNDLE.state.scholar = QOL_BUNDLE.utils.take_ownership(SMODS.Joker, 'j_scholar', "scholar_rework_enabled", {
-        config = { extra = 1.5 },
+        config = {
+            extra = {
+                Xmult = 1.5,
+                -- Legacy fields read by vanilla UI and Joker Display.
+                mult = 0,
+                chips = 0,
+            }
+        },
         rarity = 2, -- Uncommon (was 1 - Common)
         cost = 6,   -- Was $4
         loc_vars = function(self, info_queue, center)
             return {
                 vars = {
-                    center.ability.extra, -- #1# - X Mult per enhanced Ace
+                    center.ability.extra.Xmult, -- #1# - X Mult per enhanced Ace
                 }
             }
         end,
@@ -22,13 +29,13 @@ function QOL_BUNDLE.funcs.get_ownership_joker_scholar()
                 if other and other:get_id() == 14 then
                     if next(SMODS.get_enhancements(other)) ~= nil then
                         return {
-                            x_mult = card.ability.extra,
+                            x_mult = card.ability.extra.Xmult,
                             colour = G.C.RED,
                             card = card,
                         }
                     end
                     -- Claim the scored Ace so the vanilla Scholar branch
-                    -- cannot run against the reworked numeric `extra`.
+                    -- cannot run against the reworked extra fields.
                     return {}
                 end
             end

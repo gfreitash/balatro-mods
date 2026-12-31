@@ -669,7 +669,7 @@ add_spec("j_scholar", "scholar_rework_enabled", "j_scholar", function()
             },
         },
         calc_function = function(card)
-            card.joker_display_values.x_mult = number(card.ability.extra, 1.5)
+            card.joker_display_values.x_mult = number(card.ability.extra.Xmult, 1.5)
         end,
     }
 end)

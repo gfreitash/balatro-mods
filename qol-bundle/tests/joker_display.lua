@@ -774,7 +774,7 @@ return function(T)
 		local definition = jd.Definitions.j_scholar
 		test:assert_true(definition.qolb == true, "Scholar should be marked as a QoL override")
 
-		local card = joker_card(1.5)
+		local card = joker_card({ Xmult = 1.5, mult = 0, chips = 0 })
 		definition.calc_function(card)
 		test:assert_eq(card.joker_display_values.x_mult, 1.5,
 			"Scholar should display its X Mult value")

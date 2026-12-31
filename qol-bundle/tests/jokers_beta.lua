@@ -395,11 +395,15 @@ return function(T)
 
 		test:assert_eq(center.rarity, 2, "Scholar should become Uncommon")
 		test:assert_eq(center.cost, 6, "Scholar should cost $6")
-		test:assert_eq(center.config.extra, 1.5, "Scholar should give X1.5 Mult")
+		test:assert_eq(type(center.config.extra), "table",
+			"Scholar should keep the vanilla table-shaped extra")
+		test:assert_eq(center.config.extra.Xmult, 1.5, "Scholar should give X1.5 Mult")
+		test:assert_eq(center.config.extra.mult, 0, "the legacy Mult field should be inert")
+		test:assert_eq(center.config.extra.chips, 0, "the legacy Chips field should be inert")
 		test:assert_true(type(center.calculate) == "function",
 			"Scholar should gain a scoring calculate")
 
-		local lv = center.loc_vars(nil, {}, { ability = { extra = 1.5 } })
+		local lv = center.loc_vars(nil, {}, { ability = { extra = center.config.extra } })
 		test:assert_eq(lv.vars[1], 1.5, "tooltip #1# should be the X Mult value")
 	end)
 
@@ -456,6 +460,15 @@ return function(T)
 			"the modified Scholar tooltip should be applied")
 		test:assert_true(T.loc_contains(text, "X#1#"),
 			"the modified tooltip should show the X Mult value")
+	end)
+
+	BInt.register_test("riosodu/qol_bundle/scholar_tooltip_generates", function(test)
+		local scholar = scholar_setup(test, "QOL_SCHOLAR_UI")
+		local ok, result = pcall(function()
+			return scholar:generate_UIBox_ability_table()
+		end)
+		test:assert_true(ok,
+			"generating Scholar's ability tooltip must not error: " .. tostring(result))
 	end)
 
 	-- === Matador (beta): $5 per hand in a Boss Blind ======================

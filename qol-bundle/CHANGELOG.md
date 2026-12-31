@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Wraith rework now creates its Joker copy even when there is no free Joker slot, allowing the Joker row to exceed its limit without selling or destroying another Joker.
+- Scholar rework (beta): fixed a crash when opening Scholar's tooltip by preserving the vanilla table-shaped `extra` fields expected by base-game UI and Joker Display.
 
 ## [1.14.0] - 2026-12-03
 ### Added
